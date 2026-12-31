@@ -1,0 +1,45 @@
+@page
+@model BlogNewsPlatform.Web.Areas.Admin.Pages.News.IndexModel
+@using News.Domain.Articles
+@{
+    ViewData["Title"] = "مدیریت اخبار";
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>مدیریت اخبار</title></head>
+<body>
+<main>
+    <h1>مدیریت اخبار</h1>
+    <p><a asp-page="./Create">ایجاد خبر جدید</a></p>
+    @if (TempData["Error"] is string error) { <p role="alert">@error</p> }
+    <table>
+        <thead><tr><th>عنوان</th><th>وضعیت</th><th>تاریخ انتشار</th><th>عملیات</th></tr></thead>
+        <tbody>
+        @foreach (var article in Model.Articles.Items)
+        {
+            <tr>
+                <td><a asp-page="./Edit" asp-route-id="@article.Id">@article.Title</a></td>
+                <td>@article.Status</td>
+                <td>@article.PublishedOnUtc?.ToString("yyyy/MM/dd HH:mm")</td>
+                <td>
+                    @if (article.Status != NewsStatus.Published)
+                    {
+                        <form method="post" asp-page-handler="Publish"><input type="hidden" name="id" value="@article.Id" /><button type="submit">انتشار</button></form>
+                    }
+                    <form method="post" asp-page-handler="Schedule">
+                        <input type="hidden" name="id" value="@article.Id" />
+                        <label>زمان انتشار (UTC)</label>
+                        <input type="datetime-local" name="scheduledForUtc" required />
+                        <button type="submit">زمان‌بندی</button>
+                    </form>
+                    <form method="post" asp-page-handler="Archive"><input type="hidden" name="id" value="@article.Id" /><button type="submit">بایگانی</button></form>
+                    <form method="post" asp-page-handler="Delete"><input type="hidden" name="id" value="@article.Id" /><button type="submit">حذف</button></form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <p>تعداد کل: @Model.Articles.TotalCount</p>
+</main>
+</body>
+</html>

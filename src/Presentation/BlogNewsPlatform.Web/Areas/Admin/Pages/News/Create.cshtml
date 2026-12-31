@@ -1,0 +1,29 @@
+@page
+@model BlogNewsPlatform.Web.Areas.Admin.Pages.News.CreateModel
+@{
+    ViewData["Title"] = "ایجاد خبر";
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>ایجاد خبر</title></head>
+<body>
+<main>
+    <h1>ایجاد خبر</h1>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly"></div>
+        <label asp-for="Input.Title">عنوان</label><input asp-for="Input.Title" /><span asp-validation-for="Input.Title"></span>
+        <label asp-for="Input.Slug">Slug (اختیاری)</label><input asp-for="Input.Slug" />
+        <label asp-for="Input.Summary">خلاصه</label><textarea asp-for="Input.Summary"></textarea><span asp-validation-for="Input.Summary"></span>
+        <label asp-for="Input.Body">متن خبر</label><textarea asp-for="Input.Body" rows="12"></textarea><span asp-validation-for="Input.Body"></span>
+        <label asp-for="Input.AuthorId">نویسنده</label><select asp-for="Input.AuthorId" asp-items="Model.Authors"><option value="">انتخاب نویسنده</option></select>
+        <label asp-for="Input.CategoryId">دسته‌بندی</label><select asp-for="Input.CategoryId" asp-items="Model.Categories"><option value="">انتخاب دسته‌بندی</option></select>
+        <label asp-for="Input.TagIds">برچسب‌ها</label><select asp-for="Input.TagIds" asp-items="Model.Tags" multiple></select>
+        <label asp-for="Input.FeaturedImagePath">مسیر تصویر شاخص</label><input asp-for="Input.FeaturedImagePath" />
+        <label asp-for="Input.MetaTitle">عنوان سئو</label><input asp-for="Input.MetaTitle" />
+        <label asp-for="Input.MetaDescription">توضیحات سئو</label><textarea asp-for="Input.MetaDescription"></textarea>
+        <button type="submit">ذخیره پیش‌نویس</button>
+    </form>
+    <a asp-page="./Index">بازگشت</a>
+</main>
+</body>
+</html>

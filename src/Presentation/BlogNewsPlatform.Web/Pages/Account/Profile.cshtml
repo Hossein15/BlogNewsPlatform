@@ -1,0 +1,38 @@
+@page
+@model BlogNewsPlatform.Web.Pages.Account.ProfileModel
+@{
+    ViewData["Title"] = "پروفایل";
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - BlogNewsPlatform</title>
+</head>
+<body>
+<main>
+    <h1>پروفایل کاربری</h1>
+    @if (Model.CurrentUser is not null)
+    {
+        <p>ایمیل: @Model.CurrentUser.Email</p>
+        <p>وضعیت ایمیل: @(Model.CurrentUser.EmailConfirmed ? "تأیید شده" : "تأیید نشده")</p>
+        <form method="post">
+            <div asp-validation-summary="ModelOnly"></div>
+            <label asp-for="Input.DisplayName">نام نمایشی</label>
+            <input asp-for="Input.DisplayName" autocomplete="name" />
+            <span asp-validation-for="Input.DisplayName"></span>
+
+            <label asp-for="Input.PhoneNumber">شماره تلفن</label>
+            <input asp-for="Input.PhoneNumber" autocomplete="tel" />
+            <span asp-validation-for="Input.PhoneNumber"></span>
+
+            <button type="submit">ذخیره تغییرات</button>
+        </form>
+    }
+    <form method="post" asp-page="/Account/Logout">
+        <button type="submit">خروج از حساب</button>
+    </form>
+</main>
+</body>
+</html>
