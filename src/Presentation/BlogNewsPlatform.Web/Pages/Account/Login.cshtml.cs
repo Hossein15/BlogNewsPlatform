@@ -6,10 +6,13 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Options;
 
 namespace BlogNewsPlatform.Web.Pages.Account;
 
-public sealed class LoginModel(IIdentityApplicationService identityApplicationService) : PageModel
+public sealed class LoginModel(
+    IIdentityApplicationService identityApplicationService,
+    IOptions<IdentityOptions> identityOptions) : PageModel
 {
     [BindProperty]
     public LoginInput Input { get; set; } = new();
@@ -41,7 +44,7 @@ public sealed class LoginModel(IIdentityApplicationService identityApplicationSe
             new(ClaimTypes.NameIdentifier, authenticatedUser.User.Id.ToString()),
             new(ClaimTypes.Name, authenticatedUser.User.DisplayName),
             new(ClaimTypes.Email, authenticatedUser.User.Email),
-            new(IdentityOptions.ClaimsIdentity.SecurityStampClaimType, authenticatedUser.SecurityStamp)
+            new(identityOptions.Value.ClaimsIdentity.SecurityStampClaimType, authenticatedUser.SecurityStamp)
         };
 
         var roles = await identityApplicationService.GetRolesAsync(
