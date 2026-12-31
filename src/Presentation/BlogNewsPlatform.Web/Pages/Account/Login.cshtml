@@ -3,15 +3,7 @@
 @{
     ViewData["Title"] = "ورود";
 }
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ViewData["Title"] - BlogNewsPlatform</title>
-</head>
-<body>
-<main>
+<section class="public-card">
     <h1>ورود به حساب کاربری</h1>
     @if (Model.Registered)
     {
@@ -35,6 +27,4 @@
         <button type="submit">ورود</button>
     </form>
     <p><a asp-page="/Account/Register">ایجاد حساب کاربری</a></p>
-</main>
-</body>
-</html>
+</section>
