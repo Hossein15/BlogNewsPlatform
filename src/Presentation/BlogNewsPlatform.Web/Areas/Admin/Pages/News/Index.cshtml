@@ -4,11 +4,7 @@
 @{
     ViewData["Title"] = "مدیریت اخبار";
 }
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>مدیریت اخبار</title></head>
-<body>
-<main>
+<section class="admin-panel">
     <h1>مدیریت اخبار</h1>
     <p><a asp-page="./Create">ایجاد خبر جدید</a></p>
     @if (TempData["Error"] is string error) { <p role="alert">@error</p> }
@@ -40,6 +36,4 @@
         </tbody>
     </table>
     <p>تعداد کل: @Model.Articles.TotalCount</p>
-</main>
-</body>
-</html>
+</section>
