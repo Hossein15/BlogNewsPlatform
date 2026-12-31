@@ -20,7 +20,7 @@ public sealed class IdentityApplicationService(IIdentityGateway identityGateway)
             return OperationResult<UserDto>.Failure("Display name must contain between 2 and 160 characters.");
         }
 
-        if (string.IsNullOrWhiteSpace(request.Email) || !IsValidEmail(request.Email.Trim()))
+        if (string.IsNullOrWhiteSpace(request.Identifier) || !IsValidEmail(request.Identifier.Trim()))
             return OperationResult<UserDto>.Failure("A valid email address is required.");
 
         if (string.IsNullOrWhiteSpace(request.Password) || request.Password.Length < 10)
@@ -38,7 +38,7 @@ public sealed class IdentityApplicationService(IIdentityGateway identityGateway)
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.Password))
+        if (string.IsNullOrWhiteSpace(request.Identifier) || string.IsNullOrWhiteSpace(request.Password))
             return OperationResult<AuthenticatedUserDto>.Failure("Email, phone number, or password is incorrect.");
 
         var result = await identityGateway.AuthenticateAsync(request, cancellationToken);
