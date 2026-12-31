@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using News.Domain.Articles;
 using News.Infrastructure.Persistence;
 
 namespace News.Infrastructure.Configuration.Migrations;
@@ -9,53 +10,60 @@ public sealed class NewsDbContextModelSnapshot : ModelSnapshot
 {
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
-        modelBuilder.HasAnnotation("ProductVersion", "10.0.16").HasDefaultSchema("news");
+        modelBuilder
+            .HasAnnotation("ProductVersion", "10.0.16")
+            .HasDefaultSchema("news");
 
-        modelBuilder.Entity("News.Domain.Articles.NewsArticle", entity =>
+        modelBuilder.Entity<NewsArticle>(entity =>
         {
-            entity.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("uniqueidentifier");
-            entity.Property<Guid>("AuthorId").HasColumnType("uniqueidentifier");
-            entity.Property<Guid>("CategoryId").HasColumnType("uniqueidentifier");
-            entity.Property<DateTimeOffset>("CreatedOnUtc").HasColumnType("datetimeoffset");
-            entity.Property<string>("Body").IsRequired().HasColumnType("nvarchar(max)");
-            entity.Property<string>("FeaturedImagePath").HasMaxLength(1024).HasColumnType("nvarchar(1024)");
-            entity.Property<bool>("IsDeleted").HasColumnType("bit");
-            entity.Property<string>("MetaDescription").HasMaxLength(320).HasColumnType("nvarchar(320)");
-            entity.Property<string>("MetaTitle").HasMaxLength(160).HasColumnType("nvarchar(160)");
-            entity.Property<DateTimeOffset?>("ModifiedOnUtc").HasColumnType("datetimeoffset");
-            entity.Property<DateTimeOffset?>("PublishedOnUtc").HasColumnType("datetimeoffset");
-            entity.Property<string>("Slug").IsRequired().HasMaxLength(260).HasColumnType("nvarchar(260)");
-            entity.Property<string>("Status").IsRequired().HasMaxLength(32).HasColumnType("nvarchar(32)");
-            entity.Property<DateTimeOffset?>("ScheduledForUtc").HasColumnType("datetimeoffset");
-            entity.Property<string>("Summary").IsRequired().HasMaxLength(1000).HasColumnType("nvarchar(1000)");
-            entity.Property<string>("Title").IsRequired().HasMaxLength(240).HasColumnType("nvarchar(240)");
-            entity.HasKey("Id");
-            entity.HasIndex("AuthorId");
-            entity.HasIndex("CategoryId");
-            entity.HasIndex("Slug").IsUnique();
-            entity.HasIndex("Status", "PublishedOnUtc");
             entity.ToTable("Articles", "news");
-            entity.Navigation("Tags").UsePropertyAccessMode(PropertyAccessMode.Property);
-        });
+            entity.HasKey(article => article.Id);
 
-        modelBuilder.Entity("News.Domain.Articles.NewsArticleTag", entity =>
-        {
-            entity.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("uniqueidentifier");
-            entity.Property<Guid>("NewsArticleId").HasColumnType("uniqueidentifier");
-            entity.Property<Guid>("TagId").HasColumnType("uniqueidentifier");
-            entity.HasKey("Id");
-            entity.HasIndex("NewsArticleId", "TagId").IsUnique();
-            entity.HasIndex("TagId");
-            entity.ToTable("ArticleTags", "news");
-        });
+            entity.Property(article => article.Title)
+                .IsRequired()
+                .HasMaxLength(240);
 
-        modelBuilder.Entity("News.Domain.Articles.NewsArticleTag", entity =>
-        {
-            entity.HasOne("News.Domain.Articles.NewsArticle", null)
-                .WithMany("Tags")
-                .HasForeignKey("NewsArticleId")
-                .OnDelete(DeleteBehavior.Cascade)
+            entity.Property(article => article.Slug)
+                .IsRequired()
+                .HasMaxLength(260);
+
+            entity.HasIndex(article => article.Slug).IsUnique();
+
+            entity.Property(article => article.Summary)
+                .IsRequired()
+                .HasMaxLength(1000);
+
+            entity.Property(article => article.Body).IsRequired();
+            entity.Property(article => article.AuthorId).IsRequired();
+            entity.Property(article => article.CategoryId).IsRequired();
+            entity.Property(article => article.FeaturedImagePath).HasMaxLength(1024);
+            entity.Property(article => article.MetaTitle).HasMaxLength(160);
+            entity.Property(article => article.MetaDescription).HasMaxLength(320);
+            entity.Property(article => article.Status)
+                .HasConversion<string>()
+                .HasMaxLength(32)
                 .IsRequired();
+
+            entity.Property(article => article.IsDeleted).IsRequired();
+            entity.Property(article => article.CreatedOnUtc).IsRequired();
+            entity.HasIndex(article => new { article.Status, article.PublishedOnUtc });
+            entity.HasIndex(article => article.AuthorId);
+            entity.HasIndex(article => article.CategoryId);
+        });
+
+        modelBuilder.Entity<NewsArticleTag>(entity =>
+        {
+            entity.ToTable("ArticleTags", "news");
+            entity.HasKey(tag => tag.Id);
+            entity.Property(tag => tag.NewsArticleId).IsRequired();
+            entity.Property(tag => tag.TagId).IsRequired();
+            entity.HasIndex(tag => new { tag.NewsArticleId, tag.TagId }).IsUnique();
+            entity.HasIndex(tag => tag.TagId);
+
+            entity.HasOne<NewsArticle>()
+                .WithMany(article => article.Tags)
+                .HasForeignKey(tag => tag.NewsArticleId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }
