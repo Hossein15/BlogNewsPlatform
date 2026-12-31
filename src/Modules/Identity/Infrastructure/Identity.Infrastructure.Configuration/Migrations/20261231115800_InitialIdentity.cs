@@ -1,12 +1,8 @@
-using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
-using Identity.Infrastructure.Persistence;
 
 namespace Identity.Infrastructure.Configuration.Migrations;
 
-[DbContext(typeof(IdentityDbContext))]
-[Migration("20261231115800_InitialIdentity")]
-public sealed class InitialIdentity : Migration
+public sealed partial class InitialIdentity : Migration
 {
     protected override void Up(MigrationBuilder migrationBuilder)
     {
