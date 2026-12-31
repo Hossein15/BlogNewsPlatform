@@ -13,6 +13,14 @@ public sealed class IdentityGateway(
 {
     private const string CustomerRole = "Customer";
     private const string AdministratorRole = "Administrator";
+    private static readonly (string Name, string Description)[] BuiltInRoles =
+    [
+        (CustomerRole, "Registered customer account"),
+        (AdministratorRole, "Full platform administration"),
+        ("Author", "Creates and manages own articles"),
+        ("Editor", "Reviews and edits editorial content"),
+        ("Moderator", "Moderates user-generated content")
+    ];
 
     public async Task<IdentityGatewayResult<IdentityGatewayUser>> RegisterAsync(
         RegisterUserRequest request,
@@ -206,6 +214,14 @@ public sealed class IdentityGateway(
     public async Task<IReadOnlyList<string>> GetAvailableRolesAsync(
         CancellationToken cancellationToken = default)
     {
+        foreach (var role in BuiltInRoles)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var result = await EnsureRoleAsync(role.Name, role.Description, true);
+            if (!result.Succeeded)
+                throw new InvalidOperationException(string.Join(" ", result.Errors.Select(error => error.Description)));
+        }
+
         return await roleManager.Roles
             .AsNoTracking()
             .OrderBy(role => role.Name)
