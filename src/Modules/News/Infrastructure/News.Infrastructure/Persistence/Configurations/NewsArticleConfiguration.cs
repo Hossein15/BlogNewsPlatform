@@ -27,9 +27,5 @@ public sealed class NewsArticleConfiguration : IEntityTypeConfiguration<NewsArti
         builder.HasIndex(article => article.AuthorId);
         builder.HasIndex(article => article.CategoryId);
 
-        builder.HasMany(article => article.Tags)
-            .WithOne()
-            .HasForeignKey(tag => tag.NewsArticleId)
-            .OnDelete(DeleteBehavior.Cascade);
     }
 }
