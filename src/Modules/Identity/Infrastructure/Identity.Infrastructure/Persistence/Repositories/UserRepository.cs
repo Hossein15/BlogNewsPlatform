@@ -1,0 +1,9 @@
+using Identity.Application.Contracts.Users;
+using Identity.Domain.Users;
+using Microsoft.EntityFrameworkCore;
+namespace Identity.Infrastructure.Persistence.Repositories;
+public sealed class UserRepository(IdentityDbContext dbContext) : Framework.Infrastructure.RepositoryBase<User>(dbContext),IUserRepository
+{
+ public Task<User?> GetByNormalizedEmailAsync(string normalizedEmail,CancellationToken cancellationToken=default)=>
+  dbContext.Set<User>().FirstOrDefaultAsync(user=>user.NormalizedEmail==normalizedEmail,cancellationToken);
+}

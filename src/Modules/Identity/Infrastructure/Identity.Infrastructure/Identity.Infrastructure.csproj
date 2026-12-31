@@ -1,1 +1,7 @@
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><AssemblyName>Identity.Infrastructure</AssemblyName><RootNamespace>Identity_Infrastructure</RootNamespace></PropertyGroup><ItemGroup><ProjectReference Include="..\..\Domain\Identity.Domain\Identity.Domain.csproj" /><ProjectReference Include="..\..\..\..\Framework\Framework.Infrastructure\Framework.Infrastructure.csproj" /></ItemGroup></Project>
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><AssemblyName>Identity.Infrastructure</AssemblyName><RootNamespace>Identity_Infrastructure</RootNamespace></PropertyGroup>
+<ItemGroup>
+<ProjectReference Include="..\..\Domain\Identity.Domain\Identity.Domain.csproj" />
+<ProjectReference Include="..\..\..\Application\Identity.Application.Contracts\Identity.Application.Contracts.csproj" />
+<ProjectReference Include="..\..\..\..\Framework\Framework.Infrastructure\Framework.Infrastructure.csproj" />
+</ItemGroup></Project>
