@@ -5,7 +5,7 @@
 }
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>@Model.Article?.MetaTitle ?? Model.Article?.Title</title><meta name="description" content="@Model.Article?.MetaDescription" /></head>
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>@(Model.Article?.MetaTitle ?? Model.Article?.Title)</title><meta name="description" content="@Model.Article?.MetaDescription" /></head>
 <body>
 <main>
     @if (Model.Article is not null)
@@ -17,7 +17,7 @@
             {
                 <img src="@Model.Article.FeaturedImagePath" alt="@Model.Article.Title" />
             }
-            <div>@Html.Raw(Model.Article.Body)</div>
+            <pre>@Model.Article.Body</pre>
             <time datetime="@Model.Article.PublishedOnUtc?.ToString("O")">@Model.Article.PublishedOnUtc?.ToString("yyyy/MM/dd HH:mm")</time>
         </article>
     }
