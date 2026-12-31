@@ -63,6 +63,27 @@ public sealed class IdentityApplicationServiceTests
             CancellationToken cancellationToken = default) =>
             Task.FromResult(IdentityGatewayResult<IdentityGatewayUser>.Failure("Not implemented."));
 
+        public Task<IReadOnlyList<IdentityGatewayUser>> GetUsersAsync(
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<IdentityGatewayUser>>([]);
+
+        public Task<IdentityGatewayResult<bool>> SetUserActiveAsync(
+            Guid userId,
+            bool isActive,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<bool>.Success(true));
+
+        public Task<IdentityGatewayResult<bool>> CreateRoleAsync(
+            string roleName,
+            string? description,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<bool>.Success(true));
+
+        public Task<IdentityGatewayResult<bool>> DeleteRoleAsync(
+            string roleName,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<bool>.Success(true));
+
         public Task<IdentityGatewayUser?> GetUserByIdAsync(
             Guid userId,
             CancellationToken cancellationToken = default) =>
