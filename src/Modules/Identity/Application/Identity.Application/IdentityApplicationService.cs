@@ -1,5 +1,6 @@
 using Framework.Application;
 using Framework.Application.Contracts;
+using Framework.Domain;
 using Identity.Application.Contracts;
 using Identity.Application.Contracts.Security;
 using Identity.Application.Contracts.Users;
@@ -11,11 +12,12 @@ public sealed class IdentityApplicationService(IUserRepository userRepository,IP
  {
   ArgumentNullException.ThrowIfNull(request);
   if(string.IsNullOrWhiteSpace(request.Password)||request.Password.Length<10) return OperationResult<UserDto>.Failure("Password must contain at least 10 characters.");
-  var normalizedEmail=request.Email?.Trim().ToUpperInvariant();
-  if(string.IsNullOrWhiteSpace(normalizedEmail)||!normalizedEmail.Contains('@')) return OperationResult<UserDto>.Failure("A valid email address is required.");
+  var email=request.Email?.Trim();
+  if(string.IsNullOrWhiteSpace(email)||!email.Contains('@')) return OperationResult<UserDto>.Failure("A valid email address is required.");
+  var normalizedEmail=email.ToUpperInvariant();
   if(await userRepository.GetByNormalizedEmailAsync(normalizedEmail,cancellationToken) is not null) return OperationResult<UserDto>.Failure("An account with this email address already exists.");
   try {
-   var user=User.Create(request.DisplayName,request.Email,passwordHashingService.Hash(request.Password),request.PhoneNumber);
+   var user=User.Create(request.DisplayName,email,passwordHashingService.Hash(request.Password),request.PhoneNumber);
    await userRepository.AddAndSaveAsync(user,cancellationToken);
    return OperationResult<UserDto>.Success(ToDto(user));
   } catch(DomainException exception) { return OperationResult<UserDto>.Failure(exception.Message); }
