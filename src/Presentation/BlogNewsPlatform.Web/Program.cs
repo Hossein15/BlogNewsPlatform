@@ -1,3 +1,4 @@
+using Framework.Infrastructure.Configuration;
 using Identity.Infrastructure.Configuration;
 using News.Infrastructure.Configuration;
 using Blog.Infrastructure.Configuration;
@@ -15,9 +16,11 @@ using Notifications.Infrastructure.Configuration;
 using Advertisement.Infrastructure.Configuration;
 using Analytics.Infrastructure.Configuration;
 using Audit.Infrastructure.Configuration;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorPages();
+builder.Services.AddFrameworkModule(builder.Configuration);
 
 builder.Services.AddIdentityModule(builder.Configuration);
 builder.Services.AddNewsModule(builder.Configuration);
