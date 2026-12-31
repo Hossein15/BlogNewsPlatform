@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><AssemblyName>Identity.Application.Contracts</AssemblyName><RootNamespace>Identity_Application_Contracts</RootNamespace></PropertyGroup><ItemGroup><ProjectReference Include="..\..\..\..\Framework\Application\Framework.Application.Contracts\Framework.Application.Contracts.csproj" /></ItemGroup></Project>

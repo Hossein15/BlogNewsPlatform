@@ -1,0 +1,873 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Framework", "Framework", "{00000000-0000-4000-8000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Modules", "Modules", "{00000000-0000-4000-8000-000000000002}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{00000000-0000-4000-8000-000000000003}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000004}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000005}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000006}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Identity", "Identity", "{00000000-0000-4000-8000-000000000007}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000008}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000009}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000010}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "News", "News", "{00000000-0000-4000-8000-000000000011}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000012}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000013}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000014}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Blog", "Blog", "{00000000-0000-4000-8000-000000000015}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000016}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000017}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000018}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Taxonomy", "Taxonomy", "{00000000-0000-4000-8000-000000000019}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000020}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000021}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000022}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Authors", "Authors", "{00000000-0000-4000-8000-000000000023}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000024}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000025}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000026}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Media", "Media", "{00000000-0000-4000-8000-000000000027}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000028}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000029}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000030}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Publishing", "Publishing", "{00000000-0000-4000-8000-000000000031}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000032}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000033}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000034}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Comments", "Comments", "{00000000-0000-4000-8000-000000000035}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000036}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000037}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000038}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Homepage", "Homepage", "{00000000-0000-4000-8000-000000000039}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000040}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000041}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000042}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Content", "Content", "{00000000-0000-4000-8000-000000000043}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000044}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000045}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000046}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Search", "Search", "{00000000-0000-4000-8000-000000000047}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000048}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000049}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000050}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SEO", "SEO", "{00000000-0000-4000-8000-000000000051}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000052}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000053}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000054}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Newsletter", "Newsletter", "{00000000-0000-4000-8000-000000000055}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000056}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000057}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000058}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Notifications", "Notifications", "{00000000-0000-4000-8000-000000000059}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000060}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000061}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000062}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Advertisement", "Advertisement", "{00000000-0000-4000-8000-000000000063}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000064}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000065}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000066}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Analytics", "Analytics", "{00000000-0000-4000-8000-000000000067}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000068}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000069}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000070}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Audit", "Audit", "{00000000-0000-4000-8000-000000000071}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{00000000-0000-4000-8000-000000000072}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{00000000-0000-4000-8000-000000000073}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{00000000-0000-4000-8000-000000000074}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Framework.Domain", "src\Framework\Domain\Framework.Domain\Framework.Domain.csproj", "{00000000-0000-4000-8000-000000000075}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Framework.Application.Contracts", "src\Framework\Application\Framework.Application.Contracts\Framework.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000076}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Framework.Application", "src\Framework\Application\Framework.Application\Framework.Application.csproj", "{00000000-0000-4000-8000-000000000077}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Framework.Infrastructure", "src\Framework\Infrastructure\Framework.Infrastructure\Framework.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000078}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Framework.Infrastructure.Configuration", "src\Framework\Infrastructure\Framework.Infrastructure.Configuration\Framework.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000079}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Identity.Domain", "src\Modules\Identity\Domain\Identity.Domain\Identity.Domain.csproj", "{00000000-0000-4000-8000-000000000080}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Identity.Application.Contracts", "src\Modules\Identity\Application\Identity.Application.Contracts\Identity.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000081}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Identity.Application", "src\Modules\Identity\Application\Identity.Application\Identity.Application.csproj", "{00000000-0000-4000-8000-000000000082}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Identity.Infrastructure", "src\Modules\Identity\Infrastructure\Identity.Infrastructure\Identity.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000083}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Identity.Infrastructure.Configuration", "src\Modules\Identity\Infrastructure\Identity.Infrastructure.Configuration\Identity.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000084}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "News.Domain", "src\Modules\News\Domain\News.Domain\News.Domain.csproj", "{00000000-0000-4000-8000-000000000085}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "News.Application.Contracts", "src\Modules\News\Application\News.Application.Contracts\News.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000086}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "News.Application", "src\Modules\News\Application\News.Application\News.Application.csproj", "{00000000-0000-4000-8000-000000000087}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "News.Infrastructure", "src\Modules\News\Infrastructure\News.Infrastructure\News.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000088}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "News.Infrastructure.Configuration", "src\Modules\News\Infrastructure\News.Infrastructure.Configuration\News.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000089}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blog.Domain", "src\Modules\Blog\Domain\Blog.Domain\Blog.Domain.csproj", "{00000000-0000-4000-8000-000000000090}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blog.Application.Contracts", "src\Modules\Blog\Application\Blog.Application.Contracts\Blog.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000091}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blog.Application", "src\Modules\Blog\Application\Blog.Application\Blog.Application.csproj", "{00000000-0000-4000-8000-000000000092}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blog.Infrastructure", "src\Modules\Blog\Infrastructure\Blog.Infrastructure\Blog.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000093}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blog.Infrastructure.Configuration", "src\Modules\Blog\Infrastructure\Blog.Infrastructure.Configuration\Blog.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000094}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taxonomy.Domain", "src\Modules\Taxonomy\Domain\Taxonomy.Domain\Taxonomy.Domain.csproj", "{00000000-0000-4000-8000-000000000095}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taxonomy.Application.Contracts", "src\Modules\Taxonomy\Application\Taxonomy.Application.Contracts\Taxonomy.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000096}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taxonomy.Application", "src\Modules\Taxonomy\Application\Taxonomy.Application\Taxonomy.Application.csproj", "{00000000-0000-4000-8000-000000000097}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taxonomy.Infrastructure", "src\Modules\Taxonomy\Infrastructure\Taxonomy.Infrastructure\Taxonomy.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000098}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taxonomy.Infrastructure.Configuration", "src\Modules\Taxonomy\Infrastructure\Taxonomy.Infrastructure.Configuration\Taxonomy.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000099}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Authors.Domain", "src\Modules\Authors\Domain\Authors.Domain\Authors.Domain.csproj", "{00000000-0000-4000-8000-000000000100}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Authors.Application.Contracts", "src\Modules\Authors\Application\Authors.Application.Contracts\Authors.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000101}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Authors.Application", "src\Modules\Authors\Application\Authors.Application\Authors.Application.csproj", "{00000000-0000-4000-8000-000000000102}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Authors.Infrastructure", "src\Modules\Authors\Infrastructure\Authors.Infrastructure\Authors.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000103}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Authors.Infrastructure.Configuration", "src\Modules\Authors\Infrastructure\Authors.Infrastructure.Configuration\Authors.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000104}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Media.Domain", "src\Modules\Media\Domain\Media.Domain\Media.Domain.csproj", "{00000000-0000-4000-8000-000000000105}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Media.Application.Contracts", "src\Modules\Media\Application\Media.Application.Contracts\Media.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000106}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Media.Application", "src\Modules\Media\Application\Media.Application\Media.Application.csproj", "{00000000-0000-4000-8000-000000000107}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Media.Infrastructure", "src\Modules\Media\Infrastructure\Media.Infrastructure\Media.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000108}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Media.Infrastructure.Configuration", "src\Modules\Media\Infrastructure\Media.Infrastructure.Configuration\Media.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000109}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Publishing.Domain", "src\Modules\Publishing\Domain\Publishing.Domain\Publishing.Domain.csproj", "{00000000-0000-4000-8000-000000000110}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Publishing.Application.Contracts", "src\Modules\Publishing\Application\Publishing.Application.Contracts\Publishing.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000111}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Publishing.Application", "src\Modules\Publishing\Application\Publishing.Application\Publishing.Application.csproj", "{00000000-0000-4000-8000-000000000112}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Publishing.Infrastructure", "src\Modules\Publishing\Infrastructure\Publishing.Infrastructure\Publishing.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000113}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Publishing.Infrastructure.Configuration", "src\Modules\Publishing\Infrastructure\Publishing.Infrastructure.Configuration\Publishing.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000114}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Comments.Domain", "src\Modules\Comments\Domain\Comments.Domain\Comments.Domain.csproj", "{00000000-0000-4000-8000-000000000115}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Comments.Application.Contracts", "src\Modules\Comments\Application\Comments.Application.Contracts\Comments.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000116}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Comments.Application", "src\Modules\Comments\Application\Comments.Application\Comments.Application.csproj", "{00000000-0000-4000-8000-000000000117}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Comments.Infrastructure", "src\Modules\Comments\Infrastructure\Comments.Infrastructure\Comments.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000118}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Comments.Infrastructure.Configuration", "src\Modules\Comments\Infrastructure\Comments.Infrastructure.Configuration\Comments.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000119}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Homepage.Domain", "src\Modules\Homepage\Domain\Homepage.Domain\Homepage.Domain.csproj", "{00000000-0000-4000-8000-000000000120}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Homepage.Application.Contracts", "src\Modules\Homepage\Application\Homepage.Application.Contracts\Homepage.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000121}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Homepage.Application", "src\Modules\Homepage\Application\Homepage.Application\Homepage.Application.csproj", "{00000000-0000-4000-8000-000000000122}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Homepage.Infrastructure", "src\Modules\Homepage\Infrastructure\Homepage.Infrastructure\Homepage.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000123}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Homepage.Infrastructure.Configuration", "src\Modules\Homepage\Infrastructure\Homepage.Infrastructure.Configuration\Homepage.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000124}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Content.Domain", "src\Modules\Content\Domain\Content.Domain\Content.Domain.csproj", "{00000000-0000-4000-8000-000000000125}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Content.Application.Contracts", "src\Modules\Content\Application\Content.Application.Contracts\Content.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000126}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Content.Application", "src\Modules\Content\Application\Content.Application\Content.Application.csproj", "{00000000-0000-4000-8000-000000000127}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Content.Infrastructure", "src\Modules\Content\Infrastructure\Content.Infrastructure\Content.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000128}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Content.Infrastructure.Configuration", "src\Modules\Content\Infrastructure\Content.Infrastructure.Configuration\Content.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000129}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Search.Domain", "src\Modules\Search\Domain\Search.Domain\Search.Domain.csproj", "{00000000-0000-4000-8000-000000000130}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Search.Application.Contracts", "src\Modules\Search\Application\Search.Application.Contracts\Search.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000131}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Search.Application", "src\Modules\Search\Application\Search.Application\Search.Application.csproj", "{00000000-0000-4000-8000-000000000132}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Search.Infrastructure", "src\Modules\Search\Infrastructure\Search.Infrastructure\Search.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000133}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Search.Infrastructure.Configuration", "src\Modules\Search\Infrastructure\Search.Infrastructure.Configuration\Search.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000134}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SEO.Domain", "src\Modules\SEO\Domain\SEO.Domain\SEO.Domain.csproj", "{00000000-0000-4000-8000-000000000135}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SEO.Application.Contracts", "src\Modules\SEO\Application\SEO.Application.Contracts\SEO.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000136}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SEO.Application", "src\Modules\SEO\Application\SEO.Application\SEO.Application.csproj", "{00000000-0000-4000-8000-000000000137}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SEO.Infrastructure", "src\Modules\SEO\Infrastructure\SEO.Infrastructure\SEO.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000138}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SEO.Infrastructure.Configuration", "src\Modules\SEO\Infrastructure\SEO.Infrastructure.Configuration\SEO.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000139}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Newsletter.Domain", "src\Modules\Newsletter\Domain\Newsletter.Domain\Newsletter.Domain.csproj", "{00000000-0000-4000-8000-000000000140}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Newsletter.Application.Contracts", "src\Modules\Newsletter\Application\Newsletter.Application.Contracts\Newsletter.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000141}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Newsletter.Application", "src\Modules\Newsletter\Application\Newsletter.Application\Newsletter.Application.csproj", "{00000000-0000-4000-8000-000000000142}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Newsletter.Infrastructure", "src\Modules\Newsletter\Infrastructure\Newsletter.Infrastructure\Newsletter.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000143}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Newsletter.Infrastructure.Configuration", "src\Modules\Newsletter\Infrastructure\Newsletter.Infrastructure.Configuration\Newsletter.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000144}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Notifications.Domain", "src\Modules\Notifications\Domain\Notifications.Domain\Notifications.Domain.csproj", "{00000000-0000-4000-8000-000000000145}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Notifications.Application.Contracts", "src\Modules\Notifications\Application\Notifications.Application.Contracts\Notifications.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000146}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Notifications.Application", "src\Modules\Notifications\Application\Notifications.Application\Notifications.Application.csproj", "{00000000-0000-4000-8000-000000000147}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Notifications.Infrastructure", "src\Modules\Notifications\Infrastructure\Notifications.Infrastructure\Notifications.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000148}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Notifications.Infrastructure.Configuration", "src\Modules\Notifications\Infrastructure\Notifications.Infrastructure.Configuration\Notifications.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000149}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Advertisement.Domain", "src\Modules\Advertisement\Domain\Advertisement.Domain\Advertisement.Domain.csproj", "{00000000-0000-4000-8000-000000000150}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Advertisement.Application.Contracts", "src\Modules\Advertisement\Application\Advertisement.Application.Contracts\Advertisement.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000151}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Advertisement.Application", "src\Modules\Advertisement\Application\Advertisement.Application\Advertisement.Application.csproj", "{00000000-0000-4000-8000-000000000152}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Advertisement.Infrastructure", "src\Modules\Advertisement\Infrastructure\Advertisement.Infrastructure\Advertisement.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000153}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Advertisement.Infrastructure.Configuration", "src\Modules\Advertisement\Infrastructure\Advertisement.Infrastructure.Configuration\Advertisement.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000154}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Analytics.Domain", "src\Modules\Analytics\Domain\Analytics.Domain\Analytics.Domain.csproj", "{00000000-0000-4000-8000-000000000155}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Analytics.Application.Contracts", "src\Modules\Analytics\Application\Analytics.Application.Contracts\Analytics.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000156}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Analytics.Application", "src\Modules\Analytics\Application\Analytics.Application\Analytics.Application.csproj", "{00000000-0000-4000-8000-000000000157}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Analytics.Infrastructure", "src\Modules\Analytics\Infrastructure\Analytics.Infrastructure\Analytics.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000158}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Analytics.Infrastructure.Configuration", "src\Modules\Analytics\Infrastructure\Analytics.Infrastructure.Configuration\Analytics.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000159}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Audit.Domain", "src\Modules\Audit\Domain\Audit.Domain\Audit.Domain.csproj", "{00000000-0000-4000-8000-000000000160}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Audit.Application.Contracts", "src\Modules\Audit\Application\Audit.Application.Contracts\Audit.Application.Contracts.csproj", "{00000000-0000-4000-8000-000000000161}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Audit.Application", "src\Modules\Audit\Application\Audit.Application\Audit.Application.csproj", "{00000000-0000-4000-8000-000000000162}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Audit.Infrastructure", "src\Modules\Audit\Infrastructure\Audit.Infrastructure\Audit.Infrastructure.csproj", "{00000000-0000-4000-8000-000000000163}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Audit.Infrastructure.Configuration", "src\Modules\Audit\Infrastructure\Audit.Infrastructure.Configuration\Audit.Infrastructure.Configuration.csproj", "{00000000-0000-4000-8000-000000000164}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlogNewsPlatform.Web", "src\Presentation\BlogNewsPlatform.Web\BlogNewsPlatform.Web.csproj", "{00000000-0000-4000-8000-000000000165}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{00000000-0000-4000-8000-000000000075}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000075}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000075}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000075}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000076}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000076}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000076}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000076}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000077}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000077}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000077}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000077}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000078}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000078}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000078}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000078}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000079}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000079}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000079}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000079}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000080}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000080}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000080}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000080}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000081}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000081}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000081}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000081}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000082}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000082}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000082}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000082}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000083}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000083}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000083}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000083}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000084}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000084}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000084}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000084}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000085}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000085}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000085}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000085}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000086}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000086}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000086}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000086}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000087}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000087}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000087}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000087}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000088}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000088}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000088}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000088}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000089}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000089}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000089}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000089}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000090}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000090}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000090}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000090}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000091}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000091}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000091}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000091}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000092}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000092}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000092}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000092}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000093}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000093}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000093}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000093}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000094}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000094}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000094}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000094}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000095}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000095}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000095}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000095}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000096}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000096}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000096}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000096}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000097}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000097}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000097}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000097}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000098}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000098}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000098}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000098}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000099}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000099}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000099}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000099}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000100}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000100}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000100}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000100}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000101}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000101}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000101}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000101}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000102}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000102}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000102}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000102}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000103}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000103}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000103}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000103}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000104}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000104}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000104}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000104}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000105}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000105}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000105}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000105}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000106}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000106}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000106}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000106}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000107}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000107}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000107}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000107}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000108}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000108}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000108}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000108}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000109}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000109}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000109}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000109}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000110}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000110}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000110}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000110}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000111}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000111}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000111}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000111}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000112}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000112}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000112}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000112}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000113}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000113}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000113}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000113}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000114}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000114}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000114}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000114}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000115}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000115}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000115}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000115}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000116}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000116}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000116}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000116}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000117}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000117}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000117}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000117}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000118}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000118}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000118}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000118}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000119}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000119}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000119}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000119}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000120}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000120}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000120}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000120}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000121}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000121}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000121}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000121}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000122}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000122}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000122}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000122}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000123}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000123}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000123}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000123}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000124}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000124}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000124}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000124}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000125}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000125}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000125}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000125}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000126}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000126}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000126}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000126}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000127}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000127}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000127}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000127}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000128}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000128}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000128}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000128}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000129}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000129}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000129}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000129}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000130}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000130}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000130}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000130}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000131}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000131}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000131}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000131}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000132}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000132}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000132}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000132}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000133}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000133}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000133}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000133}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000134}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000134}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000134}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000134}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000135}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000135}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000135}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000135}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000136}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000136}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000136}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000136}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000137}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000137}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000137}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000137}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000138}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000138}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000138}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000138}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000139}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000139}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000139}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000139}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000140}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000140}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000140}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000140}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000141}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000141}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000141}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000141}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000142}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000142}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000142}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000142}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000143}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000143}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000143}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000143}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000144}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000144}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000144}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000144}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000145}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000145}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000145}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000145}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000146}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000146}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000146}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000146}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000147}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000147}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000147}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000147}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000148}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000148}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000148}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000148}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000149}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000149}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000149}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000149}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000150}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000150}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000150}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000150}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000151}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000151}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000151}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000151}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000152}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000152}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000152}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000152}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000153}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000153}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000153}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000153}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000154}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000154}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000154}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000154}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000155}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000155}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000155}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000155}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000156}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000156}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000156}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000156}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000157}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000157}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000157}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000157}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000158}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000158}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000158}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000158}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000159}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000159}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000159}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000159}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000160}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000160}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000160}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000160}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000161}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000161}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000161}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000161}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000162}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000162}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000162}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000162}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000163}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000163}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000163}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000163}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000164}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000164}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000164}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000164}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00000000-0000-4000-8000-000000000165}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000165}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000165}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000165}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{00000000-0000-4000-8000-000000000004} = {00000000-0000-4000-8000-000000000001}
+		{00000000-0000-4000-8000-000000000005} = {00000000-0000-4000-8000-000000000001}
+		{00000000-0000-4000-8000-000000000006} = {00000000-0000-4000-8000-000000000001}
+		{00000000-0000-4000-8000-000000000007} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000008} = {00000000-0000-4000-8000-000000000007}
+		{00000000-0000-4000-8000-000000000009} = {00000000-0000-4000-8000-000000000007}
+		{00000000-0000-4000-8000-000000000010} = {00000000-0000-4000-8000-000000000007}
+		{00000000-0000-4000-8000-000000000011} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000012} = {00000000-0000-4000-8000-000000000011}
+		{00000000-0000-4000-8000-000000000013} = {00000000-0000-4000-8000-000000000011}
+		{00000000-0000-4000-8000-000000000014} = {00000000-0000-4000-8000-000000000011}
+		{00000000-0000-4000-8000-000000000015} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000016} = {00000000-0000-4000-8000-000000000015}
+		{00000000-0000-4000-8000-000000000017} = {00000000-0000-4000-8000-000000000015}
+		{00000000-0000-4000-8000-000000000018} = {00000000-0000-4000-8000-000000000015}
+		{00000000-0000-4000-8000-000000000019} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000020} = {00000000-0000-4000-8000-000000000019}
+		{00000000-0000-4000-8000-000000000021} = {00000000-0000-4000-8000-000000000019}
+		{00000000-0000-4000-8000-000000000022} = {00000000-0000-4000-8000-000000000019}
+		{00000000-0000-4000-8000-000000000023} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000024} = {00000000-0000-4000-8000-000000000023}
+		{00000000-0000-4000-8000-000000000025} = {00000000-0000-4000-8000-000000000023}
+		{00000000-0000-4000-8000-000000000026} = {00000000-0000-4000-8000-000000000023}
+		{00000000-0000-4000-8000-000000000027} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000028} = {00000000-0000-4000-8000-000000000027}
+		{00000000-0000-4000-8000-000000000029} = {00000000-0000-4000-8000-000000000027}
+		{00000000-0000-4000-8000-000000000030} = {00000000-0000-4000-8000-000000000027}
+		{00000000-0000-4000-8000-000000000031} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000032} = {00000000-0000-4000-8000-000000000031}
+		{00000000-0000-4000-8000-000000000033} = {00000000-0000-4000-8000-000000000031}
+		{00000000-0000-4000-8000-000000000034} = {00000000-0000-4000-8000-000000000031}
+		{00000000-0000-4000-8000-000000000035} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000036} = {00000000-0000-4000-8000-000000000035}
+		{00000000-0000-4000-8000-000000000037} = {00000000-0000-4000-8000-000000000035}
+		{00000000-0000-4000-8000-000000000038} = {00000000-0000-4000-8000-000000000035}
+		{00000000-0000-4000-8000-000000000039} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000040} = {00000000-0000-4000-8000-000000000039}
+		{00000000-0000-4000-8000-000000000041} = {00000000-0000-4000-8000-000000000039}
+		{00000000-0000-4000-8000-000000000042} = {00000000-0000-4000-8000-000000000039}
+		{00000000-0000-4000-8000-000000000043} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000044} = {00000000-0000-4000-8000-000000000043}
+		{00000000-0000-4000-8000-000000000045} = {00000000-0000-4000-8000-000000000043}
+		{00000000-0000-4000-8000-000000000046} = {00000000-0000-4000-8000-000000000043}
+		{00000000-0000-4000-8000-000000000047} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000048} = {00000000-0000-4000-8000-000000000047}
+		{00000000-0000-4000-8000-000000000049} = {00000000-0000-4000-8000-000000000047}
+		{00000000-0000-4000-8000-000000000050} = {00000000-0000-4000-8000-000000000047}
+		{00000000-0000-4000-8000-000000000051} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000052} = {00000000-0000-4000-8000-000000000051}
+		{00000000-0000-4000-8000-000000000053} = {00000000-0000-4000-8000-000000000051}
+		{00000000-0000-4000-8000-000000000054} = {00000000-0000-4000-8000-000000000051}
+		{00000000-0000-4000-8000-000000000055} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000056} = {00000000-0000-4000-8000-000000000055}
+		{00000000-0000-4000-8000-000000000057} = {00000000-0000-4000-8000-000000000055}
+		{00000000-0000-4000-8000-000000000058} = {00000000-0000-4000-8000-000000000055}
+		{00000000-0000-4000-8000-000000000059} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000060} = {00000000-0000-4000-8000-000000000059}
+		{00000000-0000-4000-8000-000000000061} = {00000000-0000-4000-8000-000000000059}
+		{00000000-0000-4000-8000-000000000062} = {00000000-0000-4000-8000-000000000059}
+		{00000000-0000-4000-8000-000000000063} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000064} = {00000000-0000-4000-8000-000000000063}
+		{00000000-0000-4000-8000-000000000065} = {00000000-0000-4000-8000-000000000063}
+		{00000000-0000-4000-8000-000000000066} = {00000000-0000-4000-8000-000000000063}
+		{00000000-0000-4000-8000-000000000067} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000068} = {00000000-0000-4000-8000-000000000067}
+		{00000000-0000-4000-8000-000000000069} = {00000000-0000-4000-8000-000000000067}
+		{00000000-0000-4000-8000-000000000070} = {00000000-0000-4000-8000-000000000067}
+		{00000000-0000-4000-8000-000000000071} = {00000000-0000-4000-8000-000000000002}
+		{00000000-0000-4000-8000-000000000072} = {00000000-0000-4000-8000-000000000071}
+		{00000000-0000-4000-8000-000000000073} = {00000000-0000-4000-8000-000000000071}
+		{00000000-0000-4000-8000-000000000074} = {00000000-0000-4000-8000-000000000071}
+		{00000000-0000-4000-8000-000000000075} = {00000000-0000-4000-8000-000000000004}
+		{00000000-0000-4000-8000-000000000076} = {00000000-0000-4000-8000-000000000005}
+		{00000000-0000-4000-8000-000000000077} = {00000000-0000-4000-8000-000000000005}
+		{00000000-0000-4000-8000-000000000078} = {00000000-0000-4000-8000-000000000006}
+		{00000000-0000-4000-8000-000000000079} = {00000000-0000-4000-8000-000000000006}
+		{00000000-0000-4000-8000-000000000080} = {00000000-0000-4000-8000-000000000008}
+		{00000000-0000-4000-8000-000000000081} = {00000000-0000-4000-8000-000000000009}
+		{00000000-0000-4000-8000-000000000082} = {00000000-0000-4000-8000-000000000009}
+		{00000000-0000-4000-8000-000000000083} = {00000000-0000-4000-8000-000000000010}
+		{00000000-0000-4000-8000-000000000084} = {00000000-0000-4000-8000-000000000010}
+		{00000000-0000-4000-8000-000000000085} = {00000000-0000-4000-8000-000000000012}
+		{00000000-0000-4000-8000-000000000086} = {00000000-0000-4000-8000-000000000013}
+		{00000000-0000-4000-8000-000000000087} = {00000000-0000-4000-8000-000000000013}
+		{00000000-0000-4000-8000-000000000088} = {00000000-0000-4000-8000-000000000014}
+		{00000000-0000-4000-8000-000000000089} = {00000000-0000-4000-8000-000000000014}
+		{00000000-0000-4000-8000-000000000090} = {00000000-0000-4000-8000-000000000016}
+		{00000000-0000-4000-8000-000000000091} = {00000000-0000-4000-8000-000000000017}
+		{00000000-0000-4000-8000-000000000092} = {00000000-0000-4000-8000-000000000017}
+		{00000000-0000-4000-8000-000000000093} = {00000000-0000-4000-8000-000000000018}
+		{00000000-0000-4000-8000-000000000094} = {00000000-0000-4000-8000-000000000018}
+		{00000000-0000-4000-8000-000000000095} = {00000000-0000-4000-8000-000000000020}
+		{00000000-0000-4000-8000-000000000096} = {00000000-0000-4000-8000-000000000021}
+		{00000000-0000-4000-8000-000000000097} = {00000000-0000-4000-8000-000000000021}
+		{00000000-0000-4000-8000-000000000098} = {00000000-0000-4000-8000-000000000022}
+		{00000000-0000-4000-8000-000000000099} = {00000000-0000-4000-8000-000000000022}
+		{00000000-0000-4000-8000-000000000100} = {00000000-0000-4000-8000-000000000024}
+		{00000000-0000-4000-8000-000000000101} = {00000000-0000-4000-8000-000000000025}
+		{00000000-0000-4000-8000-000000000102} = {00000000-0000-4000-8000-000000000025}
+		{00000000-0000-4000-8000-000000000103} = {00000000-0000-4000-8000-000000000026}
+		{00000000-0000-4000-8000-000000000104} = {00000000-0000-4000-8000-000000000026}
+		{00000000-0000-4000-8000-000000000105} = {00000000-0000-4000-8000-000000000028}
+		{00000000-0000-4000-8000-000000000106} = {00000000-0000-4000-8000-000000000029}
+		{00000000-0000-4000-8000-000000000107} = {00000000-0000-4000-8000-000000000029}
+		{00000000-0000-4000-8000-000000000108} = {00000000-0000-4000-8000-000000000030}
+		{00000000-0000-4000-8000-000000000109} = {00000000-0000-4000-8000-000000000030}
+		{00000000-0000-4000-8000-000000000110} = {00000000-0000-4000-8000-000000000032}
+		{00000000-0000-4000-8000-000000000111} = {00000000-0000-4000-8000-000000000033}
+		{00000000-0000-4000-8000-000000000112} = {00000000-0000-4000-8000-000000000033}
+		{00000000-0000-4000-8000-000000000113} = {00000000-0000-4000-8000-000000000034}
+		{00000000-0000-4000-8000-000000000114} = {00000000-0000-4000-8000-000000000034}
+		{00000000-0000-4000-8000-000000000115} = {00000000-0000-4000-8000-000000000036}
+		{00000000-0000-4000-8000-000000000116} = {00000000-0000-4000-8000-000000000037}
+		{00000000-0000-4000-8000-000000000117} = {00000000-0000-4000-8000-000000000037}
+		{00000000-0000-4000-8000-000000000118} = {00000000-0000-4000-8000-000000000038}
+		{00000000-0000-4000-8000-000000000119} = {00000000-0000-4000-8000-000000000038}
+		{00000000-0000-4000-8000-000000000120} = {00000000-0000-4000-8000-000000000040}
+		{00000000-0000-4000-8000-000000000121} = {00000000-0000-4000-8000-000000000041}
+		{00000000-0000-4000-8000-000000000122} = {00000000-0000-4000-8000-000000000041}
+		{00000000-0000-4000-8000-000000000123} = {00000000-0000-4000-8000-000000000042}
+		{00000000-0000-4000-8000-000000000124} = {00000000-0000-4000-8000-000000000042}
+		{00000000-0000-4000-8000-000000000125} = {00000000-0000-4000-8000-000000000044}
+		{00000000-0000-4000-8000-000000000126} = {00000000-0000-4000-8000-000000000045}
+		{00000000-0000-4000-8000-000000000127} = {00000000-0000-4000-8000-000000000045}
+		{00000000-0000-4000-8000-000000000128} = {00000000-0000-4000-8000-000000000046}
+		{00000000-0000-4000-8000-000000000129} = {00000000-0000-4000-8000-000000000046}
+		{00000000-0000-4000-8000-000000000130} = {00000000-0000-4000-8000-000000000048}
+		{00000000-0000-4000-8000-000000000131} = {00000000-0000-4000-8000-000000000049}
+		{00000000-0000-4000-8000-000000000132} = {00000000-0000-4000-8000-000000000049}
+		{00000000-0000-4000-8000-000000000133} = {00000000-0000-4000-8000-000000000050}
+		{00000000-0000-4000-8000-000000000134} = {00000000-0000-4000-8000-000000000050}
+		{00000000-0000-4000-8000-000000000135} = {00000000-0000-4000-8000-000000000052}
+		{00000000-0000-4000-8000-000000000136} = {00000000-0000-4000-8000-000000000053}
+		{00000000-0000-4000-8000-000000000137} = {00000000-0000-4000-8000-000000000053}
+		{00000000-0000-4000-8000-000000000138} = {00000000-0000-4000-8000-000000000054}
+		{00000000-0000-4000-8000-000000000139} = {00000000-0000-4000-8000-000000000054}
+		{00000000-0000-4000-8000-000000000140} = {00000000-0000-4000-8000-000000000056}
+		{00000000-0000-4000-8000-000000000141} = {00000000-0000-4000-8000-000000000057}
+		{00000000-0000-4000-8000-000000000142} = {00000000-0000-4000-8000-000000000057}
+		{00000000-0000-4000-8000-000000000143} = {00000000-0000-4000-8000-000000000058}
+		{00000000-0000-4000-8000-000000000144} = {00000000-0000-4000-8000-000000000058}
+		{00000000-0000-4000-8000-000000000145} = {00000000-0000-4000-8000-000000000060}
+		{00000000-0000-4000-8000-000000000146} = {00000000-0000-4000-8000-000000000061}
+		{00000000-0000-4000-8000-000000000147} = {00000000-0000-4000-8000-000000000061}
+		{00000000-0000-4000-8000-000000000148} = {00000000-0000-4000-8000-000000000062}
+		{00000000-0000-4000-8000-000000000149} = {00000000-0000-4000-8000-000000000062}
+		{00000000-0000-4000-8000-000000000150} = {00000000-0000-4000-8000-000000000064}
+		{00000000-0000-4000-8000-000000000151} = {00000000-0000-4000-8000-000000000065}
+		{00000000-0000-4000-8000-000000000152} = {00000000-0000-4000-8000-000000000065}
+		{00000000-0000-4000-8000-000000000153} = {00000000-0000-4000-8000-000000000066}
+		{00000000-0000-4000-8000-000000000154} = {00000000-0000-4000-8000-000000000066}
+		{00000000-0000-4000-8000-000000000155} = {00000000-0000-4000-8000-000000000068}
+		{00000000-0000-4000-8000-000000000156} = {00000000-0000-4000-8000-000000000069}
+		{00000000-0000-4000-8000-000000000157} = {00000000-0000-4000-8000-000000000069}
+		{00000000-0000-4000-8000-000000000158} = {00000000-0000-4000-8000-000000000070}
+		{00000000-0000-4000-8000-000000000159} = {00000000-0000-4000-8000-000000000070}
+		{00000000-0000-4000-8000-000000000160} = {00000000-0000-4000-8000-000000000072}
+		{00000000-0000-4000-8000-000000000161} = {00000000-0000-4000-8000-000000000073}
+		{00000000-0000-4000-8000-000000000162} = {00000000-0000-4000-8000-000000000073}
+		{00000000-0000-4000-8000-000000000163} = {00000000-0000-4000-8000-000000000074}
+		{00000000-0000-4000-8000-000000000164} = {00000000-0000-4000-8000-000000000074}
+		{00000000-0000-4000-8000-000000000165} = {00000000-0000-4000-8000-000000000003}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {00000000-0000-4000-8000-000000000166}
+	EndGlobalSection
+EndGlobal

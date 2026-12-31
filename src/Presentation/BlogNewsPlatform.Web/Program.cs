@@ -1,0 +1,22 @@
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddRazorPages();
+builder.Services.AddIdentityModule(builder.Configuration);
+builder.Services.AddNewsModule(builder.Configuration);
+builder.Services.AddBlogModule(builder.Configuration);
+builder.Services.AddTaxonomyModule(builder.Configuration);
+builder.Services.AddAuthorsModule(builder.Configuration);
+builder.Services.AddMediaModule(builder.Configuration);
+builder.Services.AddPublishingModule(builder.Configuration);
+builder.Services.AddCommentsModule(builder.Configuration);
+builder.Services.AddHomepageModule(builder.Configuration);
+builder.Services.AddContentModule(builder.Configuration);
+builder.Services.AddSearchModule(builder.Configuration);
+builder.Services.AddSEOModule(builder.Configuration);
+builder.Services.AddNewsletterModule(builder.Configuration);
+builder.Services.AddNotificationsModule(builder.Configuration);
+builder.Services.AddAdvertisementModule(builder.Configuration);
+builder.Services.AddAnalyticsModule(builder.Configuration);
+builder.Services.AddAuditModule(builder.Configuration);
+var app = builder.Build();
+if (!app.Environment.IsDevelopment()) { app.UseExceptionHandler("/Error"); app.UseHsts(); }
+app.UseHttpsRedirection(); app.UseStaticFiles(); app.UseRouting(); app.UseAuthorization(); app.MapRazorPages(); app.Run();

@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><AssemblyName>Comments.Domain</AssemblyName><RootNamespace>Comments_Domain</RootNamespace></PropertyGroup><ItemGroup><ProjectReference Include="..\..\..\..\Framework\Domain\Framework.Domain\Framework.Domain.csproj" /></ItemGroup></Project>
