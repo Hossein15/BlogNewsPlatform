@@ -7,8 +7,6 @@
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Domain\Identity.Domain\Identity.Domain.csproj" />
     <ProjectReference Include="..\..\Application\Identity.Application.Contracts\Identity.Application.Contracts.csproj" />
-    <ProjectReference Include="..\..\..\..\Framework\Framework.Infrastructure\Framework.Infrastructure.csproj" />
   </ItemGroup>
 </Project>
