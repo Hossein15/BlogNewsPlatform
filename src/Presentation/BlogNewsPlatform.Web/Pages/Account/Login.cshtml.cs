@@ -44,8 +44,12 @@ public sealed class LoginModel(IIdentityApplicationService identityApplicationSe
             new(IdentityOptions.ClaimsIdentity.SecurityStampClaimType, authenticatedUser.SecurityStamp)
         };
 
-        if (authenticatedUser.User.IsAdministrator)
-            claims.Add(new Claim(ClaimTypes.Role, "Administrator"));
+        var roles = await identityApplicationService.GetRolesAsync(
+            authenticatedUser.User.Id,
+            cancellationToken);
+
+        foreach (var role in roles)
+            claims.Add(new Claim(ClaimTypes.Role, role));
 
         var identity = new ClaimsIdentity(
             claims,
@@ -69,8 +73,7 @@ public sealed class LoginModel(IIdentityApplicationService identityApplicationSe
 
     public sealed class LoginInput
     {
-        [Required(ErrorMessage = "ایمیل الزامی است.")]
-        [EmailAddress(ErrorMessage = "فرمت ایمیل معتبر نیست.")]
+        [Required(ErrorMessage = "ایمیل یا شماره موبایل الزامی است.")]
         public string Email { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "رمز عبور الزامی است.")]
