@@ -26,6 +26,12 @@
                     {
                         <form method="post" asp-page-handler="Publish"><input type="hidden" name="id" value="@article.Id" /><button type="submit">انتشار</button></form>
                     }
+                    <form method="post" asp-page-handler="Schedule">
+                        <input type="hidden" name="id" value="@article.Id" />
+                        <label>زمان انتشار (UTC)</label>
+                        <input type="datetime-local" name="scheduledForUtc" required />
+                        <button type="submit">زمان‌بندی</button>
+                    </form>
                     <form method="post" asp-page-handler="Archive"><input type="hidden" name="id" value="@article.Id" /><button type="submit">بایگانی</button></form>
                     <form method="post" asp-page-handler="Delete"><input type="hidden" name="id" value="@article.Id" /><button type="submit">حذف</button></form>
                 </td>

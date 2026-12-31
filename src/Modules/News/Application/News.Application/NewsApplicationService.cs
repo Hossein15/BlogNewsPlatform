@@ -112,6 +112,20 @@ public sealed class NewsApplicationService(
     public Task<OperationResult> DeleteAsync(Guid articleId, CancellationToken cancellationToken = default) =>
         ChangeStatusAsync(articleId, article => article.SoftDelete(), cancellationToken);
 
+    public async Task<int> PublishScheduledAsync(CancellationToken cancellationToken = default)
+    {
+        var utcNow = DateTimeOffset.UtcNow;
+        var dueArticles = await newsRepository.GetDueForPublishingAsync(utcNow, cancellationToken);
+
+        foreach (var article in dueArticles)
+        {
+            article.Publish(utcNow);
+            await newsRepository.UpdateAndSaveAsync(article, cancellationToken);
+        }
+
+        return dueArticles.Count;
+    }
+
     private async Task<OperationResult> ChangeStatusAsync(
         Guid articleId,
         Action<NewsArticle> change,

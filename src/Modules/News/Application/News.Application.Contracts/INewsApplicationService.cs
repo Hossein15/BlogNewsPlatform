@@ -14,4 +14,5 @@ public interface INewsApplicationService : IApplicationService
     Task<OperationResult> ScheduleAsync(Guid articleId, DateTimeOffset scheduledForUtc, CancellationToken cancellationToken = default);
     Task<OperationResult> ArchiveAsync(Guid articleId, CancellationToken cancellationToken = default);
     Task<OperationResult> DeleteAsync(Guid articleId, CancellationToken cancellationToken = default);
+    Task<int> PublishScheduledAsync(CancellationToken cancellationToken = default);
 }

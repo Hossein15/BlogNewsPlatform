@@ -71,6 +71,15 @@ public sealed class NewsRepository(NewsDbContext dbContext)
         return new PagedResult<NewsArticle>(items, query.PageNumber, query.PageSize, totalCount);
     }
 
+    public async Task<IReadOnlyCollection<NewsArticle>> GetDueForPublishingAsync(
+        DateTimeOffset utcNow,
+        CancellationToken cancellationToken = default) =>
+        await dbContext.Set<NewsArticle>()
+            .Where(article => !article.IsDeleted &&
+                              article.Status == NewsStatus.Scheduled &&
+                              article.ScheduledForUtc <= utcNow)
+            .ToArrayAsync(cancellationToken);
+
     public async Task AddAndSaveAsync(NewsArticle article, CancellationToken cancellationToken = default)
     {
         await dbContext.Set<NewsArticle>().AddAsync(article, cancellationToken);

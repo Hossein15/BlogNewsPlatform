@@ -23,6 +23,7 @@ public static class NewsModuleBootstrapper
 
         services.AddScoped<INewsRepository, NewsRepository>();
         services.AddScoped<INewsApplicationService, NewsApplicationService>();
+        services.AddHostedService<ScheduledNewsPublishingService>();
         return services;
     }
 }

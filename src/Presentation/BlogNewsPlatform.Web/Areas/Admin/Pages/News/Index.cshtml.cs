@@ -28,6 +28,14 @@ public sealed class IndexModel(INewsApplicationService newsApplicationService) :
         return RedirectToPage();
     }
 
+    public async Task<IActionResult> OnPostScheduleAsync(Guid id, DateTimeOffset scheduledForUtc, CancellationToken cancellationToken)
+    {
+        var result = await newsApplicationService.ScheduleAsync(id, scheduledForUtc, cancellationToken);
+        if (!result.Succeeded)
+            TempData["Error"] = string.Join(" ", result.Errors);
+        return RedirectToPage();
+    }
+
     public async Task<IActionResult> OnPostArchiveAsync(Guid id, CancellationToken cancellationToken)
     {
         var result = await newsApplicationService.ArchiveAsync(id, cancellationToken);
