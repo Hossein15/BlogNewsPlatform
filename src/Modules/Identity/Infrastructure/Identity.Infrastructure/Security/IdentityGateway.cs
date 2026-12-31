@@ -9,8 +9,7 @@ namespace Identity.Infrastructure.Security;
 public sealed class IdentityGateway(
     UserManager<ApplicationUser> userManager,
     RoleManager<ApplicationRole> roleManager,
-    SignInManager<ApplicationUser> signInManager,
-    IdentityDbContext dbContext) : IIdentityGateway
+    SignInManager<ApplicationUser> signInManager) : IIdentityGateway
 {
     private const string CustomerRole = "Customer";
     private const string AdministratorRole = "Administrator";
