@@ -1,8 +1,6 @@
 using Identity.Application;
-using Identity.Application.Contracts.Security;
+using Identity.Application.Contracts;
 using Identity.Application.Contracts.Users;
-using Identity.Domain.Users;
-using Identity.Infrastructure.Security;
 using Xunit;
 
 namespace Identity.Application.Tests;
@@ -10,119 +8,138 @@ namespace Identity.Application.Tests;
 public sealed class IdentityApplicationServiceTests
 {
     [Fact]
-    public async Task RegisterAndAuthenticate_ShouldSucceed()
+    public async Task RegisterAsync_ShouldRejectPasswordShorterThanPolicy()
     {
-        var repository = new FakeUserRepository();
-        var service = CreateService(repository);
-
-        var registration = await service.RegisterAsync(
-            new RegisterUserRequest("Test User", "test@example.com", "StrongPassword123"));
-
-        Assert.True(registration.Succeeded);
-        Assert.NotNull(registration.Value);
-
-        var authentication = await service.AuthenticateAsync(
-            new LoginRequest("TEST@example.com", "StrongPassword123"));
-
-        Assert.True(authentication.Succeeded);
-        Assert.NotNull(authentication.Value);
-        Assert.Equal(registration.Value.Id, authentication.Value.User.Id);
-    }
-
-    [Fact]
-    public async Task RegisterAsync_ShouldRejectDuplicateEmailIgnoringCase()
-    {
-        var repository = new FakeUserRepository();
-        var service = CreateService(repository);
-
-        var first = await service.RegisterAsync(
-            new RegisterUserRequest("First User", "same@example.com", "StrongPassword123"));
-        var second = await service.RegisterAsync(
-            new RegisterUserRequest("Second User", "SAME@example.com", "StrongPassword123"));
-
-        Assert.True(first.Succeeded);
-        Assert.False(second.Succeeded);
-    }
-
-    [Fact]
-    public async Task RegisterAsync_ShouldRejectShortPassword()
-    {
-        var service = CreateService(new FakeUserRepository());
+        var gateway = new FakeIdentityGateway();
+        var service = new IdentityApplicationService(gateway);
 
         var result = await service.RegisterAsync(
-            new RegisterUserRequest("Test User", "short@example.com", "short"));
+            new RegisterUserRequest("Test User", "test@example.com", "short"));
 
         Assert.False(result.Succeeded);
+        Assert.False(gateway.RegisterWasCalled);
     }
 
     [Fact]
-    public async Task ValidateSessionAsync_ShouldRejectSessionAfterAccountDeactivation()
+    public async Task RegisterAsync_ShouldDelegateValidRegistrationToIdentityGateway()
     {
-        var repository = new FakeUserRepository();
-        var service = CreateService(repository);
+        var gateway = new FakeIdentityGateway();
+        var service = new IdentityApplicationService(gateway);
 
-        var registration = await service.RegisterAsync(
-            new RegisterUserRequest("Test User", "session@example.com", "StrongPassword123"));
-        var authentication = await service.AuthenticateAsync(
-            new LoginRequest("session@example.com", "StrongPassword123"));
+        var result = await service.RegisterAsync(
+            new RegisterUserRequest("Test User", "test@example.com", "StrongPassword123"));
 
-        Assert.True(registration.Succeeded);
-        Assert.True(authentication.Succeeded);
-
-        var user = await repository.GetByIdAsync(registration.Value!.Id);
-        Assert.NotNull(user);
-        user.Deactivate();
-        await repository.UpdateAndSaveAsync(user);
-
-        var isSessionValid = await service.ValidateSessionAsync(
-            user.Id,
-            authentication.Value!.SecurityStamp);
-
-        Assert.False(isSessionValid);
+        Assert.True(result.Succeeded);
+        Assert.NotNull(result.Value);
+        Assert.Equal("test@example.com", result.Value.Email);
+        Assert.True(gateway.RegisterWasCalled);
     }
 
-    private static IdentityApplicationService CreateService(FakeUserRepository repository)
+    private sealed class FakeIdentityGateway : IIdentityGateway
     {
-        IPasswordHashingService passwordHashingService = new PasswordHashingService();
-        return new IdentityApplicationService(repository, passwordHashingService);
-    }
+        public bool RegisterWasCalled { get; private set; }
 
-    private sealed class FakeUserRepository : IUserRepository
-    {
-        private readonly Dictionary<Guid, User> _users = [];
-
-        public Task<User?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
-            Task.FromResult(_users.GetValueOrDefault(id));
-
-        public Task<bool> ExistsAsync(Guid id, CancellationToken cancellationToken = default) =>
-            Task.FromResult(_users.ContainsKey(id));
-
-        public Task AddAsync(User aggregate, CancellationToken cancellationToken = default)
+        public Task<IdentityGatewayResult<IdentityGatewayUser>> RegisterAsync(
+            RegisterUserRequest request,
+            CancellationToken cancellationToken = default)
         {
-            _users.Add(aggregate.Id, aggregate);
-            return Task.CompletedTask;
+            RegisterWasCalled = true;
+            return Task.FromResult(IdentityGatewayResult<IdentityGatewayUser>.Success(
+                new IdentityGatewayUser(
+                    Guid.NewGuid(),
+                    request.DisplayName,
+                    request.Email,
+                    request.PhoneNumber,
+                    false,
+                    false,
+                    true,
+                    false,
+                    DateTimeOffset.UtcNow,
+                    "test-security-stamp")));
         }
 
-        public void Update(User aggregate) => _users[aggregate.Id] = aggregate;
-
-        public void Remove(User aggregate) => _users.Remove(aggregate.Id);
-
-        public Task<User?> GetByNormalizedEmailAsync(
-            string normalizedEmail,
+        public Task<IdentityGatewayResult<IdentityGatewayUser>> AuthenticateAsync(
+            LoginRequest request,
             CancellationToken cancellationToken = default) =>
-            Task.FromResult(_users.Values.FirstOrDefault(
-                user => user.NormalizedEmail == normalizedEmail));
+            Task.FromResult(IdentityGatewayResult<IdentityGatewayUser>.Failure("Not implemented."));
 
-        public Task AddAndSaveAsync(User user, CancellationToken cancellationToken = default)
-        {
-            _users.Add(user.Id, user);
-            return Task.CompletedTask;
-        }
+        public Task<IdentityGatewayUser?> GetUserByIdAsync(
+            Guid userId,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult<IdentityGatewayUser?>(null);
 
-        public Task UpdateAndSaveAsync(User user, CancellationToken cancellationToken = default)
-        {
-            _users[user.Id] = user;
-            return Task.CompletedTask;
-        }
+        public Task<IdentityGatewayResult<IdentityGatewayUser>> UpdateProfileAsync(
+            Guid userId,
+            ProfileUpdateRequest request,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<IdentityGatewayUser>.Failure("Not implemented."));
+
+        public Task<bool> ValidateSessionAsync(
+            Guid userId,
+            string securityStamp,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(false);
+
+        public Task<IdentityGatewayResult<bool>> AssignRoleAsync(
+            Guid userId,
+            string roleName,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<bool>.Failure("Not implemented."));
+
+        public Task<IdentityGatewayResult<bool>> RemoveRoleAsync(
+            Guid userId,
+            string roleName,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<bool>.Failure("Not implemented."));
+
+        public Task<IReadOnlyList<string>> GetRolesAsync(
+            Guid userId,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<string>>([]);
+
+        public Task<IReadOnlyList<string>> GetAvailableRolesAsync(
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<string>>([]);
+
+        public Task<IdentityGatewayResult<string>> GeneratePasswordResetTokenAsync(
+            string email,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<string>.Failure("Not implemented."));
+
+        public Task<IdentityGatewayResult<bool>> ResetPasswordAsync(
+            string email,
+            string token,
+            string newPassword,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<bool>.Failure("Not implemented."));
+
+        public Task<IdentityGatewayResult<string>> GenerateEmailConfirmationTokenAsync(
+            string email,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<string>.Failure("Not implemented."));
+
+        public Task<IdentityGatewayResult<bool>> ConfirmEmailAsync(
+            string userId,
+            string token,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<bool>.Failure("Not implemented."));
+
+        public Task<IdentityGatewayResult<string>> GeneratePhoneNumberChangeTokenAsync(
+            string userId,
+            string phoneNumber,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<string>.Failure("Not implemented."));
+
+        public Task<IdentityGatewayResult<bool>> ConfirmPhoneNumberAsync(
+            string userId,
+            string phoneNumber,
+            string token,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<bool>.Failure("Not implemented."));
+
+        public Task<IdentityGatewayResult<bool>> RevokeAllSessionsAsync(
+            Guid userId,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<bool>.Failure("Not implemented."));
     }
 }
