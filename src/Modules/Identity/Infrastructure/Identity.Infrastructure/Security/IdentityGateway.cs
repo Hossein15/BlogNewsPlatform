@@ -1,0 +1,360 @@
+using Identity.Application.Contracts;
+using Identity.Application.Contracts.Users;
+using Identity.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+
+namespace Identity.Infrastructure.Security;
+
+public sealed class IdentityGateway(
+    UserManager<ApplicationUser> userManager,
+    RoleManager<ApplicationRole> roleManager,
+    SignInManager<ApplicationUser> signInManager,
+    IdentityDbContext dbContext) : IIdentityGateway
+{
+    private const string CustomerRole = "Customer";
+    private const string AdministratorRole = "Administrator";
+
+    public async Task<IdentityGatewayResult<IdentityGatewayUser>> RegisterAsync(
+        RegisterUserRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var user = new ApplicationUser
+        {
+            Id = Guid.NewGuid(),
+            UserName = request.Email.Trim(),
+            Email = request.Email.Trim(),
+            DisplayName = request.DisplayName.Trim(),
+            PhoneNumber = string.IsNullOrWhiteSpace(request.PhoneNumber)
+                ? null
+                : request.PhoneNumber.Trim(),
+            IsActive = true,
+            EmailConfirmed = false,
+            PhoneNumberConfirmed = false
+        };
+
+        var createResult = await userManager.CreateAsync(user, request.Password);
+        if (!createResult.Succeeded)
+            return Failure<IdentityGatewayUser>(createResult);
+
+        var roleResult = await EnsureRoleAsync(CustomerRole, "Registered customer account", true);
+        if (!roleResult.Succeeded)
+        {
+            await userManager.DeleteAsync(user);
+            return Failure<IdentityGatewayUser>(roleResult);
+        }
+
+        var addRoleResult = await userManager.AddToRoleAsync(user, CustomerRole);
+        if (!addRoleResult.Succeeded)
+        {
+            await userManager.DeleteAsync(user);
+            return Failure<IdentityGatewayUser>(addRoleResult);
+        }
+
+        return IdentityGatewayResult<IdentityGatewayUser>.Success(
+            await MapUserAsync(user));
+    }
+
+    public async Task<IdentityGatewayResult<IdentityGatewayUser>> AuthenticateAsync(
+        LoginRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var identifier = request.Email.Trim();
+        var user = await userManager.FindByEmailAsync(identifier);
+
+        if (user is null)
+        {
+            var normalizedPhone = identifier;
+            user = await userManager.Users.FirstOrDefaultAsync(
+                candidate => candidate.PhoneNumber == normalizedPhone,
+                cancellationToken);
+        }
+
+        if (user is null || !user.IsActive)
+            return IdentityGatewayResult<IdentityGatewayUser>.Failure("Email, phone number, or password is incorrect.");
+
+        var signInResult = await signInManager.CheckPasswordSignInAsync(
+            user,
+            request.Password,
+            lockoutOnFailure: true);
+
+        if (signInResult.IsLockedOut)
+            return IdentityGatewayResult<IdentityGatewayUser>.Failure("The account is temporarily locked. Try again later.");
+
+        if (!signInResult.Succeeded)
+            return IdentityGatewayResult<IdentityGatewayUser>.Failure("Email, phone number, or password is incorrect.");
+
+        return IdentityGatewayResult<IdentityGatewayUser>.Success(
+            await MapUserAsync(user));
+    }
+
+    public async Task<IdentityGatewayUser?> GetUserByIdAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var user = await userManager.FindByIdAsync(userId.ToString());
+        return user is null ? null : await MapUserAsync(user);
+    }
+
+    public async Task<IdentityGatewayResult<IdentityGatewayUser>> UpdateProfileAsync(
+        Guid userId,
+        ProfileUpdateRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var user = await userManager.FindByIdAsync(userId.ToString());
+
+        if (user is null || !user.IsActive)
+            return IdentityGatewayResult<IdentityGatewayUser>.Failure("The user account could not be found.");
+
+        if (string.IsNullOrWhiteSpace(request.DisplayName))
+            return IdentityGatewayResult<IdentityGatewayUser>.Failure("Display name is required.");
+
+        user.DisplayName = request.DisplayName.Trim();
+        user.PhoneNumber = string.IsNullOrWhiteSpace(request.PhoneNumber)
+            ? null
+            : request.PhoneNumber.Trim();
+
+        var updateResult = await userManager.UpdateAsync(user);
+        return updateResult.Succeeded
+            ? IdentityGatewayResult<IdentityGatewayUser>.Success(await MapUserAsync(user))
+            : Failure<IdentityGatewayUser>(updateResult);
+    }
+
+    public async Task<bool> ValidateSessionAsync(
+        Guid userId,
+        string securityStamp,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var user = await userManager.FindByIdAsync(userId.ToString());
+
+        return user is not null &&
+               user.IsActive &&
+               !string.IsNullOrWhiteSpace(user.SecurityStamp) &&
+               string.Equals(user.SecurityStamp, securityStamp, StringComparison.Ordinal);
+    }
+
+    public async Task<IdentityGatewayResult<bool>> AssignRoleAsync(
+        Guid userId,
+        string roleName,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var user = await userManager.FindByIdAsync(userId.ToString());
+        if (user is null)
+            return IdentityGatewayResult<bool>.Failure("The user account could not be found.");
+
+        var roleResult = await EnsureRoleAsync(roleName, null, false);
+        if (!roleResult.Succeeded)
+            return Failure<bool>(roleResult);
+
+        if (await userManager.IsInRoleAsync(user, roleName))
+            return IdentityGatewayResult<bool>.Success(true);
+
+        var result = await userManager.AddToRoleAsync(user, roleName);
+        if (result.Succeeded)
+            await userManager.UpdateSecurityStampAsync(user);
+
+        return result.Succeeded
+            ? IdentityGatewayResult<bool>.Success(true)
+            : Failure<bool>(result);
+    }
+
+    public async Task<IdentityGatewayResult<bool>> RemoveRoleAsync(
+        Guid userId,
+        string roleName,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var user = await userManager.FindByIdAsync(userId.ToString());
+        if (user is null)
+            return IdentityGatewayResult<bool>.Failure("The user account could not be found.");
+
+        if (string.Equals(roleName, AdministratorRole, StringComparison.OrdinalIgnoreCase))
+        {
+            var administrators = await userManager.GetUsersInRoleAsync(AdministratorRole);
+            if (administrators.Count(candidate => candidate.IsActive) <= 1 &&
+                await userManager.IsInRoleAsync(user, AdministratorRole))
+            {
+                return IdentityGatewayResult<bool>.Failure("The last active administrator cannot be removed.");
+            }
+        }
+
+        var result = await userManager.RemoveFromRoleAsync(user, roleName);
+        if (result.Succeeded)
+            await userManager.UpdateSecurityStampAsync(user);
+
+        return result.Succeeded
+            ? IdentityGatewayResult<bool>.Success(true)
+            : Failure<bool>(result);
+    }
+
+    public async Task<IReadOnlyList<string>> GetRolesAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var user = await userManager.FindByIdAsync(userId.ToString());
+        return user is null ? [] : await userManager.GetRolesAsync(user);
+    }
+
+    public async Task<IReadOnlyList<string>> GetAvailableRolesAsync(
+        CancellationToken cancellationToken = default)
+    {
+        return await roleManager.Roles
+            .AsNoTracking()
+            .OrderBy(role => role.Name)
+            .Select(role => role.Name!)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<IdentityGatewayResult<string>> GeneratePasswordResetTokenAsync(
+        string email,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var user = await userManager.FindByEmailAsync(email.Trim());
+        if (user is null || !user.IsActive)
+            return IdentityGatewayResult<string>.Failure("The account could not be found.");
+
+        return IdentityGatewayResult<string>.Success(
+            await userManager.GeneratePasswordResetTokenAsync(user));
+    }
+
+    public async Task<IdentityGatewayResult<bool>> ResetPasswordAsync(
+        string email,
+        string token,
+        string newPassword,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var user = await userManager.FindByEmailAsync(email.Trim());
+        if (user is null || !user.IsActive)
+            return IdentityGatewayResult<bool>.Failure("The account could not be found.");
+
+        var result = await userManager.ResetPasswordAsync(user, token, newPassword);
+        return result.Succeeded
+            ? IdentityGatewayResult<bool>.Success(true)
+            : Failure<bool>(result);
+    }
+
+    public async Task<IdentityGatewayResult<string>> GenerateEmailConfirmationTokenAsync(
+        string email,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var user = await userManager.FindByEmailAsync(email.Trim());
+        if (user is null || !user.IsActive)
+            return IdentityGatewayResult<string>.Failure("The account could not be found.");
+
+        return IdentityGatewayResult<string>.Success(
+            await userManager.GenerateEmailConfirmationTokenAsync(user));
+    }
+
+    public async Task<IdentityGatewayResult<bool>> ConfirmEmailAsync(
+        string userId,
+        string token,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var user = await userManager.FindByIdAsync(userId);
+        if (user is null)
+            return IdentityGatewayResult<bool>.Failure("The account could not be found.");
+
+        var result = await userManager.ConfirmEmailAsync(user, token);
+        return result.Succeeded
+            ? IdentityGatewayResult<bool>.Success(true)
+            : Failure<bool>(result);
+    }
+
+    public async Task<IdentityGatewayResult<string>> GeneratePhoneNumberChangeTokenAsync(
+        string userId,
+        string phoneNumber,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var user = await userManager.FindByIdAsync(userId);
+        if (user is null)
+            return IdentityGatewayResult<string>.Failure("The account could not be found.");
+
+        return IdentityGatewayResult<string>.Success(
+            await userManager.GenerateChangePhoneNumberTokenAsync(user, phoneNumber));
+    }
+
+    public async Task<IdentityGatewayResult<bool>> ConfirmPhoneNumberAsync(
+        string userId,
+        string phoneNumber,
+        string token,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var user = await userManager.FindByIdAsync(userId);
+        if (user is null)
+            return IdentityGatewayResult<bool>.Failure("The account could not be found.");
+
+        var result = await userManager.ChangePhoneNumberAsync(user, phoneNumber, token);
+        return result.Succeeded
+            ? IdentityGatewayResult<bool>.Success(true)
+            : Failure<bool>(result);
+    }
+
+    public async Task<IdentityGatewayResult<bool>> RevokeAllSessionsAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var user = await userManager.FindByIdAsync(userId.ToString());
+        if (user is null)
+            return IdentityGatewayResult<bool>.Failure("The user account could not be found.");
+
+        var result = await userManager.UpdateSecurityStampAsync(user);
+        return result.Succeeded
+            ? IdentityGatewayResult<bool>.Success(true)
+            : Failure<bool>(result);
+    }
+
+    private async Task<IdentityGatewayUser> MapUserAsync(ApplicationUser user)
+    {
+        var roles = await userManager.GetRolesAsync(user);
+        return new IdentityGatewayUser(
+            user.Id,
+            user.DisplayName,
+            user.Email ?? string.Empty,
+            user.PhoneNumber,
+            user.EmailConfirmed,
+            user.PhoneNumberConfirmed,
+            user.IsActive,
+            roles.Contains(AdministratorRole, StringComparer.OrdinalIgnoreCase),
+            user.CreatedOnUtc,
+            user.SecurityStamp ?? string.Empty);
+    }
+
+    private async Task<IdentityResult> EnsureRoleAsync(
+        string roleName,
+        string? description,
+        bool isSystemRole)
+    {
+        var role = await roleManager.FindByNameAsync(roleName);
+        if (role is not null)
+            return IdentityResult.Success;
+
+        return await roleManager.CreateAsync(new ApplicationRole
+        {
+            Name = roleName,
+            Description = description,
+            IsSystemRole = isSystemRole
+        });
+    }
+
+    private static IdentityGatewayResult<T> Failure<T>(IdentityResult result) =>
+        IdentityGatewayResult<T>.Failure(result.Errors.Select(error => error.Description).ToArray());
+
+    private static IdentityGatewayResult<T> Failure<T>(IdentityGatewayResult<bool> result) =>
+        IdentityGatewayResult<T>.Failure(result.Errors.ToArray());
+}
