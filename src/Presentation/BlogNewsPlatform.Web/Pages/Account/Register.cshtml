@@ -3,15 +3,7 @@
 @{
     ViewData["Title"] = "ثبت‌نام";
 }
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ViewData["Title"] - BlogNewsPlatform</title>
-</head>
-<body>
-<main>
+<section class="public-card">
     <h1>ایجاد حساب کاربری</h1>
     <form method="post">
         <div asp-validation-summary="ModelOnly"></div>
@@ -34,6 +26,4 @@
         <button type="submit">ثبت‌نام</button>
     </form>
     <p><a asp-page="/Account/Login">قبلاً حساب ساخته‌اید؟ ورود</a></p>
-</main>
-</body>
-</html>
+</section>
