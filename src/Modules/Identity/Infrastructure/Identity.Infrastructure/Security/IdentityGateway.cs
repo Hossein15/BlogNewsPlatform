@@ -31,8 +31,8 @@ public sealed class IdentityGateway(
         var user = new ApplicationUser
         {
             Id = Guid.NewGuid(),
-            UserName = request.Identifier.Trim(),
-            Email = request.Identifier.Trim(),
+            UserName = request.Email.Trim(),
+            Email = request.Email.Trim(),
             DisplayName = request.DisplayName.Trim(),
             PhoneNumber = string.IsNullOrWhiteSpace(request.PhoneNumber)
                 ? null
