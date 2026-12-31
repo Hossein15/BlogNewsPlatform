@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>@ViewData["Title"] - BlogNewsPlatform</title>
+    <link rel="stylesheet" href="~/public/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="public-site">
+    <partial name="_PublicHeader" />
+    <main class="public-main">
+        @RenderBody()
+    </main>
+    <partial name="_PublicFooter" />
+    <script src="~/public/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
