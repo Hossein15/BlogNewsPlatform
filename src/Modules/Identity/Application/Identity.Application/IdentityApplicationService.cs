@@ -137,7 +137,7 @@ public sealed class IdentityApplicationService(IIdentityGateway identityGateway)
         CancellationToken cancellationToken = default) =>
         MapResult(identityGateway.RevokeAllSessionsAsync(userId, cancellationToken));
 
-    private static OperationResult<T> MapResult<T>(Task<IdentityGatewayResult<T>> operation) =>
+    private static Task<OperationResult<T>> MapResult<T>(Task<IdentityGatewayResult<T>> operation) =>
         MapResultAsync(operation);
 
     private static async Task<OperationResult<T>> MapResultAsync<T>(
