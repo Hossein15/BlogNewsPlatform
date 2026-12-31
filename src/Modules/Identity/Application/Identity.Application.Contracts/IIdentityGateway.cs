@@ -12,6 +12,23 @@ public interface IIdentityGateway
         LoginRequest request,
         CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<IdentityGatewayUser>> GetUsersAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<IdentityGatewayResult<bool>> SetUserActiveAsync(
+        Guid userId,
+        bool isActive,
+        CancellationToken cancellationToken = default);
+
+    Task<IdentityGatewayResult<bool>> CreateRoleAsync(
+        string roleName,
+        string? description,
+        CancellationToken cancellationToken = default);
+
+    Task<IdentityGatewayResult<bool>> DeleteRoleAsync(
+        string roleName,
+        CancellationToken cancellationToken = default);
+
     Task<IdentityGatewayUser?> GetUserByIdAsync(
         Guid userId,
         CancellationToken cancellationToken = default);
