@@ -1,5 +1,24 @@
+using Identity.Infrastructure.Configuration;
+using News.Infrastructure.Configuration;
+using Blog.Infrastructure.Configuration;
+using Taxonomy.Infrastructure.Configuration;
+using Authors.Infrastructure.Configuration;
+using Media.Infrastructure.Configuration;
+using Publishing.Infrastructure.Configuration;
+using Comments.Infrastructure.Configuration;
+using Homepage.Infrastructure.Configuration;
+using Content.Infrastructure.Configuration;
+using Search.Infrastructure.Configuration;
+using SEO.Infrastructure.Configuration;
+using Newsletter.Infrastructure.Configuration;
+using Notifications.Infrastructure.Configuration;
+using Advertisement.Infrastructure.Configuration;
+using Analytics.Infrastructure.Configuration;
+using Audit.Infrastructure.Configuration;
 var builder = WebApplication.CreateBuilder(args);
+
 builder.Services.AddRazorPages();
+
 builder.Services.AddIdentityModule(builder.Configuration);
 builder.Services.AddNewsModule(builder.Configuration);
 builder.Services.AddBlogModule(builder.Configuration);
@@ -17,6 +36,18 @@ builder.Services.AddNotificationsModule(builder.Configuration);
 builder.Services.AddAdvertisementModule(builder.Configuration);
 builder.Services.AddAnalyticsModule(builder.Configuration);
 builder.Services.AddAuditModule(builder.Configuration);
+
 var app = builder.Build();
-if (!app.Environment.IsDevelopment()) { app.UseExceptionHandler("/Error"); app.UseHsts(); }
-app.UseHttpsRedirection(); app.UseStaticFiles(); app.UseRouting(); app.UseAuthorization(); app.MapRazorPages(); app.Run();
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Error");
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+app.UseRouting();
+app.UseAuthorization();
+app.MapRazorPages();
+app.Run();
