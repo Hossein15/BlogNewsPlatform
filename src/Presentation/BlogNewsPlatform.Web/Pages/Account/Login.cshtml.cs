@@ -52,7 +52,7 @@ public sealed class LoginModel(IIdentityApplicationService identityApplicationSe
             IdentityConstants.ApplicationScheme);
 
         await HttpContext.SignInAsync(
-            CookieAuthenticationDefaults.AuthenticationScheme,
+            IdentityConstants.ApplicationScheme,
             new ClaimsPrincipal(identity),
             new AuthenticationProperties
             {
