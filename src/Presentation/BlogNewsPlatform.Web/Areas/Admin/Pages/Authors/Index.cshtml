@@ -1,0 +1,24 @@
+@page
+@model BlogNewsPlatform.Web.Areas.Admin.Pages.Authors.IndexModel
+@{
+    ViewData["Title"] = "مدیریت نویسندگان";
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>مدیریت نویسندگان</title></head>
+<body>
+<main>
+    <h1>مدیریت نویسندگان</h1>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly"></div>
+        <label asp-for="Input.DisplayName">نام نویسنده</label><input asp-for="Input.DisplayName" />
+        <label asp-for="Input.Slug">Slug</label><input asp-for="Input.Slug" />
+        <label asp-for="Input.Biography">زندگی‌نامه</label><textarea asp-for="Input.Biography"></textarea>
+        <label asp-for="Input.AvatarUrl">آدرس تصویر</label><input asp-for="Input.AvatarUrl" />
+        <button type="submit">افزودن نویسنده</button>
+    </form>
+    <h2>نویسندگان فعال</h2>
+    <ul>@foreach (var author in Model.Authors) { <li>@author.DisplayName — @author.Slug</li> }</ul>
+</main>
+</body>
+</html>
