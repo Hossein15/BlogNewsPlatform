@@ -6,4 +6,9 @@ public sealed class UserRepository(IdentityDbContext dbContext) : Framework.Infr
 {
  public Task<User?> GetByNormalizedEmailAsync(string normalizedEmail,CancellationToken cancellationToken=default)=>
   dbContext.Set<User>().FirstOrDefaultAsync(user=>user.NormalizedEmail==normalizedEmail,cancellationToken);
+ public async Task AddAndSaveAsync(User user,CancellationToken cancellationToken=default)
+ {
+  await dbContext.Set<User>().AddAsync(user,cancellationToken);
+  await dbContext.SaveChangesAsync(cancellationToken);
+ }
 }

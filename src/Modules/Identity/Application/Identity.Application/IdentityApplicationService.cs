@@ -16,7 +16,7 @@ public sealed class IdentityApplicationService(IUserRepository userRepository,IP
   if(await userRepository.GetByNormalizedEmailAsync(normalizedEmail,cancellationToken) is not null) return OperationResult<UserDto>.Failure("An account with this email address already exists.");
   try {
    var user=User.Create(request.DisplayName,request.Email,passwordHashingService.Hash(request.Password),request.PhoneNumber);
-   await userRepository.AddAsync(user,cancellationToken);
+   await userRepository.AddAndSaveAsync(user,cancellationToken);
    return OperationResult<UserDto>.Success(ToDto(user));
   } catch(DomainException exception) { return OperationResult<UserDto>.Failure(exception.Message); }
  }
