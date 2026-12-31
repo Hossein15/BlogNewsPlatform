@@ -1,5 +1,4 @@
 using Identity.Application;
-using Identity.Application.Contracts.Users;
 using Identity.Application.Contracts.Security;
 using Identity.Application.Contracts.Users;
 using Identity.Domain.Users;
