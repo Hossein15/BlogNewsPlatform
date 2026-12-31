@@ -99,6 +99,96 @@ public sealed class IdentityGateway(
             await MapUserAsync(user));
     }
 
+    public async Task<IReadOnlyList<IdentityGatewayUser>> GetUsersAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var users = await userManager.Users
+            .AsNoTracking()
+            .OrderByDescending(user => user.CreatedOnUtc)
+            .ToListAsync(cancellationToken);
+
+        var results = new List<IdentityGatewayUser>(users.Count);
+        foreach (var user in users)
+            results.Add(await MapUserAsync(user));
+
+        return results;
+    }
+
+    public async Task<IdentityGatewayResult<bool>> SetUserActiveAsync(
+        Guid userId,
+        bool isActive,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var user = await userManager.FindByIdAsync(userId.ToString());
+        if (user is null)
+            return IdentityGatewayResult<bool>.Failure("The user account could not be found.");
+
+        if (user.IsActive == isActive)
+            return IdentityGatewayResult<bool>.Success(true);
+
+        if (!isActive && await userManager.IsInRoleAsync(user, AdministratorRole))
+        {
+            var administrators = await userManager.GetUsersInRoleAsync(AdministratorRole);
+            if (administrators.Count(candidate => candidate.IsActive) <= 1)
+                return IdentityGatewayResult<bool>.Failure("The last active administrator cannot be deactivated.");
+        }
+
+        user.IsActive = isActive;
+        var updateResult = await userManager.UpdateAsync(user);
+        if (!updateResult.Succeeded)
+            return Failure<bool>(updateResult);
+
+        var stampResult = await userManager.UpdateSecurityStampAsync(user);
+        return stampResult.Succeeded
+            ? IdentityGatewayResult<bool>.Success(true)
+            : Failure<bool>(stampResult);
+    }
+
+    public async Task<IdentityGatewayResult<bool>> CreateRoleAsync(
+        string roleName,
+        string? description,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var normalizedName = roleName.Trim();
+        if (await roleManager.RoleExistsAsync(normalizedName))
+            return IdentityGatewayResult<bool>.Failure("A role with this name already exists.");
+
+        var result = await roleManager.CreateAsync(new ApplicationRole
+        {
+            Name = normalizedName,
+            Description = string.IsNullOrWhiteSpace(description) ? null : description.Trim(),
+            IsSystemRole = false
+        });
+
+        return result.Succeeded
+            ? IdentityGatewayResult<bool>.Success(true)
+            : Failure<bool>(result);
+    }
+
+    public async Task<IdentityGatewayResult<bool>> DeleteRoleAsync(
+        string roleName,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var role = await roleManager.FindByNameAsync(roleName.Trim());
+        if (role is null)
+            return IdentityGatewayResult<bool>.Failure("The role could not be found.");
+
+        if (role.IsSystemRole)
+            return IdentityGatewayResult<bool>.Failure("System roles cannot be deleted.");
+
+        var usersInRole = await userManager.GetUsersInRoleAsync(role.Name!);
+        if (usersInRole.Count > 0)
+            return IdentityGatewayResult<bool>.Failure("A role assigned to users cannot be deleted.");
+
+        var result = await roleManager.DeleteAsync(role);
+        return result.Succeeded
+            ? IdentityGatewayResult<bool>.Success(true)
+            : Failure<bool>(result);
+    }
+
     public async Task<IdentityGatewayUser?> GetUserByIdAsync(
         Guid userId,
         CancellationToken cancellationToken = default)
