@@ -3,6 +3,7 @@ using Identity.Application;
 using Identity.Application.Contracts;
 using Identity.Infrastructure.Persistence;
 using Identity.Infrastructure.Security;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
