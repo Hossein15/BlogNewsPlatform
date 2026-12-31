@@ -48,6 +48,42 @@ public sealed class IdentityApplicationService(IIdentityGateway identityGateway)
             : OperationResult<AuthenticatedUserDto>.Failure(JoinErrors(result.Errors));
     }
 
+    public async Task<IReadOnlyList<UserDto>> GetUsersAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var users = await identityGateway.GetUsersAsync(cancellationToken);
+        return users.Select(ToDto).ToArray();
+    }
+
+    public Task<OperationResult<bool>> SetUserActiveAsync(
+        Guid userId,
+        bool isActive,
+        CancellationToken cancellationToken = default) =>
+        MapResult(identityGateway.SetUserActiveAsync(userId, isActive, cancellationToken));
+
+    public async Task<OperationResult<bool>> CreateRoleAsync(
+        string roleName,
+        string? description,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(roleName) ||
+            roleName.Trim().Length is < 2 or > 50 ||
+            roleName.Trim().Any(character => !char.IsLetterOrDigit(character) && character is not '-' and not '_'))
+        {
+            return OperationResult<bool>.Failure("Role name must be 2-50 characters and contain only letters, numbers, hyphens, or underscores.");
+        }
+
+        if (description?.Length > 500)
+            return OperationResult<bool>.Failure("Role description cannot exceed 500 characters.");
+
+        return await MapResult(identityGateway.CreateRoleAsync(roleName.Trim(), description, cancellationToken));
+    }
+
+    public Task<OperationResult<bool>> DeleteRoleAsync(
+        string roleName,
+        CancellationToken cancellationToken = default) =>
+        MapResult(identityGateway.DeleteRoleAsync(roleName, cancellationToken));
+
     public async Task<UserDto?> GetUserByIdAsync(
         Guid userId,
         CancellationToken cancellationToken = default)
