@@ -1,3 +1,4 @@
+using Framework.Application.Contracts;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using News.Application.Contracts;
 using News.Application.Contracts.Articles;
