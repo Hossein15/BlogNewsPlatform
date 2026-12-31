@@ -1,0 +1,23 @@
+<header class="public-header">
+    <div class="public-container public-header__inner">
+        <a class="brand" asp-page="/Index" aria-label="صفحه اصلی">BlogNewsPlatform</a>
+        <nav class="public-nav" aria-label="ناوبری اصلی">
+            <a asp-page="/Index">خانه</a>
+            <a asp-page="/News/Index">اخبار</a>
+        </nav>
+        <div class="public-header__account">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-page="/Account/Profile">حساب کاربری</a>
+                <form method="post" asp-page="/Account/Logout">
+                    <button class="link-button" type="submit">خروج</button>
+                </form>
+            }
+            else
+            {
+                <a asp-page="/Account/Login">ورود</a>
+                <a class="button button--primary" asp-page="/Account/Register">ثبت‌نام</a>
+            }
+        </div>
+    </div>
+</header>
