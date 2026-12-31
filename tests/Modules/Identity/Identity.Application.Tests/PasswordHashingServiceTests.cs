@@ -1,4 +1,5 @@
 using Identity.Infrastructure.Security;
+using Xunit;
 
 namespace Identity.Application.Tests;
 
