@@ -3,7 +3,7 @@ using System.Security.Claims;
 using Identity.Application.Contracts;
 using Identity.Application.Contracts.Users;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -41,7 +41,7 @@ public sealed class LoginModel(IIdentityApplicationService identityApplicationSe
             new(ClaimTypes.NameIdentifier, authenticatedUser.User.Id.ToString()),
             new(ClaimTypes.Name, authenticatedUser.User.DisplayName),
             new(ClaimTypes.Email, authenticatedUser.User.Email),
-            new("security_stamp", authenticatedUser.SecurityStamp)
+            new(IdentityOptions.ClaimsIdentity.SecurityStampClaimType, authenticatedUser.SecurityStamp)
         };
 
         if (authenticatedUser.User.IsAdministrator)
@@ -49,7 +49,7 @@ public sealed class LoginModel(IIdentityApplicationService identityApplicationSe
 
         var identity = new ClaimsIdentity(
             claims,
-            CookieAuthenticationDefaults.AuthenticationScheme);
+            IdentityConstants.ApplicationScheme);
 
         await HttpContext.SignInAsync(
             CookieAuthenticationDefaults.AuthenticationScheme,
