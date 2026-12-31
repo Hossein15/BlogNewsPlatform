@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - مدیریت BlogNewsPlatform</title>
+    <link rel="stylesheet" href="~/admin/css/admin.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="admin-shell">
+    <div class="admin-layout">
+        @await Component.InvokeAsync("AdminSidebar")
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div>
+                    <span class="admin-topbar__eyebrow">BLOG NEWS PLATFORM</span>
+                    <strong>@ViewData["Title"]</strong>
+                </div>
+                <a asp-page="/Index" asp-area="" class="admin-topbar__site-link">مشاهده سایت</a>
+            </header>
+            <main class="admin-content">
+                @if (TempData["StatusMessage"] is string statusMessage)
+                {
+                    <div class="alert alert--success" role="status">@statusMessage</div>
+                }
+                @if (TempData["ErrorMessage"] is string errorMessage)
+                {
+                    <div class="alert alert--danger" role="alert">@errorMessage</div>
+                }
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    <script src="~/admin/js/admin.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
