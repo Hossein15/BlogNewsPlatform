@@ -1,1 +1,6 @@
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><AssemblyName>Framework.Domain</AssemblyName><RootNamespace>Framework_Domain</RootNamespace></PropertyGroup></Project>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Framework.Domain</AssemblyName>
+    <RootNamespace>Framework.Domain</RootNamespace>
+  </PropertyGroup>
+</Project>

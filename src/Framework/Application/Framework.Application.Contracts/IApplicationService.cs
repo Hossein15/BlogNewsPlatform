@@ -1,2 +1,8 @@
 namespace Framework.Application.Contracts;
-public interface IApplicationService { }
+
+/// <summary>
+/// Marker interface for application services exposed by a module.
+/// </summary>
+public interface IApplicationService
+{
+}
