@@ -31,8 +31,8 @@ public sealed class IdentityGateway(
         var user = new ApplicationUser
         {
             Id = Guid.NewGuid(),
-            UserName = request.Email.Trim(),
-            Email = request.Email.Trim(),
+            UserName = request.Identifier.Trim(),
+            Email = request.Identifier.Trim(),
             DisplayName = request.DisplayName.Trim(),
             PhoneNumber = string.IsNullOrWhiteSpace(request.PhoneNumber)
                 ? null
@@ -70,7 +70,7 @@ public sealed class IdentityGateway(
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        var identifier = request.Email.Trim();
+        var identifier = request.Identifier.Trim();
         var user = await userManager.FindByEmailAsync(identifier);
 
         if (user is null)
