@@ -3,11 +3,7 @@
 @{
     ViewData["Title"] = "مدیریت نویسندگان";
 }
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>مدیریت نویسندگان</title></head>
-<body>
-<main>
+<section class="admin-panel">
     <h1>مدیریت نویسندگان</h1>
     <form method="post">
         <div asp-validation-summary="ModelOnly"></div>
@@ -19,6 +15,4 @@
     </form>
     <h2>نویسندگان فعال</h2>
     <ul>@foreach (var author in Model.Authors) { <li>@author.DisplayName — @author.Slug</li> }</ul>
-</main>
-</body>
-</html>
+</section>
