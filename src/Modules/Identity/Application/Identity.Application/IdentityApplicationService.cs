@@ -1,16 +1,11 @@
 using Framework.Application;
 using Framework.Application.Contracts;
-using Framework.Domain;
 using Identity.Application.Contracts;
-using Identity.Application.Contracts.Security;
 using Identity.Application.Contracts.Users;
-using Identity.Domain.Users;
 
 namespace Identity.Application;
 
-public sealed class IdentityApplicationService(
-    IUserRepository userRepository,
-    IPasswordHashingService passwordHashingService)
+public sealed class IdentityApplicationService(IIdentityGateway identityGateway)
     : ApplicationService, IIdentityApplicationService
 {
     public async Task<OperationResult<UserDto>> RegisterAsync(
@@ -19,32 +14,22 @@ public sealed class IdentityApplicationService(
     {
         ArgumentNullException.ThrowIfNull(request);
 
+        if (string.IsNullOrWhiteSpace(request.DisplayName) ||
+            request.DisplayName.Trim().Length is < 2 or > 160)
+        {
+            return OperationResult<UserDto>.Failure("Display name must contain between 2 and 160 characters.");
+        }
+
+        if (string.IsNullOrWhiteSpace(request.Email) || !IsValidEmail(request.Email.Trim()))
+            return OperationResult<UserDto>.Failure("A valid email address is required.");
+
         if (string.IsNullOrWhiteSpace(request.Password) || request.Password.Length < 10)
             return OperationResult<UserDto>.Failure("Password must contain at least 10 characters.");
 
-        var email = request.Email?.Trim();
-        if (string.IsNullOrWhiteSpace(email) || !IsValidEmail(email))
-            return OperationResult<UserDto>.Failure("A valid email address is required.");
-
-        var normalizedEmail = email.ToUpperInvariant();
-        if (await userRepository.GetByNormalizedEmailAsync(normalizedEmail, cancellationToken) is not null)
-            return OperationResult<UserDto>.Failure("An account with this email address already exists.");
-
-        try
-        {
-            var user = User.Create(
-                request.DisplayName,
-                email,
-                passwordHashingService.Hash(request.Password),
-                request.PhoneNumber);
-
-            await userRepository.AddAndSaveAsync(user, cancellationToken);
-            return OperationResult<UserDto>.Success(ToDto(user));
-        }
-        catch (DomainException exception)
-        {
-            return OperationResult<UserDto>.Failure(exception.Message);
-        }
+        var result = await identityGateway.RegisterAsync(request, cancellationToken);
+        return result.Succeeded && result.Value is not null
+            ? OperationResult<UserDto>.Success(ToDto(result.Value))
+            : OperationResult<UserDto>.Failure(JoinErrors(result.Errors));
     }
 
     public async Task<OperationResult<AuthenticatedUserDto>> AuthenticateAsync(
@@ -53,30 +38,21 @@ public sealed class IdentityApplicationService(
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        var email = request.Email?.Trim();
-        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(request.Password))
-            return OperationResult<AuthenticatedUserDto>.Failure("Email or password is incorrect.");
+        if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.Password))
+            return OperationResult<AuthenticatedUserDto>.Failure("Email, phone number, or password is incorrect.");
 
-        var user = await userRepository.GetByNormalizedEmailAsync(
-            email.ToUpperInvariant(),
-            cancellationToken);
-
-        if (user is null ||
-            !user.IsActive ||
-            !passwordHashingService.Verify(request.Password, user.PasswordHash))
-        {
-            return OperationResult<AuthenticatedUserDto>.Failure("Email or password is incorrect.");
-        }
-
-        return OperationResult<AuthenticatedUserDto>.Success(
-            new AuthenticatedUserDto(ToDto(user), user.SecurityStamp));
+        var result = await identityGateway.AuthenticateAsync(request, cancellationToken);
+        return result.Succeeded && result.Value is not null
+            ? OperationResult<AuthenticatedUserDto>.Success(
+                new AuthenticatedUserDto(ToDto(result.Value), result.Value.SecurityStamp))
+            : OperationResult<AuthenticatedUserDto>.Failure(JoinErrors(result.Errors));
     }
 
     public async Task<UserDto?> GetUserByIdAsync(
         Guid userId,
         CancellationToken cancellationToken = default)
     {
-        var user = await userRepository.GetByIdAsync(userId, cancellationToken);
+        var user = await identityGateway.GetUserByIdAsync(userId, cancellationToken);
         return user is null ? null : ToDto(user);
     }
 
@@ -86,42 +62,94 @@ public sealed class IdentityApplicationService(
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
+        var result = await identityGateway.UpdateProfileAsync(userId, request, cancellationToken);
 
-        var user = await userRepository.GetByIdAsync(userId, cancellationToken);
-        if (user is null || !user.IsActive)
-            return OperationResult<UserDto>.Failure("The user account could not be found.");
-
-        try
-        {
-            user.UpdateProfile(request.DisplayName, request.PhoneNumber);
-            await userRepository.UpdateAndSaveAsync(user, cancellationToken);
-            return OperationResult<UserDto>.Success(ToDto(user));
-        }
-        catch (DomainException exception)
-        {
-            return OperationResult<UserDto>.Failure(exception.Message);
-        }
+        return result.Succeeded && result.Value is not null
+            ? OperationResult<UserDto>.Success(ToDto(result.Value))
+            : OperationResult<UserDto>.Failure(JoinErrors(result.Errors));
     }
 
-    public async Task<bool> ValidateSessionAsync(
+    public Task<bool> ValidateSessionAsync(
         Guid userId,
         string securityStamp,
-        CancellationToken cancellationToken = default)
-    {
-        if (string.IsNullOrWhiteSpace(securityStamp))
-            return false;
+        CancellationToken cancellationToken = default) =>
+        identityGateway.ValidateSessionAsync(userId, securityStamp, cancellationToken);
 
-        var user = await userRepository.GetByIdAsync(userId, cancellationToken);
-        return user is not null &&
-               user.IsActive &&
-               string.Equals(user.SecurityStamp, securityStamp, StringComparison.Ordinal);
+    public Task<OperationResult<bool>> AssignRoleAsync(
+        Guid userId,
+        string roleName,
+        CancellationToken cancellationToken = default) =>
+        MapResult(identityGateway.AssignRoleAsync(userId, roleName, cancellationToken));
+
+    public Task<OperationResult<bool>> RemoveRoleAsync(
+        Guid userId,
+        string roleName,
+        CancellationToken cancellationToken = default) =>
+        MapResult(identityGateway.RemoveRoleAsync(userId, roleName, cancellationToken));
+
+    public Task<IReadOnlyList<string>> GetRolesAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default) =>
+        identityGateway.GetRolesAsync(userId, cancellationToken);
+
+    public Task<IReadOnlyList<string>> GetAvailableRolesAsync(
+        CancellationToken cancellationToken = default) =>
+        identityGateway.GetAvailableRolesAsync(cancellationToken);
+
+    public Task<OperationResult<string>> GeneratePasswordResetTokenAsync(
+        string email,
+        CancellationToken cancellationToken = default) =>
+        MapResult(identityGateway.GeneratePasswordResetTokenAsync(email, cancellationToken));
+
+    public Task<OperationResult<bool>> ResetPasswordAsync(
+        string email,
+        string token,
+        string newPassword,
+        CancellationToken cancellationToken = default) =>
+        MapResult(identityGateway.ResetPasswordAsync(email, token, newPassword, cancellationToken));
+
+    public Task<OperationResult<string>> GenerateEmailConfirmationTokenAsync(
+        string email,
+        CancellationToken cancellationToken = default) =>
+        MapResult(identityGateway.GenerateEmailConfirmationTokenAsync(email, cancellationToken));
+
+    public Task<OperationResult<bool>> ConfirmEmailAsync(
+        string userId,
+        string token,
+        CancellationToken cancellationToken = default) =>
+        MapResult(identityGateway.ConfirmEmailAsync(userId, token, cancellationToken));
+
+    public Task<OperationResult<string>> GeneratePhoneNumberChangeTokenAsync(
+        string userId,
+        string phoneNumber,
+        CancellationToken cancellationToken = default) =>
+        MapResult(identityGateway.GeneratePhoneNumberChangeTokenAsync(userId, phoneNumber, cancellationToken));
+
+    public Task<OperationResult<bool>> ConfirmPhoneNumberAsync(
+        string userId,
+        string phoneNumber,
+        string token,
+        CancellationToken cancellationToken = default) =>
+        MapResult(identityGateway.ConfirmPhoneNumberAsync(userId, phoneNumber, token, cancellationToken));
+
+    public Task<OperationResult<bool>> RevokeAllSessionsAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default) =>
+        MapResult(identityGateway.RevokeAllSessionsAsync(userId, cancellationToken));
+
+    private static OperationResult<T> MapResult<T>(Task<IdentityGatewayResult<T>> operation) =>
+        MapResultAsync(operation);
+
+    private static async Task<OperationResult<T>> MapResultAsync<T>(
+        Task<IdentityGatewayResult<T>> operation)
+    {
+        var result = await operation;
+        return result.Succeeded && result.Value is not null
+            ? OperationResult<T>.Success(result.Value)
+            : OperationResult<T>.Failure(JoinErrors(result.Errors));
     }
 
-    private static bool IsValidEmail(string email) =>
-        System.Net.Mail.MailAddress.TryCreate(email, out var address) &&
-        string.Equals(address.Address, email, StringComparison.OrdinalIgnoreCase);
-
-    private static UserDto ToDto(User user) =>
+    private static UserDto ToDto(IdentityGatewayUser user) =>
         new(
             user.Id,
             user.DisplayName,
@@ -132,4 +160,11 @@ public sealed class IdentityApplicationService(
             user.IsActive,
             user.IsAdministrator,
             user.CreatedOnUtc);
+
+    private static string JoinErrors(IReadOnlyList<string> errors) =>
+        errors.Count == 0 ? "The identity operation could not be completed." : string.Join(" ", errors);
+
+    private static bool IsValidEmail(string email) =>
+        System.Net.Mail.MailAddress.TryCreate(email, out var address) &&
+        string.Equals(address.Address, email, StringComparison.OrdinalIgnoreCase);
 }
