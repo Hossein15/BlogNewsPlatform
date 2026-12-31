@@ -208,7 +208,7 @@ public sealed class IdentityGateway(
     {
         cancellationToken.ThrowIfCancellationRequested();
         var user = await userManager.FindByIdAsync(userId.ToString());
-        return user is null ? [] : await userManager.GetRolesAsync(user);
+        return user is null ? Array.Empty<string>() : (await userManager.GetRolesAsync(user)).ToArray();
     }
 
     public async Task<IReadOnlyList<string>> GetAvailableRolesAsync(
