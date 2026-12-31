@@ -58,7 +58,7 @@ public static class IdentityModuleBootstrapper
         });
 
         services.Configure<SecurityStampValidatorOptions>(options =>
-            options.ValidationInterval = TimeSpan.FromMinutes(30));
+            options.ValidationInterval = TimeSpan.FromMinutes(1));
 
         services.AddScoped<IIdentityGateway, IdentityGateway>();
         services.AddScoped<IIdentityApplicationService, IdentityApplicationService>();
