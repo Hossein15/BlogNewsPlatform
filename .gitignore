@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+TestResults/
+artifacts/
+publish/
+node_modules/
+.DS_Store
+Thumbs.db
+appsettings.Development.json
+secrets.json
