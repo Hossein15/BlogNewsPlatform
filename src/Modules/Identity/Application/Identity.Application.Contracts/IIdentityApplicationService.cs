@@ -13,6 +13,23 @@ public interface IIdentityApplicationService : IApplicationService
         LoginRequest request,
         CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<UserDto>> GetUsersAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<bool>> SetUserActiveAsync(
+        Guid userId,
+        bool isActive,
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<bool>> CreateRoleAsync(
+        string roleName,
+        string? description,
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<bool>> DeleteRoleAsync(
+        string roleName,
+        CancellationToken cancellationToken = default);
+
     Task<UserDto?> GetUserByIdAsync(
         Guid userId,
         CancellationToken cancellationToken = default);
