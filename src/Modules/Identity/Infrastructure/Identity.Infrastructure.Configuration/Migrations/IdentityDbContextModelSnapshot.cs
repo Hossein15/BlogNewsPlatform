@@ -16,6 +16,7 @@ public sealed class IdentityDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("Identity.Domain.Users.User", entity =>
         {
             entity.Property<Guid>("Id")
+                .ValueGeneratedOnAdd()
                 .HasColumnType("uniqueidentifier");
 
             entity.Property<DateTimeOffset>("CreatedOnUtc")

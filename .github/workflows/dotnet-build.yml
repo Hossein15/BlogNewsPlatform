@@ -30,3 +30,6 @@ jobs:
 
       - name: Build
         run: dotnet build BlogNewsPlatform.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test BlogNewsPlatform.sln --configuration Release --no-build
