@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <AssemblyName>Framework.Application.Contracts</AssemblyName>
-    <RootNamespace>Framework.Application.Contracts</RootNamespace>
-  </PropertyGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\Domain\Framework.Domain\Framework.Domain.csproj" />
-  </ItemGroup>
-</Project>

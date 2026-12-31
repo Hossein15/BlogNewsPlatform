@@ -1,1 +1,1 @@
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><AssemblyName>Blog.Domain</AssemblyName><RootNamespace>Blog_Domain</RootNamespace></PropertyGroup><ItemGroup><ProjectReference Include="..\..\..\..\Framework\Domain\Framework.Domain\Framework.Domain.csproj" /></ItemGroup></Project>
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><AssemblyName>Blog.Domain</AssemblyName><RootNamespace>Blog_Domain</RootNamespace></PropertyGroup><ItemGroup><ProjectReference Include="..\..\..\..\Framework\Framework.Domain\Framework.Domain.csproj" /></ItemGroup></Project>
