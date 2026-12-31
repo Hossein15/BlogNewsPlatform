@@ -3,11 +3,7 @@
 @{
     ViewData["Title"] = "ویرایش خبر";
 }
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>ویرایش خبر</title></head>
-<body>
-<main>
+<section class="admin-panel">
     <h1>ویرایش خبر</h1>
     <form method="post">
         <input type="hidden" asp-for="Id" />
@@ -25,6 +21,4 @@
         <button type="submit">ذخیره تغییرات</button>
     </form>
     <a asp-page="./Index">بازگشت</a>
-</main>
-</body>
-</html>
+</section>
