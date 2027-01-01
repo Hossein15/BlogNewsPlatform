@@ -132,10 +132,17 @@ public sealed class IdentityApplicationService(IIdentityGateway identityGateway)
         CancellationToken cancellationToken = default) =>
         identityGateway.GetAvailableRolesAsync(cancellationToken);
 
-    public Task<IReadOnlyList<string>> GetRolePermissionsAsync(
+    public async Task<IReadOnlyList<string>> GetRolePermissionsAsync(
         string roleName,
-        CancellationToken cancellationToken = default) =>
-        identityGateway.GetRolePermissionsAsync(roleName, cancellationToken);
+        CancellationToken cancellationToken = default)
+    {
+        var result = await identityGateway.GetRolePermissionsAsync(roleName, cancellationToken);
+
+        if (!result.Succeeded)
+            throw new InvalidOperationException(JoinErrors(result.Errors));
+
+        return result.Value ?? Array.Empty<string>();
+    }
 
     public Task<OperationResult<bool>> SetRolePermissionAsync(
         string roleName,
