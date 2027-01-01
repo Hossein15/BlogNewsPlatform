@@ -1,14 +1,14 @@
 @inject Microsoft.AspNetCore.Authorization.IAuthorizationService AuthorizationService
 @{
     var currentPage = Convert.ToString(ViewContext.RouteData.Values["Page"]) ?? string.Empty;
-    var canDashboard = (await AuthorizationService.AuthorizeAsync(User, "Permission:Dashboard.View")).Succeeded;
-    var canNewsView = (await AuthorizationService.AuthorizeAsync(User, "Permission:News.View")).Succeeded;
-    var canNewsCreate = (await AuthorizationService.AuthorizeAsync(User, "Permission:News.Create")).Succeeded;
-    var canAuthorsView = (await AuthorizationService.AuthorizeAsync(User, "Permission:Authors.View")).Succeeded;
-    var canTaxonomyView = (await AuthorizationService.AuthorizeAsync(User, "Permission:Taxonomy.View")).Succeeded;
-    var canUsersView = (await AuthorizationService.AuthorizeAsync(User, "Permission:Users.View")).Succeeded;
-    var canRolesView = (await AuthorizationService.AuthorizeAsync(User, "Permission:Roles.View")).Succeeded;
-    var canRolesManage = (await AuthorizationService.AuthorizeAsync(User, "Permission:Roles.Manage")).Succeeded;
+    var canDashboard = (await AuthorizationService.AuthorizeAsync(User, null, "Permission:Dashboard.View")).Succeeded;
+    var canNewsView = (await AuthorizationService.AuthorizeAsync(User, null, "Permission:News.View")).Succeeded;
+    var canNewsCreate = (await AuthorizationService.AuthorizeAsync(User, null, "Permission:News.Create")).Succeeded;
+    var canAuthorsView = (await AuthorizationService.AuthorizeAsync(User, null, "Permission:Authors.View")).Succeeded;
+    var canTaxonomyView = (await AuthorizationService.AuthorizeAsync(User, null, "Permission:Taxonomy.View")).Succeeded;
+    var canUsersView = (await AuthorizationService.AuthorizeAsync(User, null, "Permission:Users.View")).Succeeded;
+    var canRolesView = (await AuthorizationService.AuthorizeAsync(User, null, "Permission:Roles.View")).Succeeded;
+    var canRolesManage = (await AuthorizationService.AuthorizeAsync(User, null, "Permission:Roles.Manage")).Succeeded;
 }
 <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
     <div class="app-brand demo">
