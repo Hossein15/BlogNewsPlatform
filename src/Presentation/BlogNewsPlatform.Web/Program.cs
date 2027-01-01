@@ -19,7 +19,10 @@ using Audit.Infrastructure.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages(options =>
+{
+    options.Conventions.AuthorizeAreaFolder("Admin", "/", "AdministratorOnly");
+});
 builder.Services.AddFrameworkModule(builder.Configuration);
 
 builder.Services.AddIdentityModule(builder.Configuration);
