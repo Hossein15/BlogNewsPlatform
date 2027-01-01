@@ -350,6 +350,12 @@ public sealed class IdentityGateway(
         if (role is null)
             return IdentityGatewayResult<bool>.Failure("The role could not be found.");
 
+        if (string.Equals(role.Name, AdministratorRole, StringComparison.OrdinalIgnoreCase))
+        {
+            return IdentityGatewayResult<bool>.Failure(
+                "The Administrator role has full access and its permissions cannot be changed individually.");
+        }
+
         var claims = await roleManager.GetClaimsAsync(role);
         var matchingClaims = claims
             .Where(claim => string.Equals(claim.Type, "permission", StringComparison.Ordinal) &&
