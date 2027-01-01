@@ -1,0 +1,96 @@
+@page
+@{
+    ViewData["Title"] = "پیشخوان مدیریت";
+}
+<div class="row g-6 mb-6">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4">
+                <div>
+                    <h4 class="mb-2">به پنل مدیریت BlogNewsPlatform خوش آمدید</h4>
+                    <p class="mb-0 text-muted">از این بخش می‌توانید محتوای خبری و دسترسی کاربران را مدیریت کنید.</p>
+                </div>
+                <a class="btn btn-primary" asp-page="/News/Create" asp-area="Admin">
+                    <i class="ti ti-plus me-1"></i> ثبت خبر جدید
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row g-6">
+    <div class="col-12 col-md-6 col-xl-4">
+        <a asp-page="/News/Index" asp-area="Admin" class="card h-100 text-reset text-decoration-none">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <span class="avatar rounded bg-label-primary"><i class="ti ti-news ti-lg"></i></span>
+                    <i class="ti ti-arrow-up-left text-muted"></i>
+                </div>
+                <h5 class="mb-1">مدیریت اخبار</h5>
+                <p class="text-muted mb-0">ایجاد، ویرایش و پیگیری اخبار سایت</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+        <a asp-page="/Authors/Index" asp-area="Admin" class="card h-100 text-reset text-decoration-none">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <span class="avatar rounded bg-label-info"><i class="ti ti-users ti-lg"></i></span>
+                    <i class="ti ti-arrow-up-left text-muted"></i>
+                </div>
+                <h5 class="mb-1">نویسندگان</h5>
+                <p class="text-muted mb-0">مدیریت پروفایل و اطلاعات نویسندگان</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+        <a asp-page="/Taxonomy/Index" asp-area="Admin" class="card h-100 text-reset text-decoration-none">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <span class="avatar rounded bg-label-success"><i class="ti ti-folders ti-lg"></i></span>
+                    <i class="ti ti-arrow-up-left text-muted"></i>
+                </div>
+                <h5 class="mb-1">دسته‌بندی‌ها</h5>
+                <p class="text-muted mb-0">مدیریت ساختار موضوعی و دسته‌بندی محتوا</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+        <a asp-page="/Users/Index" asp-area="Admin" class="card h-100 text-reset text-decoration-none">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <span class="avatar rounded bg-label-warning"><i class="ti ti-user-cog ti-lg"></i></span>
+                    <i class="ti ti-arrow-up-left text-muted"></i>
+                </div>
+                <h5 class="mb-1">کاربران</h5>
+                <p class="text-muted mb-0">مدیریت حساب‌ها و وضعیت دسترسی</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+        <a asp-page="/Roles/Index" asp-area="Admin" class="card h-100 text-reset text-decoration-none">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <span class="avatar rounded bg-label-danger"><i class="ti ti-shield-lock ti-lg"></i></span>
+                    <i class="ti ti-arrow-up-left text-muted"></i>
+                </div>
+                <h5 class="mb-1">نقش‌ها و دسترسی‌ها</h5>
+                <p class="text-muted mb-0">تعریف نقش‌ها و کنترل سطح دسترسی</p>
+            </div>
+        </a>
+    </div>
+</div>
+<div class="card mt-6">
+    <div class="card-header"><h5 class="mb-0">بخش‌های در حال آماده‌سازی</h5></div>
+    <div class="card-body">
+        <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-label-secondary">وبلاگ</span>
+            <span class="badge bg-label-secondary">رسانه و فایل‌ها</span>
+            <span class="badge bg-label-secondary">دیدگاه‌ها</span>
+            <span class="badge bg-label-secondary">خبرنامه</span>
+            <span class="badge bg-label-secondary">تبلیغات</span>
+            <span class="badge bg-label-secondary">آمار و تحلیل</span>
+            <span class="badge bg-label-secondary">سئو</span>
+            <span class="badge bg-label-secondary">گزارش رویدادها</span>
+        </div>
+    </div>
+</div>
