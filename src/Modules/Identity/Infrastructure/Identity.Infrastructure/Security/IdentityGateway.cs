@@ -319,6 +319,64 @@ public sealed class IdentityGateway(
             .ToListAsync(cancellationToken);
     }
 
+    public async Task<IdentityGatewayResult<IReadOnlyList<string>>> GetRolePermissionsAsync(
+        string roleName,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var role = await roleManager.FindByNameAsync(roleName.Trim());
+        if (role is null)
+            return IdentityGatewayResult<IReadOnlyList<string>>.Failure("The role could not be found.");
+
+        var claims = await roleManager.GetClaimsAsync(role);
+        var permissions = claims
+            .Where(claim => string.Equals(claim.Type, "permission", StringComparison.Ordinal))
+            .Select(claim => claim.Value)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(value => value)
+            .ToArray();
+
+        return IdentityGatewayResult<IReadOnlyList<string>>.Success(permissions);
+    }
+
+    public async Task<IdentityGatewayResult<bool>> SetRolePermissionAsync(
+        string roleName,
+        string permissionKey,
+        bool isGranted,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var role = await roleManager.FindByNameAsync(roleName.Trim());
+        if (role is null)
+            return IdentityGatewayResult<bool>.Failure("The role could not be found.");
+
+        var claims = await roleManager.GetClaimsAsync(role);
+        var matchingClaims = claims
+            .Where(claim => string.Equals(claim.Type, "permission", StringComparison.Ordinal) &&
+                            string.Equals(claim.Value, permissionKey, StringComparison.OrdinalIgnoreCase))
+            .ToArray();
+
+        if (isGranted && matchingClaims.Length == 0)
+        {
+            var addResult = await roleManager.AddClaimAsync(role, new System.Security.Claims.Claim("permission", permissionKey));
+            return addResult.Succeeded
+                ? IdentityGatewayResult<bool>.Success(true)
+                : Failure<bool>(addResult);
+        }
+
+        if (!isGranted && matchingClaims.Length > 0)
+        {
+            foreach (var claim in matchingClaims)
+            {
+                var removeResult = await roleManager.RemoveClaimAsync(role, claim);
+                if (!removeResult.Succeeded)
+                    return Failure<bool>(removeResult);
+            }
+        }
+
+        return IdentityGatewayResult<bool>.Success(true);
+    }
+
     public async Task<IdentityGatewayResult<string>> GeneratePasswordResetTokenAsync(
         string email,
         CancellationToken cancellationToken = default)
