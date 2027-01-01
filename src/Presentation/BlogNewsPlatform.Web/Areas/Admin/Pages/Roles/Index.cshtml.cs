@@ -1,4 +1,5 @@
 using Identity.Application.Contracts;
+using Identity.Application.Contracts.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -12,6 +13,8 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
     public RoleInput Input { get; set; } = new();
 
     public IReadOnlyList<string> Roles { get; private set; } = [];
+    public IReadOnlyList<RoleSummary> RoleSummaries { get; private set; } = [];
+    public IReadOnlyList<RoleUser> RoleUsers { get; private set; } = [];
 
     public async Task OnGetAsync(CancellationToken cancellationToken) =>
         await LoadRolesAsync(cancellationToken);
@@ -52,8 +55,48 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
         return RedirectToPage();
     }
 
-    private async Task LoadRolesAsync(CancellationToken cancellationToken) =>
+    private async Task LoadRolesAsync(CancellationToken cancellationToken)
+    {
         Roles = await identityApplicationService.GetAvailableRolesAsync(cancellationToken);
+        var users = await identityApplicationService.GetUsersAsync(cancellationToken);
+        var roleUsers = new List<RoleUser>();
+
+        foreach (var user in users)
+        {
+            var userRoles = await identityApplicationService.GetRolesAsync(user.Id, cancellationToken);
+            foreach (var roleName in userRoles)
+            {
+                roleUsers.Add(new RoleUser(
+                    user.Id,
+                    user.DisplayName,
+                    user.Email,
+                    roleName,
+                    user.CreatedOnUtc,
+                    user.IsActive));
+            }
+        }
+
+        RoleUsers = roleUsers
+            .OrderBy(user => user.RoleName)
+            .ThenBy(user => user.DisplayName)
+            .ToArray();
+
+        RoleSummaries = Roles
+            .Select(roleName => new RoleSummary(
+                roleName,
+                RoleUsers.Where(user => string.Equals(user.RoleName, roleName, StringComparison.OrdinalIgnoreCase)).ToArray()))
+            .ToArray();
+    }
+
+    public sealed record RoleSummary(string Name, IReadOnlyList<RoleUser> Users);
+
+    public sealed record RoleUser(
+        Guid Id,
+        string DisplayName,
+        string? Email,
+        string RoleName,
+        DateTime CreatedOnUtc,
+        bool IsActive);
 
     public sealed class RoleInput
     {
