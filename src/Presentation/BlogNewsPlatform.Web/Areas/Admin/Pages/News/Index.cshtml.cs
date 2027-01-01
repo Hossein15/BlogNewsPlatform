@@ -66,5 +66,5 @@ public sealed class IndexModel(
     }
 
     private async Task<bool> IsAuthorizedAsync(string permission) =>
-        (await authorizationService.AuthorizeAsync(User, $"Permission:{permission}")).Succeeded;
+        (await authorizationService.AuthorizeAsync(User, null, $"Permission:{permission}")).Succeeded;
 }
