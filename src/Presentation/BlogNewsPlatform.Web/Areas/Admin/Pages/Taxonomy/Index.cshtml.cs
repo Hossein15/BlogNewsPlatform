@@ -8,8 +8,8 @@ using Taxonomy.Application.Contracts.Tags;
 
 namespace BlogNewsPlatform.Web.Areas.Admin.Pages.Taxonomy;
 
-[Authorize(Policy = "AdministratorOnly")]
-public sealed class IndexModel(ITaxonomyApplicationService taxonomyApplicationService) : PageModel
+[Authorize(Policy = "Permission:Taxonomy.View")]
+public sealed class IndexModel(ITaxonomyApplicationService taxonomyApplicationService, IAuthorizationService authorizationService) : PageModel
 {
     [BindProperty] public CategoryInputModel CategoryInput { get; set; } = new();
     [BindProperty] public TagInputModel TagInput { get; set; } = new();
@@ -21,6 +21,7 @@ public sealed class IndexModel(ITaxonomyApplicationService taxonomyApplicationSe
 
     public async Task<IActionResult> OnPostCreateCategoryAsync(CancellationToken cancellationToken)
     {
+        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Taxonomy.Manage")).Succeeded) return Forbid();
         if (!TryValidateModel(CategoryInput, nameof(CategoryInput)))
         {
             await LoadTaxonomyAsync(cancellationToken);
@@ -43,6 +44,7 @@ public sealed class IndexModel(ITaxonomyApplicationService taxonomyApplicationSe
 
     public async Task<IActionResult> OnPostCreateTagAsync(CancellationToken cancellationToken)
     {
+        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Taxonomy.Manage")).Succeeded) return Forbid();
         if (!TryValidateModel(TagInput, nameof(TagInput)))
         {
             await LoadTaxonomyAsync(cancellationToken);
