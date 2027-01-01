@@ -2,7 +2,6 @@
 @model BlogNewsPlatform.Web.Areas.Admin.Pages.Permissions.IndexModel
 @{
     ViewData["Title"] = "مدیریت دسترسی‌ها";
-    var permissionIndex = 0;
 }
 
 <h4 class="mb-4">لیست دسترسی‌ها</h4>
@@ -47,7 +46,6 @@
                         @foreach (var permission in group.Permissions)
                         {
                             var isGranted = Model.GrantedPermissions.Contains(permission.Key, StringComparer.OrdinalIgnoreCase);
-                            permissionIndex++;
                             <tr data-permission-search="@($"{permission.Name} {permission.Key} {group.Name}")">
                                 <td><input class="form-check-input" type="checkbox" aria-label="انتخاب @permission.Name" /></td>
                                 <td><span class="avatar avatar-sm"><span class="avatar-initial rounded bg-label-primary"><i class="ti ti-key ti-sm"></i></span></span></td>
