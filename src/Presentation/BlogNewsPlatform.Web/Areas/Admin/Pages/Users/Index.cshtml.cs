@@ -12,6 +12,9 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
 {
     public IReadOnlyList<ManagedUser> Users { get; private set; } = [];
     public IReadOnlyList<string> AvailableRoles { get; private set; } = [];
+    public IReadOnlyList<string> AssignableRoles => AvailableRoles
+        .Where(role => !string.Equals(role, "Administrator", StringComparison.OrdinalIgnoreCase))
+        .ToArray();
 
     public async Task OnGetAsync(CancellationToken cancellationToken)
     {
