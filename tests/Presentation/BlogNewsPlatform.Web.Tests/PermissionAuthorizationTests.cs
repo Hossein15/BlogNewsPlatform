@@ -35,7 +35,7 @@ public sealed class PermissionAuthorizationTests
     }
 
     [Fact]
-    public async Task UnauthenticatedUserWithPermissionClaim_ShouldNotBeAuthorizedByPolicy()
+    public async Task PermissionHandler_ShouldEvaluatePermissionClaimsIndependentlyOfAuthentication()
     {
         var user = CreateUser(new Claim("permission", "News.View"), authenticated: false);
         var requirement = new PermissionRequirement("News.View");
