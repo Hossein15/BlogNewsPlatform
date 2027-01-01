@@ -4,10 +4,10 @@
 @using News.Domain.Articles
 @{
     ViewData["Title"] = "مدیریت اخبار";
-    var canCreate = (await AuthorizationService.AuthorizeAsync(User, "Permission:News.Create")).Succeeded;
-    var canEdit = (await AuthorizationService.AuthorizeAsync(User, "Permission:News.Edit")).Succeeded;
-    var canPublish = (await AuthorizationService.AuthorizeAsync(User, "Permission:News.Publish")).Succeeded;
-    var canDelete = (await AuthorizationService.AuthorizeAsync(User, "Permission:News.Delete")).Succeeded;
+    var canCreate = (await AuthorizationService.AuthorizeAsync(User, null, "Permission:News.Create")).Succeeded;
+    var canEdit = (await AuthorizationService.AuthorizeAsync(User, null, "Permission:News.Edit")).Succeeded;
+    var canPublish = (await AuthorizationService.AuthorizeAsync(User, null, "Permission:News.Publish")).Succeeded;
+    var canDelete = (await AuthorizationService.AuthorizeAsync(User, null, "Permission:News.Delete")).Succeeded;
 }
 <div class="admin-page-heading">
     <div>
