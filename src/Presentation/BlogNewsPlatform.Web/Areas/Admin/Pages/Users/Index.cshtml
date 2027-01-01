@@ -3,73 +3,130 @@
 @{
     ViewData["Title"] = "مدیریت کاربران";
 }
-<div class="admin-page-heading">
-    <div>
-        <h1>کاربران</h1>
-        <p>مدیریت حساب‌ها، وضعیت دسترسی و نقش کاربران</p>
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h4 class="fw-bold mb-1">مدیریت کاربران</h4>
+            <p class="text-muted mb-0">حساب‌های کاربری، نقش‌ها و وضعیت دسترسی را مدیریت کنید.</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-label-primary">@Model.Users.Count کاربر</span>
+        </div>
     </div>
-    <span class="admin-chip">تعداد کاربران: @Model.Users.Count</span>
-</div>
-@if (Model.Users.Count == 0)
-{
-    <section class="admin-panel admin-empty">کاربری برای نمایش وجود ندارد.</section>
-}
-@foreach (var item in Model.Users)
-{
-    <section class="admin-user-card">
-        <div class="admin-user-card__top">
-            <div>
-                <h2>@item.User.DisplayName</h2>
-                <div class="admin-muted">
-                    <div>@item.User.Email</div>
-                    <div>@item.User.PhoneNumber</div>
-                    <div>
-                        ثبت‌نام: @item.User.CreatedOnUtc.ToLocalTime().ToString("yyyy/MM/dd")
-                        · ایمیل: @(item.User.EmailConfirmed ? "تأیید شده" : "تأیید نشده")
-                        · تلفن: @(item.User.PhoneNumberConfirmed ? "تأیید شده" : "تأیید نشده")
+
+    @if (Model.Users.Count == 0)
+    {
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="ti tabler-users fs-1 text-muted mb-3"></i>
+                <h5 class="mb-1">کاربری برای نمایش وجود ندارد</h5>
+                <p class="text-muted mb-0">پس از ثبت‌نام کاربران، فهرست آن‌ها در این بخش نمایش داده می‌شود.</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model.Users)
+            {
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header d-flex flex-wrap align-items-start justify-content-between gap-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="avatar avatar-lg">
+                                    <span class="avatar-initial rounded bg-label-primary">
+                                        @(string.IsNullOrWhiteSpace(item.User.DisplayName) ? "؟" : item.User.DisplayName[..1])
+                                    </span>
+                                </div>
+                                <div>
+                                    <h5 class="mb-1">@item.User.DisplayName</h5>
+                                    <div class="text-muted small">@item.User.Email</div>
+                                    @if (!string.IsNullOrWhiteSpace(item.User.PhoneNumber))
+                                    {
+                                        <div class="text-muted small" dir="ltr">@item.User.PhoneNumber</div>
+                                    }
+                                </div>
+                            </div>
+                            <span class="badge @(item.User.IsActive ? "bg-label-success" : "bg-label-danger")">
+                                @(item.User.IsActive ? "فعال" : "غیرفعال")
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-4">
+                                    <div class="text-muted small mb-1">تاریخ ثبت‌نام</div>
+                                    <div class="fw-medium">@item.User.CreatedOnUtc.ToLocalTime().ToString("yyyy/MM/dd")</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-muted small mb-1">وضعیت ایمیل</div>
+                                    <span class="badge @(item.User.EmailConfirmed ? "bg-label-success" : "bg-label-warning")">
+                                        @(item.User.EmailConfirmed ? "تأیید شده" : "تأیید نشده")
+                                    </span>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-muted small mb-1">وضعیت تلفن</div>
+                                    <span class="badge @(item.User.PhoneNumberConfirmed ? "bg-label-success" : "bg-label-warning")">
+                                        @(item.User.PhoneNumberConfirmed ? "تأیید شده" : "تأیید نشده")
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="text-muted small mb-2">نقش‌های کاربر</div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    @foreach (var role in item.Roles)
+                                    {
+                                        <span class="badge bg-label-info d-inline-flex align-items-center gap-2 py-2">
+                                            @role
+                                            <form method="post" asp-page-handler="RemoveRole" class="d-inline">
+                                                <input type="hidden" name="userId" value="@item.User.Id" />
+                                                <input type="hidden" name="roleName" value="@role" />
+                                                <button type="submit" class="btn btn-icon btn-xs p-0 text-reset" aria-label="حذف نقش @role">
+                                                    <i class="ti tabler-x"></i>
+                                                </button>
+                                            </form>
+                                        </span>
+                                    }
+                                    @if (item.Roles.Count == 0)
+                                    {
+                                        <span class="text-muted small">این کاربر هنوز نقشی ندارد.</span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 pt-3 border-top">
+                                <form method="post" asp-page-handler="AssignRole" class="d-flex flex-wrap align-items-end gap-2">
+                                    <input type="hidden" name="userId" value="@item.User.Id" />
+                                    <div>
+                                        <label class="form-label" for="role-@item.User.Id">افزودن نقش</label>
+                                        <select class="form-select" id="role-@item.User.Id" name="roleName" required>
+                                            <option value="">انتخاب نقش</option>
+                                            @foreach (var role in Model.AvailableRoles.Except(item.Roles, StringComparer.OrdinalIgnoreCase))
+                                            {
+                                                <option value="@role">@role</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="ti tabler-user-plus me-1"></i>
+                                        افزودن
+                                    </button>
+                                </form>
+
+                                <form method="post" asp-page-handler="ToggleActive">
+                                    <input type="hidden" name="userId" value="@item.User.Id" />
+                                    <input type="hidden" name="isActive" value="@(!item.User.IsActive)" />
+                                    <button type="submit" class="btn @(item.User.IsActive ? "btn-outline-danger" : "btn-outline-success")">
+                                        <i class="ti @(item.User.IsActive ? "tabler-user-off" : "tabler-user-check") me-1"></i>
+                                        @(item.User.IsActive ? "غیرفعال‌کردن حساب" : "فعال‌کردن حساب")
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <span class="admin-chip @(item.User.IsActive ? "admin-chip--success" : "admin-chip--danger")">
-                @(item.User.IsActive ? "فعال" : "غیرفعال")
-            </span>
-        </div>
-        <div class="admin-actions">
-            @foreach (var role in item.Roles)
-            {
-                <span class="admin-chip">
-                    @role
-                    <form method="post" asp-page-handler="RemoveRole">
-                        <input type="hidden" name="userId" value="@item.User.Id" />
-                        <input type="hidden" name="roleName" value="@role" />
-                        <button class="link-button" type="submit" aria-label="حذف نقش @role">×</button>
-                    </form>
-                </span>
-            }
-            @if (item.Roles.Count == 0)
-            {
-                <span class="admin-muted">بدون نقش</span>
             }
         </div>
-        <div class="admin-actions">
-            <form method="post" asp-page-handler="AssignRole">
-                <input type="hidden" name="userId" value="@item.User.Id" />
-                <select class="admin-select" name="roleName" required>
-                    <option value="">انتخاب نقش برای افزودن</option>
-                    @foreach (var role in Model.AvailableRoles.Except(item.Roles, StringComparer.OrdinalIgnoreCase))
-                    {
-                        <option value="@role">@role</option>
-                    }
-                </select>
-                <button class="admin-button admin-button--light" type="submit">افزودن نقش</button>
-            </form>
-            <form method="post" asp-page-handler="ToggleActive">
-                <input type="hidden" name="userId" value="@item.User.Id" />
-                <input type="hidden" name="isActive" value="@(!item.User.IsActive)" />
-                <button class="admin-button @(item.User.IsActive ? "admin-button--danger" : "")" type="submit">
-                    @(item.User.IsActive ? "غیرفعال‌کردن حساب" : "فعال‌کردن حساب")
-                </button>
-            </form>
-        </div>
-    </section>
-}
+    }
+</div>
