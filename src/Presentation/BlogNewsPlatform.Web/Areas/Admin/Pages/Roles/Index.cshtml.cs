@@ -1,5 +1,4 @@
 using Identity.Application.Contracts;
-using Identity.Application.Contracts.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -95,7 +94,7 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
         string DisplayName,
         string? Email,
         string RoleName,
-        DateTime CreatedOnUtc,
+        DateTimeOffset CreatedOnUtc,
         bool IsActive);
 
     public sealed class RoleInput
