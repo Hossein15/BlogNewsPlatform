@@ -51,6 +51,8 @@ builder.Services.AddAuthorization(options =>
 
 var app = builder.Build();
 
+await IdentityModuleBootstrapper.SeedAdministratorAsync(app.Services, builder.Configuration);
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
