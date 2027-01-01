@@ -16,6 +16,7 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
     public IReadOnlyList<string> GrantedPermissions { get; private set; } = [];
     public IReadOnlyList<PermissionGroup> PermissionGroups => PermissionCatalog.Groups;
     public int PermissionCount => PermissionCatalog.All.Count;
+    public bool IsAdministratorRole => string.Equals(SelectedRole, "Administrator", StringComparison.OrdinalIgnoreCase);
 
     public async Task OnGetAsync(string? roleName, CancellationToken cancellationToken)
     {
@@ -59,7 +60,9 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
 
         GrantedPermissions = string.IsNullOrWhiteSpace(SelectedRole)
             ? []
-            : await identityApplicationService.GetRolePermissionsAsync(SelectedRole, cancellationToken);
+            : IsAdministratorRole
+                ? PermissionCatalog.All
+                : await identityApplicationService.GetRolePermissionsAsync(SelectedRole, cancellationToken);
     }
 
 }
