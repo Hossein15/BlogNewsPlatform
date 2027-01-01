@@ -7,6 +7,13 @@
 <h4 class="mb-4">لیست دسترسی‌ها</h4>
 <p class="mb-4">لیست مجوزهایی که به نقش‌ها اختصاص داده می‌شوند در زیر آمده است. می‌توانید دسترسی هر نقش را از همین بخش فعال یا لغو کنید.</p>
 
+@if (Model.IsAdministratorRole)
+{
+    <div class="alert alert-info mb-4" role="status">
+        نقش مدیرکل به‌صورت سیستمی تمام دسترسی‌ها را دارد؛ مجوزهای این نقش قابل تغییر جداگانه نیستند.
+    </div>
+}
+
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <form method="get" class="d-flex flex-wrap align-items-center gap-2">
         <label for="roleName" class="form-label mb-0">نقش موردنظر</label>
@@ -59,15 +66,22 @@
                                 <td><span class="badge bg-label-info">@Model.SelectedRole</span></td>
                                 <td><span class="text-muted">—</span></td>
                                 <td>
-                                    <form method="post" asp-page-handler="SetPermission" class="d-inline">
-                                        <input type="hidden" name="selectedRole" value="@Model.SelectedRole" />
-                                        <input type="hidden" name="permissionKey" value="@permission.Key" />
-                                        <input type="hidden" name="isGranted" value="@(!isGranted)" />
-                                        <button type="submit" class="btn btn-sm @(isGranted ? "btn-label-danger" : "btn-label-primary")">
-                                            <i class="ti @(isGranted ? "ti-x" : "ti-check") me-1"></i>
-                                            @(isGranted ? "لغو دسترسی" : "اعطای دسترسی")
-                                        </button>
-                                    </form>
+                                    @if (Model.IsAdministratorRole)
+                                    {
+                                        <span class="badge bg-label-success">دسترسی سیستمی</span>
+                                    }
+                                    else
+                                    {
+                                        <form method="post" asp-page-handler="SetPermission" class="d-inline">
+                                            <input type="hidden" name="selectedRole" value="@Model.SelectedRole" />
+                                            <input type="hidden" name="permissionKey" value="@permission.Key" />
+                                            <input type="hidden" name="isGranted" value="@(!isGranted)" />
+                                            <button type="submit" class="btn btn-sm @(isGranted ? "btn-label-danger" : "btn-label-primary")">
+                                                <i class="ti @(isGranted ? "ti-x" : "ti-check") me-1"></i>
+                                                @(isGranted ? "لغو دسترسی" : "اعطای دسترسی")
+                                            </button>
+                                        </form>
+                                    }
                                 </td>
                             </tr>
                         }
