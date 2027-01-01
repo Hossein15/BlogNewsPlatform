@@ -131,11 +131,12 @@
                     @foreach (var item in Model.Users)
                     {
                         var roleText = string.Join(" ", item.Roles);
+                        var roleFilterText = string.Join("|", item.Roles);
                         var searchableText = $"{item.User.DisplayName} {item.User.Email} {item.User.PhoneNumber} {roleText}";
                         <tr data-user-search="@searchableText"
                             data-user-status="@(item.User.IsActive ? "active" : "inactive")"
                             data-user-verification="@(item.User.EmailConfirmed ? "confirmed" : "unconfirmed")"
-                            data-user-roles="@roleText">
+                            data-user-roles="@roleFilterText">
                             <td><input class="form-check-input user-row-check" type="checkbox" aria-label="انتخاب @item.User.DisplayName" /></td>
                             <td>
                                 <div class="d-flex justify-content-start align-items-center user-name">
@@ -246,7 +247,7 @@
                 const term = (search?.value || '').trim().toLocaleLowerCase();
                 rows.forEach(row => {
                     const matches = (row.dataset.userSearch || '').toLocaleLowerCase().includes(term)
-                        && (!role?.value || (row.dataset.userRoles || '').split(' ').includes(role.value))
+                        && (!role?.value || (row.dataset.userRoles || '').split('|').some(value => value.toLocaleLowerCase() === role.value.toLocaleLowerCase()))
                         && (!verification?.value || row.dataset.userVerification === verification.value)
                         && (!status?.value || row.dataset.userStatus === status.value);
                     row.classList.toggle('d-none', !matches);
