@@ -33,7 +33,7 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
         bool isActive,
         CancellationToken cancellationToken)
     {
-        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Users.Manage")).Succeeded) return Forbid();
+        if (!(await authorizationService.AuthorizeAsync(User, null, "Permission:Users.Manage")).Succeeded) return Forbid();
 
         if (!isActive &&
             string.Equals(User.FindFirstValue(ClaimTypes.NameIdentifier), userId.ToString(), StringComparison.OrdinalIgnoreCase))
@@ -56,7 +56,7 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
         string roleName,
         CancellationToken cancellationToken)
     {
-        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Users.Manage")).Succeeded) return Forbid();
+        if (!(await authorizationService.AuthorizeAsync(User, null, "Permission:Users.Manage")).Succeeded) return Forbid();
 
         var result = await identityApplicationService.AssignRoleAsync(userId, roleName, cancellationToken);
         TempData[result.Succeeded ? "StatusMessage" : "ErrorMessage"] =
@@ -69,7 +69,7 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
         string roleName,
         CancellationToken cancellationToken)
     {
-        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Users.Manage")).Succeeded) return Forbid();
+        if (!(await authorizationService.AuthorizeAsync(User, null, "Permission:Users.Manage")).Succeeded) return Forbid();
 
         var result = await identityApplicationService.RemoveRoleAsync(userId, roleName, cancellationToken);
         TempData[result.Succeeded ? "StatusMessage" : "ErrorMessage"] =
