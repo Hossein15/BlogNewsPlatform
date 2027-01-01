@@ -247,20 +247,28 @@ public sealed class IdentityGateway(
         if (user is null)
             return IdentityGatewayResult<bool>.Failure("The user account could not be found.");
 
-        var roleResult = await EnsureRoleAsync(roleName, null, false);
-        if (!roleResult.Succeeded)
-            return Failure<bool>(roleResult);
+        var normalizedRoleName = roleName.Trim();
+        if (string.Equals(normalizedRoleName, AdministratorRole, StringComparison.OrdinalIgnoreCase))
+        {
+            return IdentityGatewayResult<bool>.Failure(
+                "The Administrator role cannot be assigned through user role management.");
+        }
 
-        if (await userManager.IsInRoleAsync(user, roleName))
+        var role = await roleManager.FindByNameAsync(normalizedRoleName);
+        if (role is null)
+            return IdentityGatewayResult<bool>.Failure("The selected role does not exist.");
+
+        if (await userManager.IsInRoleAsync(user, role.Name!))
             return IdentityGatewayResult<bool>.Success(true);
 
-        var result = await userManager.AddToRoleAsync(user, roleName);
-        if (result.Succeeded)
-            await userManager.UpdateSecurityStampAsync(user);
+        var result = await userManager.AddToRoleAsync(user, role.Name!);
+        if (!result.Succeeded)
+            return Failure<bool>(result);
 
-        return result.Succeeded
+        var stampResult = await userManager.UpdateSecurityStampAsync(user);
+        return stampResult.Succeeded
             ? IdentityGatewayResult<bool>.Success(true)
-            : Failure<bool>(result);
+            : Failure<bool>(stampResult);
     }
 
     public async Task<IdentityGatewayResult<bool>> RemoveRoleAsync(
@@ -273,23 +281,24 @@ public sealed class IdentityGateway(
         if (user is null)
             return IdentityGatewayResult<bool>.Failure("The user account could not be found.");
 
-        if (string.Equals(roleName, AdministratorRole, StringComparison.OrdinalIgnoreCase))
+        var normalizedRoleName = roleName.Trim();
+        if (string.Equals(normalizedRoleName, AdministratorRole, StringComparison.OrdinalIgnoreCase) &&
+            user.IsActive &&
+            await userManager.IsInRoleAsync(user, AdministratorRole))
         {
             var administrators = await userManager.GetUsersInRoleAsync(AdministratorRole);
-            if (administrators.Count(candidate => candidate.IsActive) <= 1 &&
-                await userManager.IsInRoleAsync(user, AdministratorRole))
-            {
+            if (administrators.Count(candidate => candidate.IsActive) <= 1)
                 return IdentityGatewayResult<bool>.Failure("The last active administrator cannot be removed.");
-            }
         }
 
-        var result = await userManager.RemoveFromRoleAsync(user, roleName);
-        if (result.Succeeded)
-            await userManager.UpdateSecurityStampAsync(user);
+        var result = await userManager.RemoveFromRoleAsync(user, normalizedRoleName);
+        if (!result.Succeeded)
+            return Failure<bool>(result);
 
-        return result.Succeeded
+        var stampResult = await userManager.UpdateSecurityStampAsync(user);
+        return stampResult.Succeeded
             ? IdentityGatewayResult<bool>.Success(true)
-            : Failure<bool>(result);
+            : Failure<bool>(stampResult);
     }
 
     public async Task<IReadOnlyList<string>> GetRolesAsync(
