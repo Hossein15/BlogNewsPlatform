@@ -2,27 +2,85 @@
 @model BlogNewsPlatform.Web.Areas.Admin.Pages.Users.IndexModel
 @{
     ViewData["Title"] = "مدیریت کاربران";
+    var totalUsers = Model.Users.Count;
+    var activeUsers = Model.Users.Count(user => user.User.IsActive);
+    var confirmedUsers = Model.Users.Count(user => user.User.EmailConfirmed);
+    var inactiveUsers = totalUsers - activeUsers;
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <div>
-        <h4 class="mb-1">لیست کاربران</h4>
-        <p class="text-muted mb-0">حساب‌های کاربری، نقش‌ها و وضعیت فعالیت آن‌ها را مدیریت کنید.</p>
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div class="content-left">
+                        <span>مجموع کاربران</span>
+                        <div class="d-flex align-items-center my-2">
+                            <h3 class="mb-0 me-2">@totalUsers.ToString("N0")</h3>
+                        </div>
+                        <p class="mb-0">کل حساب‌های ثبت‌شده</p>
+                    </div>
+                    <div class="avatar"><span class="avatar-initial rounded bg-label-primary"><i class="ti ti-users ti-sm"></i></span></div>
+                </div>
+            </div>
+        </div>
     </div>
-    <span class="badge bg-label-primary">@Model.Users.Count کاربر</span>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div class="content-left">
+                        <span>کاربران فعال</span>
+                        <div class="d-flex align-items-center my-2">
+                            <h3 class="mb-0 me-2">@activeUsers.ToString("N0")</h3>
+                        </div>
+                        <p class="mb-0">حساب‌های فعال</p>
+                    </div>
+                    <div class="avatar"><span class="avatar-initial rounded bg-label-success"><i class="ti ti-user-check ti-sm"></i></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div class="content-left">
+                        <span>ایمیل تأییدشده</span>
+                        <div class="d-flex align-items-center my-2">
+                            <h3 class="mb-0 me-2">@confirmedUsers.ToString("N0")</h3>
+                        </div>
+                        <p class="mb-0">حساب‌های دارای ایمیل معتبر</p>
+                    </div>
+                    <div class="avatar"><span class="avatar-initial rounded bg-label-info"><i class="ti ti-mail-check ti-sm"></i></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div class="content-left">
+                        <span>کاربران غیرفعال</span>
+                        <div class="d-flex align-items-center my-2">
+                            <h3 class="mb-0 me-2">@inactiveUsers.ToString("N0")</h3>
+                        </div>
+                        <p class="mb-0">حساب‌های غیرفعال</p>
+                    </div>
+                    <div class="avatar"><span class="avatar-initial rounded bg-label-warning"><i class="ti ti-user-off ti-sm"></i></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="card">
     <div class="card-header border-bottom">
-        <h5 class="card-title mb-3">فیلتر و جستجوی کاربران</h5>
-        <div class="row g-3">
-            <div class="col-md-4">
-                <label class="form-label" for="userSearch">جستجو</label>
-                <input id="userSearch" type="search" class="form-control" placeholder="نام، ایمیل یا شماره همراه..." />
-            </div>
-            <div class="col-md-4">
-                <label class="form-label" for="userRoleFilter">نقش</label>
-                <select id="userRoleFilter" class="form-select">
+        <h5 class="card-title mb-3">فیلتر جستجو</h5>
+        <div class="d-flex justify-content-between align-items-center row pb-2 gap-3 gap-md-0 mt-3">
+            <div class="col-md-4 user_role">
+                <select id="userRoleFilter" class="form-select text-capitalize" aria-label="فیلتر نقش">
                     <option value="">همه نقش‌ها</option>
                     @foreach (var role in Model.AvailableRoles)
                     {
@@ -30,51 +88,61 @@
                     }
                 </select>
             </div>
-            <div class="col-md-4">
-                <label class="form-label" for="userStatusFilter">وضعیت حساب</label>
-                <select id="userStatusFilter" class="form-select">
+            <div class="col-md-4 user_plan">
+                <select id="userVerificationFilter" class="form-select text-capitalize" aria-label="فیلتر تأیید حساب">
+                    <option value="">همه وضعیت‌های تأیید</option>
+                    <option value="confirmed">ایمیل تأییدشده</option>
+                    <option value="unconfirmed">ایمیل تأییدنشده</option>
+                </select>
+            </div>
+            <div class="col-md-4 user_status">
+                <select id="userStatusFilter" class="form-select text-capitalize" aria-label="فیلتر وضعیت">
                     <option value="">همه وضعیت‌ها</option>
                     <option value="active">فعال</option>
                     <option value="inactive">غیرفعال</option>
                 </select>
             </div>
         </div>
+        <div class="mt-3">
+            <input id="userSearch" type="search" class="form-control" placeholder="جستجو بر اساس نام، ایمیل یا شماره همراه..." aria-label="جستجوی کاربران" />
+        </div>
     </div>
 
     <div class="card-datatable table-responsive">
-        <table class="table border-top align-middle mb-0" id="usersTable">
-            <thead>
+        <table class="datatables-users table border-top" id="usersTable">
+            <thead class="border-top">
                 <tr>
+                    <th></th>
                     <th>کاربر</th>
-                    <th>نقش‌ها</th>
+                    <th>نقش</th>
                     <th>تاریخ عضویت</th>
                     <th>تأیید حساب</th>
                     <th>وضعیت</th>
-                    <th class="text-end">عملیات</th>
+                    <th>عملیات</th>
                 </tr>
             </thead>
             <tbody>
                 @if (Model.Users.Count == 0)
                 {
-                    <tr>
-                        <td colspan="6" class="text-center py-5 text-muted">کاربری برای نمایش وجود ندارد.</td>
-                    </tr>
+                    <tr><td colspan="7" class="text-center py-5">کاربری برای نمایش وجود ندارد.</td></tr>
                 }
                 else
                 {
                     @foreach (var item in Model.Users)
                     {
-                        var searchableRoles = string.Join(" ", item.Roles);
-                        var searchableText = $"{item.User.DisplayName} {item.User.Email} {item.User.PhoneNumber} {searchableRoles}";
+                        var roleText = string.Join(" ", item.Roles);
+                        var searchableText = $"{item.User.DisplayName} {item.User.Email} {item.User.PhoneNumber} {roleText}";
                         <tr data-user-search="@searchableText"
                             data-user-status="@(item.User.IsActive ? "active" : "inactive")"
-                            data-user-roles="@searchableRoles">
+                            data-user-verification="@(item.User.EmailConfirmed ? "confirmed" : "unconfirmed")"
+                            data-user-roles="@roleText">
+                            <td><input class="form-check-input user-row-check" type="checkbox" aria-label="انتخاب @item.User.DisplayName" /></td>
                             <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="avatar avatar-md me-3">
-                                        <span class="avatar-initial rounded-circle bg-label-primary">
-                                            @(string.IsNullOrWhiteSpace(item.User.DisplayName) ? "؟" : item.User.DisplayName[..1])
-                                        </span>
+                                <div class="d-flex justify-content-start align-items-center user-name">
+                                    <div class="avatar-wrapper">
+                                        <div class="avatar avatar-sm me-3">
+                                            <span class="avatar-initial rounded-circle bg-label-primary">@(string.IsNullOrWhiteSpace(item.User.DisplayName) ? "؟" : item.User.DisplayName[..1])</span>
+                                        </div>
                                     </div>
                                     <div class="d-flex flex-column">
                                         <span class="fw-medium text-heading">@item.User.DisplayName</span>
@@ -87,82 +155,71 @@
                                 </div>
                             </td>
                             <td>
-                                <div class="d-flex flex-wrap gap-1">
-                                    @foreach (var role in item.Roles)
-                                    {
-                                        <span class="badge bg-label-info">@role</span>
-                                    }
-                                    @if (item.Roles.Count == 0)
-                                    {
-                                        <span class="text-muted small">بدون نقش</span>
-                                    }
-                                </div>
+                                @if (item.Roles.Count > 0)
+                                {
+                                    <div class="d-flex flex-wrap gap-1">
+                                        @foreach (var role in item.Roles)
+                                        {
+                                            <span class="badge bg-label-primary">@role</span>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">بدون نقش</span>
+                                }
                             </td>
-                            <td class="text-nowrap">@item.User.CreatedOnUtc.ToLocalTime().ToString("yyyy/MM/dd")</td>
+                            <td><span class="text-nowrap">@item.User.CreatedOnUtc.ToLocalTime().ToString("yyyy/MM/dd")</span></td>
                             <td>
-                                <div class="d-flex flex-column gap-1">
-                                    <span class="badge @(item.User.EmailConfirmed ? "bg-label-success" : "bg-label-warning")">
-                                        ایمیل: @(item.User.EmailConfirmed ? "تأییدشده" : "تأییدنشده")
-                                    </span>
-                                    <span class="badge @(item.User.PhoneNumberConfirmed ? "bg-label-success" : "bg-label-warning")">
-                                        تلفن: @(item.User.PhoneNumberConfirmed ? "تأییدشده" : "تأییدنشده")
-                                    </span>
-                                </div>
+                                <span class="badge @(item.User.EmailConfirmed ? "bg-label-success" : "bg-label-warning")">
+                                    @(item.User.EmailConfirmed ? "تأییدشده" : "تأییدنشده")
+                                </span>
                             </td>
                             <td>
                                 <span class="badge @(item.User.IsActive ? "bg-label-success" : "bg-label-secondary")">
                                     @(item.User.IsActive ? "فعال" : "غیرفعال")
                                 </span>
                             </td>
-                            <td class="text-end">
-                                <div class="d-inline-flex align-items-center gap-1">
-                                    <button type="button" class="btn btn-sm btn-icon btn-text-primary"
-                                            data-bs-toggle="collapse" data-bs-target="#user-actions-@item.User.Id"
-                                            aria-label="مدیریت کاربر @item.User.DisplayName">
-                                        <i class="ti tabler-settings"></i>
-                                    </button>
-                                    <form method="post" asp-page-handler="ToggleActive" class="d-inline">
-                                        <input type="hidden" name="userId" value="@item.User.Id" />
-                                        <input type="hidden" name="isActive" value="@(!item.User.IsActive)" />
-                                        <button type="submit"
-                                                class="btn btn-sm btn-icon @(item.User.IsActive ? "btn-text-danger" : "btn-text-success")"
-                                                aria-label="@(item.User.IsActive ? "غیرفعال‌کردن" : "فعال‌کردن") حساب">
-                                            <i class="ti @(item.User.IsActive ? "tabler-user-off" : "tabler-user-check")"></i>
-                                        </button>
-                                    </form>
+                            <td>
+                                <div class="d-inline-block">
+                                    <a href="javascript:;" class="btn btn-sm btn-icon dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-label="عملیات کاربر @item.User.DisplayName">
+                                        <i class="ti ti-dots-vertical"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end m-0">
+                                        <button type="button" class="dropdown-item" data-bs-toggle="collapse" data-bs-target="#user-roles-@item.User.Id">مدیریت نقش‌ها</button>
+                                        <form method="post" asp-page-handler="ToggleActive">
+                                            <input type="hidden" name="userId" value="@item.User.Id" />
+                                            <input type="hidden" name="isActive" value="@(!item.User.IsActive)" />
+                                            <button type="submit" class="dropdown-item">@(item.User.IsActive ? "غیرفعال‌کردن حساب" : "فعال‌کردن حساب")</button>
+                                        </form>
+                                    </div>
                                 </div>
                             </td>
                         </tr>
-                        <tr class="collapse bg-lighter" id="user-actions-@item.User.Id">
-                            <td colspan="6">
-                                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 p-2">
-                                    <div class="d-flex flex-wrap align-items-end gap-2">
-                                        <form method="post" asp-page-handler="AssignRole" class="d-flex flex-wrap align-items-end gap-2">
-                                            <input type="hidden" name="userId" value="@item.User.Id" />
-                                            <div>
-                                                <label class="form-label" for="assign-role-@item.User.Id">افزودن نقش</label>
-                                                <select class="form-select" id="assign-role-@item.User.Id" name="roleName" required>
-                                                    <option value="">انتخاب نقش</option>
-                                                    @foreach (var role in Model.AvailableRoles.Except(item.Roles, StringComparer.OrdinalIgnoreCase))
-                                                    {
-                                                        <option value="@role">@role</option>
-                                                    }
-                                                </select>
-                                            </div>
-                                            <button type="submit" class="btn btn-primary">
-                                                <i class="ti tabler-user-plus me-1"></i>افزودن نقش
-                                            </button>
-                                        </form>
-                                    </div>
+                        <tr class="collapse bg-lighter" id="user-roles-@item.User.Id">
+                            <td colspan="7">
+                                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 p-3">
+                                    <form method="post" asp-page-handler="AssignRole" class="d-flex flex-wrap align-items-end gap-2">
+                                        <input type="hidden" name="userId" value="@item.User.Id" />
+                                        <div>
+                                            <label class="form-label" for="assign-role-@item.User.Id">افزودن نقش</label>
+                                            <select class="form-select" id="assign-role-@item.User.Id" name="roleName" required>
+                                                <option value="">انتخاب نقش</option>
+                                                @foreach (var role in Model.AvailableRoles.Except(item.Roles, StringComparer.OrdinalIgnoreCase))
+                                                {
+                                                    <option value="@role">@role</option>
+                                                }
+                                            </select>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary"><i class="ti ti-user-plus me-1"></i>افزودن نقش</button>
+                                    </form>
                                     <div class="d-flex flex-wrap gap-2">
                                         @foreach (var role in item.Roles)
                                         {
-                                            <form method="post" asp-page-handler="RemoveRole" class="d-inline">
+                                            <form method="post" asp-page-handler="RemoveRole">
                                                 <input type="hidden" name="userId" value="@item.User.Id" />
                                                 <input type="hidden" name="roleName" value="@role" />
-                                                <button type="submit" class="btn btn-sm btn-outline-danger">
-                                                    <i class="ti tabler-x me-1"></i>حذف نقش @role
-                                                </button>
+                                                <button type="submit" class="btn btn-sm btn-label-danger"><i class="ti ti-x me-1"></i>حذف @role</button>
                                             </form>
                                         }
                                     </div>
@@ -179,32 +236,29 @@
 @section PageScripts {
     <script>
         (() => {
-            const searchInput = document.getElementById('userSearch');
-            const roleFilter = document.getElementById('userRoleFilter');
-            const statusFilter = document.getElementById('userStatusFilter');
-            const userRows = Array.from(document.querySelectorAll('#usersTable tbody tr[data-user-search]'));
+            const search = document.getElementById('userSearch');
+            const role = document.getElementById('userRoleFilter');
+            const verification = document.getElementById('userVerificationFilter');
+            const status = document.getElementById('userStatusFilter');
+            const rows = [...document.querySelectorAll('#usersTable tbody tr[data-user-search]')];
 
-            const applyFilters = () => {
-                const searchTerm = (searchInput.value || '').trim().toLocaleLowerCase();
-                const selectedRole = (roleFilter.value || '').toLocaleLowerCase();
-                const selectedStatus = statusFilter.value;
-
-                userRows.forEach(row => {
-                    const textMatches = (row.dataset.userSearch || '').toLocaleLowerCase().includes(searchTerm);
-                    const roleMatches = !selectedRole || (row.dataset.userRoles || '').toLocaleLowerCase().split(' ').includes(selectedRole);
-                    const statusMatches = !selectedStatus || row.dataset.userStatus === selectedStatus;
-                    row.classList.toggle('d-none', !(textMatches && roleMatches && statusMatches));
-
-                    const actionsRow = document.getElementById(row.querySelector('[data-bs-target]')?.getAttribute('data-bs-target')?.substring(1));
-                    if (actionsRow && !(textMatches && roleMatches && statusMatches)) {
-                        actionsRow.classList.remove('show');
-                    }
+            const filterRows = () => {
+                const term = (search?.value || '').trim().toLocaleLowerCase();
+                rows.forEach(row => {
+                    const matches = (row.dataset.userSearch || '').toLocaleLowerCase().includes(term)
+                        && (!role?.value || (row.dataset.userRoles || '').split(' ').includes(role.value))
+                        && (!verification?.value || row.dataset.userVerification === verification.value)
+                        && (!status?.value || row.dataset.userStatus === status.value);
+                    row.classList.toggle('d-none', !matches);
+                    const actionsRow = document.getElementById('user-roles-' + (row.querySelector('[data-bs-target]')?.getAttribute('data-bs-target') || '').split('-').slice(2).join('-'));
+                    if (!matches && actionsRow) actionsRow.classList.remove('show');
                 });
             };
 
-            searchInput?.addEventListener('input', applyFilters);
-            roleFilter?.addEventListener('change', applyFilters);
-            statusFilter?.addEventListener('change', applyFilters);
+            search?.addEventListener('input', filterRows);
+            role?.addEventListener('change', filterRows);
+            verification?.addEventListener('change', filterRows);
+            status?.addEventListener('change', filterRows);
         })();
     </script>
 }
