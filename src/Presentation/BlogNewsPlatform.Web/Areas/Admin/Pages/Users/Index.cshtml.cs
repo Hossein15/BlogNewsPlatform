@@ -7,8 +7,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace BlogNewsPlatform.Web.Areas.Admin.Pages.Users;
 
-[Authorize(Policy = "AdministratorOnly")]
-public sealed class IndexModel(IIdentityApplicationService identityApplicationService) : PageModel
+[Authorize(Policy = "Permission:Users.View")]
+public sealed class IndexModel(IIdentityApplicationService identityApplicationService, IAuthorizationService authorizationService) : PageModel
 {
     public IReadOnlyList<ManagedUser> Users { get; private set; } = [];
     public IReadOnlyList<string> AvailableRoles { get; private set; } = [];
@@ -33,6 +33,8 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
         bool isActive,
         CancellationToken cancellationToken)
     {
+        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Users.Manage")).Succeeded) return Forbid();
+
         if (!isActive &&
             string.Equals(User.FindFirstValue(ClaimTypes.NameIdentifier), userId.ToString(), StringComparison.OrdinalIgnoreCase))
         {
@@ -54,6 +56,8 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
         string roleName,
         CancellationToken cancellationToken)
     {
+        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Users.Manage")).Succeeded) return Forbid();
+
         var result = await identityApplicationService.AssignRoleAsync(userId, roleName, cancellationToken);
         TempData[result.Succeeded ? "StatusMessage" : "ErrorMessage"] =
             result.Succeeded ? "نقش به کاربر اختصاص داده شد." : string.Join(" ", result.Errors);
@@ -65,6 +69,8 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
         string roleName,
         CancellationToken cancellationToken)
     {
+        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Users.Manage")).Succeeded) return Forbid();
+
         var result = await identityApplicationService.RemoveRoleAsync(userId, roleName, cancellationToken);
         TempData[result.Succeeded ? "StatusMessage" : "ErrorMessage"] =
             result.Succeeded ? "نقش از کاربر حذف شد." : string.Join(" ", result.Errors);
