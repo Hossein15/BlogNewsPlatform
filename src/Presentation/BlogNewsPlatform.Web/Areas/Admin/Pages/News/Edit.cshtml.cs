@@ -10,7 +10,7 @@ using Taxonomy.Application.Contracts;
 
 namespace BlogNewsPlatform.Web.Areas.Admin.Pages.News;
 
-[Authorize(Policy = "AdministratorOnly")]
+[Authorize(Policy = "Permission:News.Edit")]
 public sealed class EditModel(
     INewsApplicationService newsApplicationService,
     IAuthorsApplicationService authorsApplicationService,
