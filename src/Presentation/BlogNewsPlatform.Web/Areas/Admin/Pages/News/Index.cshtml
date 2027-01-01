@@ -1,15 +1,23 @@
 @page
 @model BlogNewsPlatform.Web.Areas.Admin.Pages.News.IndexModel
+@inject Microsoft.AspNetCore.Authorization.IAuthorizationService AuthorizationService
 @using News.Domain.Articles
 @{
     ViewData["Title"] = "مدیریت اخبار";
+    var canCreate = (await AuthorizationService.AuthorizeAsync(User, "Permission:News.Create")).Succeeded;
+    var canEdit = (await AuthorizationService.AuthorizeAsync(User, "Permission:News.Edit")).Succeeded;
+    var canPublish = (await AuthorizationService.AuthorizeAsync(User, "Permission:News.Publish")).Succeeded;
+    var canDelete = (await AuthorizationService.AuthorizeAsync(User, "Permission:News.Delete")).Succeeded;
 }
 <div class="admin-page-heading">
     <div>
         <h1>مدیریت اخبار</h1>
         <p>ایجاد، ویرایش، انتشار و بایگانی محتوای خبری</p>
     </div>
-    <a class="btn btn-primary" asp-page="./Create"><i class="ti ti-plus me-1"></i> خبر جدید</a>
+    @if (canCreate)
+    {
+        <a class="btn btn-primary" asp-page="./Create"><i class="ti ti-plus me-1"></i> خبر جدید</a>
+    }
 </div>
 @if (TempData["Error"] is string error)
 {
@@ -34,7 +42,14 @@
             {
                 <tr>
                     <td class="fw-semibold">
-                        <a asp-page="./Edit" asp-route-id="@article.Id" class="text-body">@article.Title</a>
+                        @if (canEdit)
+                        {
+                            <a asp-page="./Edit" asp-route-id="@article.Id" class="text-body">@article.Title</a>
+                        }
+                        else
+                        {
+                            @article.Title
+                        }
                     </td>
                     <td>
                         @if (article.Status == NewsStatus.Published)
@@ -49,27 +64,39 @@
                     <td class="text-nowrap">@(article.PublishedOnUtc?.ToLocalTime().ToString("yyyy/MM/dd HH:mm") ?? "—")</td>
                     <td>
                         <div class="d-flex flex-wrap align-items-center gap-2">
-                            <a class="btn btn-sm btn-icon btn-text-secondary rounded-pill" asp-page="./Edit" asp-route-id="@article.Id" title="ویرایش"><i class="ti ti-edit"></i></a>
-                            @if (article.Status != NewsStatus.Published)
+                            @if (canEdit)
+                            {
+                                <a class="btn btn-sm btn-icon btn-text-secondary rounded-pill" asp-page="./Edit" asp-route-id="@article.Id" title="ویرایش"><i class="ti ti-edit"></i></a>
+                            }
+                            @if (canPublish && article.Status != NewsStatus.Published)
                             {
                                 <form method="post" asp-page-handler="Publish" class="d-inline">
                                     <input type="hidden" name="id" value="@article.Id" />
                                     <button class="btn btn-sm btn-icon btn-text-success rounded-pill" type="submit" title="انتشار"><i class="ti ti-send"></i></button>
                                 </form>
                             }
+                            @if (canPublish)
+                            {
                             <form method="post" asp-page-handler="Schedule" class="d-inline-flex align-items-center gap-1">
                                 <input type="hidden" name="id" value="@article.Id" />
                                 <input class="form-control form-control-sm" style="width: 175px" type="datetime-local" name="scheduledForUtc" aria-label="زمان‌بندی انتشار به وقت UTC" required />
                                 <button class="btn btn-sm btn-icon btn-text-info rounded-pill" type="submit" title="زمان‌بندی"><i class="ti ti-calendar-time"></i></button>
                             </form>
+                            }
+                            @if (canEdit)
+                            {
                             <form method="post" asp-page-handler="Archive" class="d-inline">
                                 <input type="hidden" name="id" value="@article.Id" />
                                 <button class="btn btn-sm btn-icon btn-text-warning rounded-pill" type="submit" title="بایگانی"><i class="ti ti-archive"></i></button>
                             </form>
+                            }
+                            @if (canDelete)
+                            {
                             <form method="post" asp-page-handler="Delete" class="d-inline">
                                 <input type="hidden" name="id" value="@article.Id" />
                                 <button class="btn btn-sm btn-icon btn-text-danger rounded-pill" type="submit" data-confirm="از حذف این خبر مطمئن هستید؟" title="حذف"><i class="ti ti-trash"></i></button>
                             </form>
+                            }
                         </div>
                     </td>
                 </tr>
