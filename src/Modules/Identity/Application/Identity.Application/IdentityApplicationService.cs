@@ -132,6 +132,24 @@ public sealed class IdentityApplicationService(IIdentityGateway identityGateway)
         CancellationToken cancellationToken = default) =>
         identityGateway.GetAvailableRolesAsync(cancellationToken);
 
+    public Task<IReadOnlyList<string>> GetRolePermissionsAsync(
+        string roleName,
+        CancellationToken cancellationToken = default) =>
+        identityGateway.GetRolePermissionsAsync(roleName, cancellationToken);
+
+    public Task<OperationResult<bool>> SetRolePermissionAsync(
+        string roleName,
+        string permissionKey,
+        bool isGranted,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(roleName) || string.IsNullOrWhiteSpace(permissionKey) || permissionKey.Length > 128)
+            return Task.FromResult(OperationResult<bool>.Failure("A valid role and permission are required."));
+
+        return MapResult(identityGateway.SetRolePermissionAsync(
+            roleName.Trim(), permissionKey.Trim(), isGranted, cancellationToken));
+    }
+
     public Task<OperationResult<string>> GeneratePasswordResetTokenAsync(
         string email,
         CancellationToken cancellationToken = default) =>
