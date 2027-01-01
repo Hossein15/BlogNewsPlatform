@@ -4,3 +4,10 @@ document.addEventListener("click", function (event) {
         event.preventDefault();
     }
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+    const year = document.getElementById("admin-current-year");
+    if (year) {
+        year.textContent = String(new Date().getFullYear());
+    }
+});
