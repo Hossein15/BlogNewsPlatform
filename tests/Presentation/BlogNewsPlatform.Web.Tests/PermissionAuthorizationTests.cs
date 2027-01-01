@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using BlogNewsPlatform.Web.Authorization;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace BlogNewsPlatform.Web.Tests;
@@ -26,7 +27,7 @@ public sealed class PermissionAuthorizationTests
     }
 
     [Fact]
-    public async Task UserWithoutPermission_ShouldBeDenied()
+    public async Task UserWithoutRequestedPermission_ShouldBeDenied()
     {
         var user = CreateUser(new Claim("permission", "News.View"));
         var result = await AuthorizeAsync(user, "News.Delete");
@@ -35,14 +36,12 @@ public sealed class PermissionAuthorizationTests
     }
 
     [Fact]
-    public async Task PermissionHandler_ShouldEvaluatePermissionClaimsIndependentlyOfAuthentication()
+    public async Task UnauthenticatedUser_ShouldBeDeniedEvenWhenPermissionClaimExists()
     {
         var user = CreateUser(new Claim("permission", "News.View"), authenticated: false);
-        var requirement = new PermissionRequirement("News.View");
-        var context = new AuthorizationHandlerContext([requirement], user, null);
-        await new PermissionAuthorizationHandler().HandleAsync(context);
+        var result = await AuthorizeAsync(user, "News.View");
 
-        Assert.True(context.HasSucceeded);
+        Assert.False(result.Succeeded);
     }
 
     private static ClaimsPrincipal CreateUser(Claim claim, bool authenticated = true)
@@ -57,11 +56,22 @@ public sealed class PermissionAuthorizationTests
         ClaimsPrincipal user,
         string permission)
     {
-        var requirement = new PermissionRequirement(permission);
-        var context = new AuthorizationHandlerContext([requirement], user, null);
-        await new PermissionAuthorizationHandler().HandleAsync(context);
-        return context.HasSucceeded
-            ? AuthorizationResult.Success()
-            : AuthorizationResult.Failed();
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddAuthorization(options =>
+        {
+            options.AddPolicy(PermissionPolicy.For(permission), policy =>
+                policy.RequireAuthenticatedUser()
+                    .AddRequirements(new PermissionRequirement(permission)));
+        });
+        services.AddSingleton<IAuthorizationHandler, PermissionAuthorizationHandler>();
+
+        using var serviceProvider = services.BuildServiceProvider();
+        var authorizationService = serviceProvider.GetRequiredService<IAuthorizationService>();
+
+        return await authorizationService.AuthorizeAsync(
+            user,
+            resource: null,
+            PermissionPolicy.For(permission));
     }
 }
