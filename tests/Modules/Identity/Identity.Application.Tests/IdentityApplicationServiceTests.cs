@@ -122,6 +122,18 @@ public sealed class IdentityApplicationServiceTests
             CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyList<string>>([]);
 
+        public Task<IdentityGatewayResult<IReadOnlyList<string>>> GetRolePermissionsAsync(
+            string roleName,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<IReadOnlyList<string>>.Success([]));
+
+        public Task<IdentityGatewayResult<bool>> SetRolePermissionAsync(
+            string roleName,
+            string permissionKey,
+            bool isGranted,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(IdentityGatewayResult<bool>.Success(true));
+
         public Task<IdentityGatewayResult<string>> GeneratePasswordResetTokenAsync(
             string email,
             CancellationToken cancellationToken = default) =>
