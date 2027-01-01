@@ -2,58 +2,121 @@
 @model BlogNewsPlatform.Web.Areas.Admin.Pages.Roles.IndexModel
 @{
     ViewData["Title"] = "مدیریت نقش‌ها";
+    var systemRoles = new[] { "Customer", "Administrator", "Author", "Editor", "Moderator" };
 }
-<div class="admin-page-heading">
-    <div>
-        <h1>نقش‌ها و دسترسی‌ها</h1>
-        <p>ایجاد نقش‌های سفارشی و مدیریت نقش‌های موجود</p>
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h4 class="fw-bold mb-1">نقش‌ها و دسترسی‌ها</h4>
+            <p class="text-muted mb-0">نقش‌های سیستم را مشاهده و نقش‌های سفارشی را مدیریت کنید.</p>
+        </div>
+        <span class="badge bg-label-primary">@Model.Roles.Count نقش</span>
     </div>
-    <span class="admin-chip">تعداد نقش‌ها: @Model.Roles.Count</span>
-</div>
-<section class="admin-panel">
-    <h2>ایجاد نقش جدید</h2>
-    <form method="post" asp-page-handler="Create">
-        <div asp-validation-summary="All" class="admin-validation"></div>
-        <div class="admin-form-grid">
-            <div class="admin-field">
-                <label asp-for="Input.Name">نام نقش (انگلیسی)</label>
-                <input class="admin-input" asp-for="Input.Name" autocomplete="off" placeholder="مثلاً ContentManager" />
-                <span asp-validation-for="Input.Name" class="admin-validation"></span>
-            </div>
-            <div class="admin-field">
-                <label asp-for="Input.Description">توضیحات</label>
-                <input class="admin-input" asp-for="Input.Description" placeholder="توضیح کوتاه درباره نقش" />
-                <span asp-validation-for="Input.Description" class="admin-validation"></span>
-            </div>
-        </div>
-        <div class="admin-actions">
-            <button class="admin-button" type="submit">ایجاد نقش</button>
-        </div>
-    </form>
-    <p class="admin-muted">نام نقش باید ۲ تا ۵۰ کاراکتر و شامل حروف، اعداد، خط تیره یا زیرخط باشد.</p>
-</section>
-<section class="admin-panel">
-    <h2>نقش‌های موجود</h2>
-    @foreach (var role in Model.Roles)
-    {
-        <div class="admin-role-card">
-            <div class="admin-user-card__top">
-                <div>
-                    <strong>@role</strong>
-                    @if (new[] { "Customer", "Administrator", "Author", "Editor", "Moderator" }.Contains(role, StringComparer.OrdinalIgnoreCase))
-                    {
-                        <span class="admin-muted"> · نقش پیش‌فرض سیستم</span>
-                    }
+
+    <div class="row g-4">
+        <div class="col-12 col-xl-5">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-1">ایجاد نقش جدید</h5>
+                    <p class="text-muted small mb-0">برای گروه‌بندی کاربران و تعیین سطح دسترسی، نقش جدید تعریف کنید.</p>
                 </div>
-                @if (!new[] { "Customer", "Administrator", "Author", "Editor", "Moderator" }.Contains(role, StringComparer.OrdinalIgnoreCase))
-                {
-                    <form method="post" asp-page-handler="Delete">
-                        <input type="hidden" name="roleName" value="@role" />
-                        <button class="admin-button admin-button--danger" type="submit"
-                                data-confirm="از حذف این نقش مطمئن هستید؟">حذف نقش</button>
+                <div class="card-body">
+                    <form method="post" asp-page-handler="Create">
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                        <div class="mb-3">
+                            <label asp-for="Input.Name" class="form-label">نام نقش (انگلیسی)</label>
+                            <input asp-for="Input.Name" class="form-control" autocomplete="off" placeholder="مثلاً ContentManager" />
+                            <span asp-validation-for="Input.Name" class="text-danger small"></span>
+                            <div class="form-text">۲ تا ۵۰ کاراکتر؛ شامل حروف، اعداد، خط تیره یا زیرخط.</div>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="Input.Description" class="form-label">توضیحات</label>
+                            <textarea asp-for="Input.Description" class="form-control" rows="3" placeholder="توضیح کوتاه درباره نقش"></textarea>
+                            <span asp-validation-for="Input.Description" class="text-danger small"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="ti tabler-plus me-1"></i>
+                            ایجاد نقش
+                        </button>
                     </form>
-                }
+                </div>
             </div>
         </div>
-    }
-</section>
+
+        <div class="col-12 col-xl-7">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">نقش‌های موجود</h5>
+                        <p class="text-muted small mb-0">نقش‌های پیش‌فرض سیستم قابل حذف نیستند.</p>
+                    </div>
+                    <span class="badge bg-label-secondary">@Model.Roles.Count مورد</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>نام نقش</th>
+                                <th>نوع</th>
+                                <th class="text-end">عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Roles.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-5">هنوز نقشی ثبت نشده است.</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                @foreach (var role in Model.Roles)
+                                {
+                                    var isSystemRole = systemRoles.Contains(role, StringComparer.OrdinalIgnoreCase);
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <span class="avatar avatar-sm">
+                                                    <span class="avatar-initial rounded @(isSystemRole ? "bg-label-primary" : "bg-label-info")">
+                                                        <i class="ti tabler-shield"></i>
+                                                    </span>
+                                                </span>
+                                                <span class="fw-medium">@role</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge @(isSystemRole ? "bg-label-primary" : "bg-label-info")">
+                                                @(isSystemRole ? "سیستمی" : "سفارشی")
+                                            </span>
+                                        </td>
+                                        <td class="text-end">
+                                            @if (!isSystemRole)
+                                            {
+                                                <form method="post" asp-page-handler="Delete" class="d-inline"
+                                                      onsubmit="return confirm('از حذف نقش @role مطمئن هستید؟');">
+                                                    <input type="hidden" name="roleName" value="@role" />
+                                                    <button type="submit" class="btn btn-sm btn-icon btn-text-danger" aria-label="حذف نقش @role">
+                                                        <i class="ti tabler-trash"></i>
+                                                    </button>
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted small">غیرقابل حذف</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
