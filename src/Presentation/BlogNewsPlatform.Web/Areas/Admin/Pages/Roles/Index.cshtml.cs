@@ -5,8 +5,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace BlogNewsPlatform.Web.Areas.Admin.Pages.Roles;
 
-[Authorize(Policy = "AdministratorOnly")]
-public sealed class IndexModel(IIdentityApplicationService identityApplicationService) : PageModel
+[Authorize(Policy = "Permission:Roles.View")]
+public sealed class IndexModel(IIdentityApplicationService identityApplicationService, IAuthorizationService authorizationService) : PageModel
 {
     [BindProperty]
     public RoleInput Input { get; set; } = new();
@@ -20,6 +20,7 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
 
     public async Task<IActionResult> OnPostCreateAsync(CancellationToken cancellationToken)
     {
+        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Roles.Manage")).Succeeded) return Forbid();
         if (!ModelState.IsValid)
         {
             await LoadRolesAsync(cancellationToken);
@@ -48,6 +49,8 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
         string roleName,
         CancellationToken cancellationToken)
     {
+        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Roles.Manage")).Succeeded) return Forbid();
+
         var result = await identityApplicationService.DeleteRoleAsync(roleName, cancellationToken);
         TempData[result.Succeeded ? "StatusMessage" : "ErrorMessage"] =
             result.Succeeded ? "نقش حذف شد." : string.Join(" ", result.Errors);
