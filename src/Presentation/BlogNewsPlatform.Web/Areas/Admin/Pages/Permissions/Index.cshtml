@@ -1,0 +1,112 @@
+@page
+@model BlogNewsPlatform.Web.Areas.Admin.Pages.Permissions.IndexModel
+@{
+    ViewData["Title"] = "مدیریت دسترسی‌ها";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h4 class="mb-1">لیست دسترسی‌ها</h4>
+        <p class="text-muted mb-0">مجوزهای هر نقش را مشاهده و تعیین کنید. تغییرات در مجوزهای نقش ذخیره می‌شوند.</p>
+    </div>
+    <span class="badge bg-label-primary">@Model.PermissionCount مجوز تعریف‌شده</span>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header border-bottom">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h5 class="card-title mb-1">انتخاب نقش</h5>
+                <p class="text-muted mb-0">مجوزها برای نقش انتخاب‌شده مدیریت می‌شوند.</p>
+            </div>
+            <form method="get" class="d-flex flex-wrap align-items-center gap-2">
+                <label for="roleName" class="form-label mb-0">نقش</label>
+                <select id="roleName" name="roleName" class="form-select" style="min-width: 220px" onchange="this.form.submit()">
+                    @foreach (var role in Model.Roles)
+                    {
+                        <option value="@role" selected="@(string.Equals(role, Model.SelectedRole, StringComparison.OrdinalIgnoreCase))">@role</option>
+                    }
+                </select>
+                <noscript><button type="submit" class="btn btn-primary">نمایش</button></noscript>
+            </form>
+        </div>
+    </div>
+    <div class="card-body">
+        @if (string.IsNullOrWhiteSpace(Model.SelectedRole))
+        {
+            <div class="alert alert-warning mb-0">برای مدیریت دسترسی‌ها ابتدا یک نقش ایجاد کنید.</div>
+        }
+        else
+        {
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div>
+                    <span class="text-muted">نقش انتخاب‌شده:</span>
+                    <strong>@Model.SelectedRole</strong>
+                </div>
+                <span class="badge bg-label-info">@Model.GrantedPermissions.Count از @Model.PermissionCount مجوز فعال</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle border-top mb-0">
+                    <thead>
+                        <tr>
+                            <th>مجوز</th>
+                            <th>شناسه</th>
+                            <th>توضیحات</th>
+                            <th class="text-center">وضعیت</th>
+                            <th class="text-end">عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var group in Model.PermissionGroups)
+                        {
+                            <tr class="table-active">
+                                <td colspan="5">
+                                    <div class="d-flex align-items-center gap-2 fw-semibold">
+                                        <i class="ti tabler-folder"></i>
+                                        @group.Name
+                                    </div>
+                                </td>
+                            </tr>
+                            @foreach (var permission in group.Permissions)
+                            {
+                                var isGranted = Model.GrantedPermissions.Contains(permission.Key, StringComparer.OrdinalIgnoreCase);
+                                <tr>
+                                    <td>
+                                        <span class="fw-medium">@permission.Name</span>
+                                    </td>
+                                    <td><code dir="ltr">@permission.Key</code></td>
+                                    <td class="text-muted">@permission.Description</td>
+                                    <td class="text-center">
+                                        <span class="badge @(isGranted ? "bg-label-success" : "bg-label-secondary")">
+                                            @(isGranted ? "فعال" : "غیرفعال")
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <form method="post" asp-page-handler="SetPermission" class="d-inline">
+                                            <input type="hidden" name="selectedRole" value="@Model.SelectedRole" />
+                                            <input type="hidden" name="permissionKey" value="@permission.Key" />
+                                            <input type="hidden" name="isGranted" value="@(!isGranted)" />
+                                            <button type="submit" class="btn btn-sm @(isGranted ? "btn-outline-danger" : "btn-outline-primary")">
+                                                <i class="ti @(isGranted ? "tabler-x" : "tabler-check") me-1"></i>
+                                                @(isGranted ? "لغو مجوز" : "اعطای مجوز")
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="alert alert-info d-flex align-items-start gap-2" role="note">
+    <i class="ti tabler-info-circle mt-1"></i>
+    <div>
+        <strong class="d-block mb-1">نحوه ذخیره‌سازی</strong>
+        مجوزها به‌صورت Role Claim در جدول استاندارد <code>identity.AspNetRoleClaims</code> ذخیره می‌شوند؛ برای این بخش جدول یا Migration جدیدی اضافه نشده است.
+    </div>
+</div>
