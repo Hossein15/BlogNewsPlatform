@@ -6,8 +6,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace BlogNewsPlatform.Web.Areas.Admin.Pages.Authors;
 
-[Authorize(Policy = "AdministratorOnly")]
-public sealed class IndexModel(IAuthorsApplicationService authorsApplicationService) : PageModel
+[Authorize(Policy = "Permission:Authors.View")]
+public sealed class IndexModel(IAuthorsApplicationService authorsApplicationService, IAuthorizationService authorizationService) : PageModel
 {
     [BindProperty] public InputModel Input { get; set; } = new();
     public IReadOnlyCollection<AuthorDto> Authors { get; private set; } = [];
@@ -17,6 +17,7 @@ public sealed class IndexModel(IAuthorsApplicationService authorsApplicationServ
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
+        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Authors.Manage")).Succeeded) return Forbid();
         if (!ModelState.IsValid)
         {
             await LoadAuthorsAsync(cancellationToken);
