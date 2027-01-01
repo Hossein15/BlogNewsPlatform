@@ -17,7 +17,7 @@ public sealed class IndexModel(IAuthorsApplicationService authorsApplicationServ
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
-        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Authors.Manage")).Succeeded) return Forbid();
+        if (!(await authorizationService.AuthorizeAsync(User, null, "Permission:Authors.Manage")).Succeeded) return Forbid();
         if (!ModelState.IsValid)
         {
             await LoadAuthorsAsync(cancellationToken);
