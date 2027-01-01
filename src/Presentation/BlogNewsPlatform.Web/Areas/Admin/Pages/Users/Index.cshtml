@@ -250,7 +250,8 @@
                         && (!verification?.value || row.dataset.userVerification === verification.value)
                         && (!status?.value || row.dataset.userStatus === status.value);
                     row.classList.toggle('d-none', !matches);
-                    const actionsRow = document.getElementById('user-roles-' + (row.querySelector('[data-bs-target]')?.getAttribute('data-bs-target') || '').split('-').slice(2).join('-'));
+                    const targetId = row.querySelector('[data-bs-target]')?.getAttribute('data-bs-target')?.replace('#', '');
+                    const actionsRow = targetId ? document.getElementById(targetId) : null;
                     if (!matches && actionsRow) actionsRow.classList.remove('show');
                 });
             };
