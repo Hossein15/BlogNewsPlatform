@@ -332,12 +332,18 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Identity.Application.Tests"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "News.Domain.Tests", "tests\Modules\News\News.Domain.Tests\News.Domain.Tests.csproj", "{00000000-0000-4000-8000-000000000169}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlogNewsPlatform.Web.Tests", "tests\Presentation\BlogNewsPlatform.Web.Tests\BlogNewsPlatform.Web.Tests.csproj", "{00000000-0000-4000-8000-000000000170}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{00000000-0000-4000-8000-000000000170}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000170}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00000000-0000-4000-8000-000000000170}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00000000-0000-4000-8000-000000000170}.Release|Any CPU.Build.0 = Release|Any CPU
 		{00000000-0000-4000-8000-000000000075}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{00000000-0000-4000-8000-000000000075}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{00000000-0000-4000-8000-000000000075}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -712,6 +718,7 @@ Global
 		{00000000-0000-4000-8000-000000000169}.Release|Any CPU.Build.0 = Release|Any CPU
 EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{00000000-0000-4000-8000-000000000170} = {00000000-0000-4000-8000-000000000167}
 		{00000000-0000-4000-8000-000000000007} = {00000000-0000-4000-8000-000000000002}
 		{00000000-0000-4000-8000-000000000008} = {00000000-0000-4000-8000-000000000007}
 		{00000000-0000-4000-8000-000000000009} = {00000000-0000-4000-8000-000000000007}
