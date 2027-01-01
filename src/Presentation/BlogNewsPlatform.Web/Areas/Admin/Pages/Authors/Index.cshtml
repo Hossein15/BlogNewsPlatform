@@ -3,16 +3,49 @@
 @{
     ViewData["Title"] = "مدیریت نویسندگان";
 }
-<section class="admin-panel">
-    <h1>مدیریت نویسندگان</h1>
-    <form method="post">
-        <div asp-validation-summary="ModelOnly"></div>
-        <label asp-for="Input.DisplayName">نام نویسنده</label><input asp-for="Input.DisplayName" />
-        <label asp-for="Input.Slug">Slug</label><input asp-for="Input.Slug" />
-        <label asp-for="Input.Biography">زندگی‌نامه</label><textarea asp-for="Input.Biography"></textarea>
-        <label asp-for="Input.AvatarUrl">آدرس تصویر</label><input asp-for="Input.AvatarUrl" />
-        <button type="submit">افزودن نویسنده</button>
-    </form>
-    <h2>نویسندگان فعال</h2>
-    <ul>@foreach (var author in Model.Authors) { <li>@author.DisplayName — @author.Slug</li> }</ul>
-</section>
+<div class="admin-page-heading">
+    <div><h1>مدیریت نویسندگان</h1><p>پروفایل نویسندگان و اطلاعات نمایشی آن‌ها را مدیریت کنید.</p></div>
+</div>
+<div class="row g-6">
+    <div class="col-12 col-xl-4">
+        <div class="card">
+            <div class="card-header"><h5 class="mb-0">افزودن نویسنده</h5></div>
+            <div class="card-body">
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="mb-4"><label asp-for="Input.DisplayName" class="form-label">نام نویسنده</label><input asp-for="Input.DisplayName" class="form-control" /><span asp-validation-for="Input.DisplayName" class="text-danger small"></span></div>
+                    <div class="mb-4"><label asp-for="Input.Slug" class="form-label">نشانی (Slug)</label><input asp-for="Input.Slug" class="form-control" /></div>
+                    <div class="mb-4"><label asp-for="Input.Biography" class="form-label">زندگی‌نامه</label><textarea asp-for="Input.Biography" class="form-control" rows="5"></textarea></div>
+                    <div class="mb-4"><label asp-for="Input.AvatarUrl" class="form-label">آدرس تصویر پروفایل</label><input asp-for="Input.AvatarUrl" class="form-control" placeholder="/uploads/authors/avatar.jpg" /></div>
+                    <button class="btn btn-primary w-100" type="submit"><i class="ti ti-user-plus me-1"></i> افزودن نویسنده</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-xl-8">
+        <div class="card">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h5 class="mb-0">نویسندگان فعال</h5>
+                <span class="badge bg-label-primary">@Model.Authors.Count نفر</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>نویسنده</th><th>نشانی</th></tr></thead>
+                    <tbody>
+                    @if (Model.Authors.Count == 0)
+                    {
+                        <tr><td colspan="2" class="text-center text-muted py-5">نویسنده‌ای ثبت نشده است.</td></tr>
+                    }
+                    @foreach (var author in Model.Authors)
+                    {
+                        <tr>
+                            <td><div class="d-flex align-items-center gap-3"><span class="avatar rounded-circle bg-label-primary"><i class="ti ti-user"></i></span><span class="fw-semibold">@author.DisplayName</span></div></td>
+                            <td><code dir="ltr">@author.Slug</code></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
