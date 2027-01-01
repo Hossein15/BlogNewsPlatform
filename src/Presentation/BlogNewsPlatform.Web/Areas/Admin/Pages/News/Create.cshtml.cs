@@ -12,7 +12,7 @@ using Taxonomy.Application.Contracts.Tags;
 
 namespace BlogNewsPlatform.Web.Areas.Admin.Pages.News;
 
-[Authorize(Policy = "AdministratorOnly")]
+[Authorize(Policy = "Permission:News.Create")]
 public sealed class CreateModel(
     INewsApplicationService newsApplicationService,
     IAuthorsApplicationService authorsApplicationService,
