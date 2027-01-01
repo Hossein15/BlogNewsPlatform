@@ -1,22 +1,73 @@
-<aside class="admin-sidebar">
-    <a class="admin-brand" asp-page="/News/Index" asp-area="Admin">
-        <span class="admin-brand__mark">B</span>
-        <span>BlogNews<span class="admin-brand__muted">Platform</span></span>
-    </a>
-    <div class="admin-sidebar__caption">مدیریت محتوا</div>
-    <nav class="admin-menu" aria-label="منوی مدیریت">
-        <a asp-page="/Index" asp-area="Admin"><span>▦</span> پیشخوان اخبار</a>
-        <a asp-page="/News/Index" asp-area="Admin"><span>▤</span> اخبار</a>
-        <a asp-page="/Authors/Index" asp-area="Admin"><span>♙</span> نویسندگان</a>
-        <a asp-page="/Taxonomy/Index" asp-area="Admin"><span>◇</span> دسته‌بندی‌ها</a>
-    </nav>
-    <div class="admin-sidebar__caption">مدیریت دسترسی</div>
-    <nav class="admin-menu" aria-label="مدیریت کاربران">
-        <a asp-page="/Users/Index" asp-area="Admin"><span>♧</span> کاربران</a>
-        <a asp-page="/Roles/Index" asp-area="Admin"><span>⚿</span> نقش‌ها</a>
-    </nav>
-    <div class="admin-sidebar__bottom">
-        <span>پنل مدیریت</span>
-        <small>BlogNewsPlatform</small>
+@{
+    var currentPage = Convert.ToString(ViewContext.RouteData.Values["Page"]) ?? string.Empty;
+}
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+    <div class="app-brand demo">
+        <a asp-page="/Index" asp-area="Admin" class="app-brand-link">
+            <span class="app-brand-logo demo">
+                <span class="avatar avatar-md rounded bg-primary">
+                    <i class="ti ti-news text-white ti-lg"></i>
+                </span>
+            </span>
+            <span class="app-brand-text demo menu-text fw-bold ms-2">BlogNews</span>
+        </a>
+        <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+            <i class="ti ti-chevron-right d-none d-xl-block align-middle"></i>
+            <i class="ti ti-x d-block d-xl-none align-middle"></i>
+        </a>
     </div>
+
+    <div class="menu-inner-shadow"></div>
+    <ul class="menu-inner py-1">
+        <li class="menu-header small text-uppercase"><span class="menu-header-text">پیشخوان</span></li>
+        <li class="menu-item@(currentPage == "/Index" ? " active" : "")">
+            <a asp-page="/Index" asp-area="Admin" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-smart-home"></i>
+                <div>نمای کلی</div>
+            </a>
+        </li>
+
+        <li class="menu-header small text-uppercase"><span class="menu-header-text">مدیریت محتوا</span></li>
+        <li class="menu-item@(currentPage.StartsWith("/News/") ? " active open" : "")">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons ti ti-news"></i>
+                <div>اخبار</div>
+            </a>
+            <ul class="menu-sub">
+                <li class="menu-item@(currentPage == "/News/Index" ? " active" : "")">
+                    <a asp-page="/News/Index" asp-area="Admin" class="menu-link"><div>فهرست اخبار</div></a>
+                </li>
+                <li class="menu-item@(currentPage == "/News/Create" ? " active" : "")">
+                    <a asp-page="/News/Create" asp-area="Admin" class="menu-link"><div>ثبت خبر جدید</div></a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu-item@(currentPage.StartsWith("/Authors/") ? " active" : "")">
+            <a asp-page="/Authors/Index" asp-area="Admin" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-users"></i><div>نویسندگان</div>
+            </a>
+        </li>
+        <li class="menu-item@(currentPage.StartsWith("/Taxonomy/") ? " active" : "")">
+            <a asp-page="/Taxonomy/Index" asp-area="Admin" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-folders"></i><div>دسته‌بندی‌ها</div>
+            </a>
+        </li>
+
+        <li class="menu-header small text-uppercase"><span class="menu-header-text">مدیریت کاربران</span></li>
+        <li class="menu-item@(currentPage.StartsWith("/Users/") ? " active" : "")">
+            <a asp-page="/Users/Index" asp-area="Admin" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-user-cog"></i><div>کاربران</div>
+            </a>
+        </li>
+        <li class="menu-item@(currentPage.StartsWith("/Roles/") ? " active" : "")">
+            <a asp-page="/Roles/Index" asp-area="Admin" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-shield-lock"></i><div>نقش‌ها و دسترسی‌ها</div>
+            </a>
+        </li>
+
+        <li class="menu-header small text-uppercase"><span class="menu-header-text">سایر ماژول‌ها</span></li>
+        <li class="menu-item disabled"><a href="javascript:void(0);" class="menu-link"><i class="menu-icon tf-icons ti ti-photo"></i><div>رسانه و فایل‌ها</div><span class="badge badge-center rounded-pill bg-label-secondary ms-auto">بعداً</span></a></li>
+        <li class="menu-item disabled"><a href="javascript:void(0);" class="menu-link"><i class="menu-icon tf-icons ti ti-message-circle"></i><div>دیدگاه‌ها</div><span class="badge badge-center rounded-pill bg-label-secondary ms-auto">بعداً</span></a></li>
+        <li class="menu-item disabled"><a href="javascript:void(0);" class="menu-link"><i class="menu-icon tf-icons ti ti-chart-bar"></i><div>آمار و گزارش‌ها</div><span class="badge badge-center rounded-pill bg-label-secondary ms-auto">بعداً</span></a></li>
+    </ul>
 </aside>
