@@ -3,22 +3,46 @@
 @{
     ViewData["Title"] = "ویرایش خبر";
 }
-<section class="admin-panel">
-    <h1>ویرایش خبر</h1>
-    <form method="post">
-        <input type="hidden" asp-for="Id" />
-        <div asp-validation-summary="ModelOnly"></div>
-        <label asp-for="Input.Title">عنوان</label><input asp-for="Input.Title" /><span asp-validation-for="Input.Title"></span>
-        <label asp-for="Input.Slug">Slug</label><input asp-for="Input.Slug" />
-        <label asp-for="Input.Summary">خلاصه</label><textarea asp-for="Input.Summary"></textarea><span asp-validation-for="Input.Summary"></span>
-        <label asp-for="Input.Body">متن خبر</label><textarea asp-for="Input.Body" rows="12"></textarea><span asp-validation-for="Input.Body"></span>
-        <label asp-for="Input.AuthorId">نویسنده</label><select asp-for="Input.AuthorId" asp-items="Model.Authors"><option value="">انتخاب نویسنده</option></select>
-        <label asp-for="Input.CategoryId">دسته‌بندی</label><select asp-for="Input.CategoryId" asp-items="Model.Categories"><option value="">انتخاب دسته‌بندی</option></select>
-        <label asp-for="Input.TagIds">برچسب‌ها</label><select asp-for="Input.TagIds" asp-items="Model.Tags" multiple></select>
-        <label asp-for="Input.FeaturedImagePath">مسیر تصویر شاخص</label><input asp-for="Input.FeaturedImagePath" />
-        <label asp-for="Input.MetaTitle">عنوان سئو</label><input asp-for="Input.MetaTitle" />
-        <label asp-for="Input.MetaDescription">توضیحات سئو</label><textarea asp-for="Input.MetaDescription"></textarea>
-        <button type="submit">ذخیره تغییرات</button>
-    </form>
-    <a asp-page="./Index">بازگشت</a>
-</section>
+<div class="admin-page-heading">
+    <div><h1>ویرایش خبر</h1><p>اطلاعات و محتوای ثبت‌شده را ویرایش کنید.</p></div>
+    <a class="btn btn-label-secondary" asp-page="./Index"><i class="ti ti-arrow-right me-1"></i> بازگشت به فهرست</a>
+</div>
+<form method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="row g-6">
+        <div class="col-12 col-xl-8">
+            <div class="card mb-6">
+                <div class="card-header"><h5 class="mb-0">محتوای خبر</h5></div>
+                <div class="card-body">
+                    <div class="mb-4"><label asp-for="Input.Title" class="form-label">عنوان خبر</label><input asp-for="Input.Title" class="form-control" /><span asp-validation-for="Input.Title" class="text-danger small"></span></div>
+                    <div class="mb-4"><label asp-for="Input.Slug" class="form-label">نشانی (Slug)</label><input asp-for="Input.Slug" class="form-control" /></div>
+                    <div class="mb-4"><label asp-for="Input.Summary" class="form-label">خلاصه خبر</label><textarea asp-for="Input.Summary" class="form-control" rows="3"></textarea><span asp-validation-for="Input.Summary" class="text-danger small"></span></div>
+                    <div><label asp-for="Input.Body" class="form-label">متن کامل خبر</label><textarea asp-for="Input.Body" class="form-control" rows="14"></textarea><span asp-validation-for="Input.Body" class="text-danger small"></span></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h5 class="mb-0">تنظیمات سئو</h5></div>
+                <div class="card-body">
+                    <div class="mb-4"><label asp-for="Input.MetaTitle" class="form-label">عنوان سئو</label><input asp-for="Input.MetaTitle" class="form-control" /></div>
+                    <div><label asp-for="Input.MetaDescription" class="form-label">توضیحات سئو</label><textarea asp-for="Input.MetaDescription" class="form-control" rows="3"></textarea></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="card mb-6">
+                <div class="card-header"><h5 class="mb-0">دسته‌بندی و نویسنده</h5></div>
+                <div class="card-body">
+                    <div class="mb-4"><label asp-for="Input.AuthorId" class="form-label">نویسنده</label><select asp-for="Input.AuthorId" asp-items="Model.Authors" class="form-select"><option value="">انتخاب نویسنده</option></select></div>
+                    <div class="mb-4"><label asp-for="Input.CategoryId" class="form-label">دسته‌بندی</label><select asp-for="Input.CategoryId" asp-items="Model.Categories" class="form-select"><option value="">انتخاب دسته‌بندی</option></select></div>
+                    <div><label asp-for="Input.TagIds" class="form-label">برچسب‌ها</label><select asp-for="Input.TagIds" asp-items="Model.Tags" class="form-select" multiple size="5"></select></div>
+                </div>
+            </div>
+            <div class="card mb-6">
+                <div class="card-header"><h5 class="mb-0">تصویر شاخص</h5></div>
+                <div class="card-body"><label asp-for="Input.FeaturedImagePath" class="form-label">مسیر یا آدرس تصویر</label><input asp-for="Input.FeaturedImagePath" class="form-control" /></div>
+            </div>
+            <div class="d-grid gap-2"><button type="submit" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i> ذخیره تغییرات</button><a asp-page="./Index" class="btn btn-label-secondary">انصراف</a></div>
+        </div>
+    </div>
+</form>
