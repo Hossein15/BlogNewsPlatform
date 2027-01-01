@@ -356,12 +356,17 @@ public sealed class IdentityGateway(
                             string.Equals(claim.Value, permissionKey, StringComparison.OrdinalIgnoreCase))
             .ToArray();
 
+        var permissionsChanged = false;
+
         if (isGranted && matchingClaims.Length == 0)
         {
-            var addResult = await roleManager.AddClaimAsync(role, new System.Security.Claims.Claim("permission", permissionKey));
-            return addResult.Succeeded
-                ? IdentityGatewayResult<bool>.Success(true)
-                : Failure<bool>(addResult);
+            var addResult = await roleManager.AddClaimAsync(
+                role,
+                new System.Security.Claims.Claim("permission", permissionKey));
+            if (!addResult.Succeeded)
+                return Failure<bool>(addResult);
+
+            permissionsChanged = true;
         }
 
         if (!isGranted && matchingClaims.Length > 0)
@@ -372,6 +377,26 @@ public sealed class IdentityGateway(
                 if (!removeResult.Succeeded)
                     return Failure<bool>(removeResult);
             }
+
+            permissionsChanged = true;
+        }
+
+        return permissionsChanged
+            ? await RefreshRoleMembersSecurityStampsAsync(role, cancellationToken)
+            : IdentityGatewayResult<bool>.Success(true);
+    }
+
+    private async Task<IdentityGatewayResult<bool>> RefreshRoleMembersSecurityStampsAsync(
+        ApplicationRole role,
+        CancellationToken cancellationToken)
+    {
+        var users = await userManager.GetUsersInRoleAsync(role.Name!);
+        foreach (var user in users)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var result = await userManager.UpdateSecurityStampAsync(user);
+            if (!result.Succeeded)
+                return Failure<bool>(result);
         }
 
         return IdentityGatewayResult<bool>.Success(true);
