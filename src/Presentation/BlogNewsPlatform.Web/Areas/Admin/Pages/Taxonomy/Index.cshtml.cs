@@ -21,7 +21,7 @@ public sealed class IndexModel(ITaxonomyApplicationService taxonomyApplicationSe
 
     public async Task<IActionResult> OnPostCreateCategoryAsync(CancellationToken cancellationToken)
     {
-        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Taxonomy.Manage")).Succeeded) return Forbid();
+        if (!(await authorizationService.AuthorizeAsync(User, null, "Permission:Taxonomy.Manage")).Succeeded) return Forbid();
         if (!TryValidateModel(CategoryInput, nameof(CategoryInput)))
         {
             await LoadTaxonomyAsync(cancellationToken);
@@ -44,7 +44,7 @@ public sealed class IndexModel(ITaxonomyApplicationService taxonomyApplicationSe
 
     public async Task<IActionResult> OnPostCreateTagAsync(CancellationToken cancellationToken)
     {
-        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Taxonomy.Manage")).Succeeded) return Forbid();
+        if (!(await authorizationService.AuthorizeAsync(User, null, "Permission:Taxonomy.Manage")).Succeeded) return Forbid();
         if (!TryValidateModel(TagInput, nameof(TagInput)))
         {
             await LoadTaxonomyAsync(cancellationToken);
