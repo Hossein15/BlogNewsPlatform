@@ -20,7 +20,7 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
 
     public async Task<IActionResult> OnPostCreateAsync(CancellationToken cancellationToken)
     {
-        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Roles.Manage")).Succeeded) return Forbid();
+        if (!(await authorizationService.AuthorizeAsync(User, null, "Permission:Roles.Manage")).Succeeded) return Forbid();
         if (!ModelState.IsValid)
         {
             await LoadRolesAsync(cancellationToken);
@@ -49,7 +49,7 @@ public sealed class IndexModel(IIdentityApplicationService identityApplicationSe
         string roleName,
         CancellationToken cancellationToken)
     {
-        if (!(await authorizationService.AuthorizeAsync(User, "Permission:Roles.Manage")).Succeeded) return Forbid();
+        if (!(await authorizationService.AuthorizeAsync(User, null, "Permission:Roles.Manage")).Succeeded) return Forbid();
 
         var result = await identityApplicationService.DeleteRoleAsync(roleName, cancellationToken);
         TempData[result.Succeeded ? "StatusMessage" : "ErrorMessage"] =
