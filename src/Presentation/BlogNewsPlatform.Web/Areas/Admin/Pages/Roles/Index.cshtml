@@ -5,54 +5,61 @@
     var systemRoles = new[] { "Customer", "Administrator", "Author", "Editor", "Moderator" };
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <div>
-        <h4 class="mb-1">لیست نقش‌ها</h4>
-        <p class="text-muted mb-0">نقش‌ها را تعریف کنید و سپس آن‌ها را به کاربران اختصاص دهید تا سطح دسترسی حساب‌ها مشخص شود.</p>
-    </div>
-    <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#addRoleModal">
-        <i class="ti tabler-plus me-1"></i>افزودن نقش
-    </button>
-</div>
+<h4 class="mb-4">لیست نقش‌ها</h4>
+<p class="mb-4">
+    شما می‌توانید سطح دسترسی‌های مختلف را به عنوان نقش تعریف کنید تا با ارجاع آن به
+    <br />
+    کاربران سیستم، دسترسی آن‌ها را به بخش‌ها و عملیات‌های مختلف سیستم کنترل کنید.
+</p>
 
 <div class="row g-4">
-    @foreach (var role in Model.Roles)
+    @foreach (var role in Model.RoleSummaries)
     {
-        var isSystemRole = systemRoles.Contains(role, StringComparer.OrdinalIgnoreCase);
+        var isSystemRole = systemRoles.Contains(role.Name, StringComparer.OrdinalIgnoreCase);
         <div class="col-xl-4 col-lg-6 col-md-6">
             <div class="card h-100">
-                <div class="card-body d-flex flex-column">
-                    <div class="d-flex justify-content-between align-items-start mb-4">
-                        <span class="avatar avatar-lg">
-                            <span class="avatar-initial rounded bg-label-@(isSystemRole ? "primary" : "info")">
-                                <i class="ti tabler-shield-lock ti-lg"></i>
-                            </span>
-                        </span>
-                        <span class="badge @(isSystemRole ? "bg-label-primary" : "bg-label-info")">
-                            @(isSystemRole ? "نقش سیستمی" : "نقش سفارشی")
-                        </span>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="fw-normal mb-2">@role.Users.Count نفر</h6>
+                        <ul class="list-unstyled d-flex align-items-center avatar-group mb-0">
+                            @foreach (var member in role.Users.Take(5))
+                            {
+                                <li class="avatar avatar-sm pull-up" data-bs-placement="top" data-bs-toggle="tooltip"
+                                    data-popup="tooltip-custom" title="@member.DisplayName">
+                                    <span class="avatar-initial rounded-circle bg-label-primary">@(string.IsNullOrWhiteSpace(member.DisplayName) ? "؟" : member.DisplayName[..1])</span>
+                                </li>
+                            }
+                            @if (role.Users.Count == 0)
+                            {
+                                <li class="avatar avatar-sm"><span class="avatar-initial rounded-circle bg-label-secondary"><i class="ti ti-user ti-xs"></i></span></li>
+                            }
+                        </ul>
                     </div>
-                    <div class="mt-auto">
-                        <h5 class="mb-2">@role</h5>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="text-muted small">@(isSystemRole ? "نقش پیش‌فرض سامانه" : "تعریف‌شده توسط مدیر")</span>
-                            <a asp-page="/Permissions/Index" asp-area="Admin" asp-route-roleName="@role"
-                               class="btn btn-sm btn-icon btn-text-primary" title="مدیریت دسترسی‌های نقش @role">
-                                <i class="ti tabler-key"></i>
+                    <div class="d-flex justify-content-between align-items-end mt-1">
+                        <div class="role-heading">
+                            <h4 class="mb-1">@role.Name</h4>
+                            <a class="role-edit-modal" asp-page="/Permissions/Index" asp-area="Admin" asp-route-roleName="@role.Name">
+                                <span>مدیریت دسترسی‌ها</span>
+                            </a>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <a class="text-muted" asp-page="/Permissions/Index" asp-area="Admin" asp-route-roleName="@role.Name"
+                               title="مدیریت دسترسی‌های @role.Name">
+                                <i class="ti ti-key ti-md"></i>
                             </a>
                             @if (!isSystemRole)
                             {
                                 <form method="post" asp-page-handler="Delete" class="d-inline"
-                                      onsubmit="return confirm('از حذف نقش @role مطمئن هستید؟');">
-                                    <input type="hidden" name="roleName" value="@role" />
-                                    <button type="submit" class="btn btn-sm btn-icon btn-text-danger" aria-label="حذف نقش @role">
-                                        <i class="ti tabler-trash"></i>
+                                      onsubmit="return confirm('از حذف نقش @role.Name مطمئن هستید؟');">
+                                    <input type="hidden" name="roleName" value="@role.Name" />
+                                    <button type="submit" class="btn btn-sm btn-icon btn-text-danger" aria-label="حذف نقش @role.Name">
+                                        <i class="ti ti-trash ti-md"></i>
                                     </button>
                                 </form>
                             }
                             else
                             {
-                                <i class="ti tabler-lock text-muted" title="نقش سیستمی قابل حذف نیست"></i>
+                                <i class="ti ti-lock ti-md text-muted" title="نقش سیستمی قابل حذف نیست"></i>
                             }
                         </div>
                     </div>
@@ -61,71 +68,107 @@
         </div>
     }
 
-    @if (Model.Roles.Count == 0)
-    {
-        <div class="col-12">
-            <div class="card">
-                <div class="card-body text-center py-5 text-muted">هنوز نقشی در سامانه ثبت نشده است.</div>
-            </div>
-        </div>
-    }
-
     <div class="col-xl-4 col-lg-6 col-md-6">
         <div class="card h-100">
-            <div class="row g-0 h-100">
-                <div class="col-sm-5 d-flex align-items-end justify-content-center pt-3">
-                    <img src="~/admin/theme/img/illustrations/add-new-roles.png" alt="افزودن نقش جدید"
-                         class="img-fluid" style="max-height: 150px" />
+            <div class="row h-100">
+                <div class="col-sm-5">
+                    <div class="d-flex align-items-end h-100 justify-content-center mt-sm-0 mt-3">
+                        <div class="avatar avatar-xl mb-4"><span class="avatar-initial rounded bg-label-primary"><i class="ti ti-shield-plus ti-lg"></i></span></div>
+                    </div>
                 </div>
                 <div class="col-sm-7">
-                    <div class="card-body text-sm-end text-center">
-                        <button class="btn btn-primary mb-2 text-nowrap" type="button"
-                                data-bs-toggle="modal" data-bs-target="#addRoleModal">افزودن نقش</button>
-                        <p class="text-muted mb-0">ایجاد نقش سفارشی برای کاربران سامانه</p>
+                    <div class="card-body text-sm-end text-center ps-sm-0">
+                        <button class="btn btn-primary mb-2 text-nowrap add-new-role" data-bs-target="#addRoleModal" data-bs-toggle="modal" type="button">
+                            افزودن نقش
+                        </button>
+                        <p class="mb-0 mt-1">اضافه کردن نقش‌های جدید</p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<div class="card mt-4">
-    <div class="card-header border-bottom">
-        <h5 class="card-title mb-1">نکته درباره نقش‌ها و دسترسی‌ها</h5>
-        <p class="text-muted mb-0">در این صفحه نقش‌ها مدیریت می‌شوند. تعیین مجوزهای جزئی هر نقش در بخش مستقل «دسترسی‌ها» انجام خواهد شد.</p>
-    </div>
-    <div class="card-body">
-        <div class="d-flex align-items-start gap-3">
-            <span class="avatar avatar-sm"><span class="avatar-initial rounded bg-label-warning"><i class="ti tabler-info-circle"></i></span></span>
-            <p class="mb-0">نقش‌های پیش‌فرض سامانه قابل حذف نیستند. نقش سفارشی نیز تا زمانی که به کاربری اختصاص داشته باشد، توسط سرویس هویت قابل حذف نخواهد بود.</p>
+    <div class="col-12">
+        <div class="card">
+            <div class="card-datatable table-responsive">
+                <table class="datatables-users table border-top" id="roleUsersTable">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>کاربر</th>
+                            <th>نقش</th>
+                            <th>ایمیل</th>
+                            <th>تاریخ عضویت</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.RoleUsers.Count == 0)
+                        {
+                            <tr><td colspan="7" class="text-center py-5">هنوز نقشی به کاربری اختصاص داده نشده است.</td></tr>
+                        }
+                        else
+                        {
+                            @foreach (var member in Model.RoleUsers)
+                            {
+                                <tr>
+                                    <td><input class="form-check-input" type="checkbox" aria-label="انتخاب @member.DisplayName" /></td>
+                                    <td>
+                                        <div class="d-flex justify-content-start align-items-center user-name">
+                                            <div class="avatar-wrapper">
+                                                <div class="avatar avatar-sm me-3"><span class="avatar-initial rounded-circle bg-label-primary">@(string.IsNullOrWhiteSpace(member.DisplayName) ? "؟" : member.DisplayName[..1])</span></div>
+                                            </div>
+                                            <div class="d-flex flex-column">
+                                                <span class="fw-medium text-heading">@member.DisplayName</span>
+                                                <small class="text-muted">شناسه: @member.Id</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-label-primary">@member.RoleName</span></td>
+                                    <td>@member.Email</td>
+                                    <td><span class="text-nowrap">@member.CreatedOnUtc.ToLocalTime().ToString("yyyy/MM/dd")</span></td>
+                                    <td><span class="badge @(member.IsActive ? "bg-label-success" : "bg-label-secondary")">@(member.IsActive ? "فعال" : "غیرفعال")</span></td>
+                                    <td>
+                                        <a asp-page="/Permissions/Index" asp-area="Admin" asp-route-roleName="@member.RoleName"
+                                           class="btn btn-sm btn-icon btn-text-primary" title="مدیریت دسترسی نقش">
+                                            <i class="ti ti-key"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </div>
 
-<div class="modal fade" id="addRoleModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+<div aria-hidden="true" class="modal fade" id="addRoleModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-add-new-role">
         <div class="modal-content p-3 p-md-5">
-            <button type="button" class="btn-close btn-pinned" data-bs-dismiss="modal" aria-label="بستن"></button>
+            <button aria-label="بستن" class="btn-close btn-pinned" data-bs-dismiss="modal" type="button"></button>
             <div class="modal-body">
                 <div class="text-center mb-4">
-                    <h4 class="mb-2">افزودن نقش جدید</h4>
-                    <p class="text-muted mb-0">نام و توضیحات نقش جدید را وارد کنید.</p>
+                    <h3 class="role-title mb-2">افزودن نقش جدید</h3>
+                    <p class="text-muted">اطلاعات نقش جدید را وارد کنید.</p>
                 </div>
-                <form method="post" asp-page-handler="Create" class="row g-3">
+                <form method="post" asp-page-handler="Create" class="row g-3" id="addRoleForm">
                     <div asp-validation-summary="All" class="text-danger col-12"></div>
-                    <div class="col-12">
-                        <label asp-for="Input.Name" class="form-label">نام نقش (انگلیسی)</label>
-                        <input asp-for="Input.Name" class="form-control" autocomplete="off" placeholder="مثلاً ContentManager" />
+                    <div class="col-12 mb-2">
+                        <label asp-for="Input.Name" class="form-label">عنوان نقش</label>
+                        <input asp-for="Input.Name" class="form-control" placeholder="حسابدار، ویرایشگر، ..." autocomplete="off" />
                         <span asp-validation-for="Input.Name" class="text-danger small"></span>
                     </div>
                     <div class="col-12">
-                        <label asp-for="Input.Description" class="form-label">توضیحات</label>
+                        <label asp-for="Input.Description" class="form-label">توضیحات نقش</label>
                         <textarea asp-for="Input.Description" class="form-control" rows="3" placeholder="شرح مسئولیت‌های این نقش"></textarea>
                         <span asp-validation-for="Input.Description" class="text-danger small"></span>
                     </div>
                     <div class="col-12 text-center mt-4">
-                        <button type="submit" class="btn btn-primary me-sm-2">ثبت نقش</button>
-                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">انصراف</button>
+                        <button class="btn btn-primary me-sm-3 me-1" type="submit">ثبت نهایی</button>
+                        <button class="btn btn-label-secondary" data-bs-dismiss="modal" type="button">بازگشت</button>
                     </div>
                 </form>
             </div>
