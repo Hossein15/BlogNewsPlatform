@@ -3,30 +3,9 @@
 @{
     ViewData["Title"] = "خانه";
 }
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BlogNewsPlatform</title>
-</head>
-<body>
-<main>
-    <h1>BlogNewsPlatform</h1>
-    <p>پلتفرم اخبار و وبلاگ</p>
-    @if (User.Identity?.IsAuthenticated == true)
-    {
-        <p>خوش آمدید، @User.FindFirstValue(ClaimTypes.Name).</p>
-        <a asp-page="/Account/Profile">پروفایل</a>
-        <form method="post" asp-page="/Account/Logout">
-            <button type="submit">خروج</button>
-        </form>
-    }
-    else
-    {
-        <a asp-page="/Account/Login">ورود</a>
-        <a asp-page="/Account/Register">ثبت‌نام</a>
-    }
-</main>
-</body>
-</html>
+<section class="public-card">
+    <p class="public-eyebrow">BLOG & NEWS PLATFORM</p>
+    <h1>به BlogNewsPlatform خوش آمدید</h1>
+    <p>اخبار روز و مطالب تخصصی را در یک تجربه یکپارچه دنبال کنید.</p>
+    <a class="button button--primary" asp-page="/News/Index">مشاهده آخرین اخبار</a>
+</section>

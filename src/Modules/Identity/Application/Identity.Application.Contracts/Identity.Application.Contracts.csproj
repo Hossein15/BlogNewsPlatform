@@ -1,6 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
-<PropertyGroup><AssemblyName>Identity.Application.Contracts</AssemblyName><RootNamespace>Identity_Application_Contracts</RootNamespace></PropertyGroup>
-<ItemGroup>
-<ProjectReference Include="..\..\..\..\Framework\Framework.Application.Contracts\Framework.Application.Contracts.csproj" />
-<ProjectReference Include="..\..\Domain\Identity.Domain\Identity.Domain.csproj" />
-</ItemGroup></Project>
+  <PropertyGroup>
+    <AssemblyName>Identity.Application.Contracts</AssemblyName>
+    <RootNamespace>Identity_Application_Contracts</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\Framework\Framework.Application.Contracts\Framework.Application.Contracts.csproj" />
+  </ItemGroup>
+</Project>

@@ -3,13 +3,16 @@ using System.Security.Claims;
 using Identity.Application.Contracts;
 using Identity.Application.Contracts.Users;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Options;
 
 namespace BlogNewsPlatform.Web.Pages.Account;
 
-public sealed class LoginModel(IIdentityApplicationService identityApplicationService) : PageModel
+public sealed class LoginModel(
+    IIdentityApplicationService identityApplicationService,
+    IOptions<IdentityOptions> identityOptions) : PageModel
 {
     [BindProperty]
     public LoginInput Input { get; set; } = new();
@@ -41,18 +44,22 @@ public sealed class LoginModel(IIdentityApplicationService identityApplicationSe
             new(ClaimTypes.NameIdentifier, authenticatedUser.User.Id.ToString()),
             new(ClaimTypes.Name, authenticatedUser.User.DisplayName),
             new(ClaimTypes.Email, authenticatedUser.User.Email),
-            new("security_stamp", authenticatedUser.SecurityStamp)
+            new(identityOptions.Value.ClaimsIdentity.SecurityStampClaimType, authenticatedUser.SecurityStamp)
         };
 
-        if (authenticatedUser.User.IsAdministrator)
-            claims.Add(new Claim(ClaimTypes.Role, "Administrator"));
+        var roles = await identityApplicationService.GetRolesAsync(
+            authenticatedUser.User.Id,
+            cancellationToken);
+
+        foreach (var role in roles)
+            claims.Add(new Claim(ClaimTypes.Role, role));
 
         var identity = new ClaimsIdentity(
             claims,
-            CookieAuthenticationDefaults.AuthenticationScheme);
+            IdentityConstants.ApplicationScheme);
 
         await HttpContext.SignInAsync(
-            CookieAuthenticationDefaults.AuthenticationScheme,
+            IdentityConstants.ApplicationScheme,
             new ClaimsPrincipal(identity),
             new AuthenticationProperties
             {
@@ -69,8 +76,7 @@ public sealed class LoginModel(IIdentityApplicationService identityApplicationSe
 
     public sealed class LoginInput
     {
-        [Required(ErrorMessage = "ایمیل الزامی است.")]
-        [EmailAddress(ErrorMessage = "فرمت ایمیل معتبر نیست.")]
+        [Required(ErrorMessage = "ایمیل یا شماره موبایل الزامی است.")]
         public string Email { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "رمز عبور الزامی است.")]

@@ -3,15 +3,7 @@
 @{
     ViewData["Title"] = "پروفایل";
 }
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ViewData["Title"] - BlogNewsPlatform</title>
-</head>
-<body>
-<main>
+<section class="public-card">
     <h1>پروفایل کاربری</h1>
     @if (Model.CurrentUser is not null)
     {
@@ -33,6 +25,4 @@
     <form method="post" asp-page="/Account/Logout">
         <button type="submit">خروج از حساب</button>
     </form>
-</main>
-</body>
-</html>
+</section>

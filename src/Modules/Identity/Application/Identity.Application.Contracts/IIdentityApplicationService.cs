@@ -13,6 +13,23 @@ public interface IIdentityApplicationService : IApplicationService
         LoginRequest request,
         CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<UserDto>> GetUsersAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<bool>> SetUserActiveAsync(
+        Guid userId,
+        bool isActive,
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<bool>> CreateRoleAsync(
+        string roleName,
+        string? description,
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<bool>> DeleteRoleAsync(
+        string roleName,
+        CancellationToken cancellationToken = default);
+
     Task<UserDto?> GetUserByIdAsync(
         Guid userId,
         CancellationToken cancellationToken = default);
@@ -25,5 +42,56 @@ public interface IIdentityApplicationService : IApplicationService
     Task<bool> ValidateSessionAsync(
         Guid userId,
         string securityStamp,
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<bool>> AssignRoleAsync(
+        Guid userId,
+        string roleName,
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<bool>> RemoveRoleAsync(
+        Guid userId,
+        string roleName,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<string>> GetRolesAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<string>> GetAvailableRolesAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<string>> GeneratePasswordResetTokenAsync(
+        string email,
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<bool>> ResetPasswordAsync(
+        string email,
+        string token,
+        string newPassword,
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<string>> GenerateEmailConfirmationTokenAsync(
+        string email,
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<bool>> ConfirmEmailAsync(
+        string userId,
+        string token,
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<string>> GeneratePhoneNumberChangeTokenAsync(
+        string userId,
+        string phoneNumber,
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<bool>> ConfirmPhoneNumberAsync(
+        string userId,
+        string phoneNumber,
+        string token,
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<bool>> RevokeAllSessionsAsync(
+        Guid userId,
         CancellationToken cancellationToken = default);
 }

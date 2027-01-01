@@ -3,20 +3,23 @@
 @{
     ViewData["Title"] = "اخبار";
 }
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>اخبار</title></head>
-<body>
-<main>
+<section class="public-card">
     <h1>آخرین اخبار</h1>
-    @foreach (var article in Model.Articles.Items)
-    {
-        <article>
-            <h2><a asp-page="./Details" asp-route-slug="@article.Slug">@article.Title</a></h2>
-            <p>@article.Summary</p>
-            <time datetime="@article.PublishedOnUtc?.ToString("O")">@article.PublishedOnUtc?.ToString("yyyy/MM/dd HH:mm")</time>
-        </article>
-    }
+    <p>جدیدترین خبرها و مطالب منتشرشده</p>
+</section>
+@if (!Model.Articles.Items.Any())
+{
+    <div class="public-card">هنوز مطلبی برای نمایش منتشر نشده است.</div>
+}
+@foreach (var article in Model.Articles.Items)
+{
+    <article>
+        <h2><a asp-page="./Details" asp-route-slug="@article.Slug">@article.Title</a></h2>
+        <p>@article.Summary</p>
+        <time datetime="@article.PublishedOnUtc?.ToString("O")">@article.PublishedOnUtc?.ToString("yyyy/MM/dd HH:mm")</time>
+    </article>
+}
+<nav aria-label="صفحه‌بندی" class="public-pagination">
     @if (Model.Articles.HasPreviousPage)
     {
         <a asp-page="./Index" asp-route-pageNumber="@(Model.Articles.PageNumber - 1)">صفحه قبل</a>
@@ -25,6 +28,4 @@
     {
         <a asp-page="./Index" asp-route-pageNumber="@(Model.Articles.PageNumber + 1)">صفحه بعد</a>
     }
-</main>
-</body>
-</html>
+</nav>

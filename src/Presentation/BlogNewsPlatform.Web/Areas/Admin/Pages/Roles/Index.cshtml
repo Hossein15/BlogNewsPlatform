@@ -1,0 +1,59 @@
+@page
+@model BlogNewsPlatform.Web.Areas.Admin.Pages.Roles.IndexModel
+@{
+    ViewData["Title"] = "مدیریت نقش‌ها";
+}
+<div class="admin-page-heading">
+    <div>
+        <h1>نقش‌ها و دسترسی‌ها</h1>
+        <p>ایجاد نقش‌های سفارشی و مدیریت نقش‌های موجود</p>
+    </div>
+    <span class="admin-chip">تعداد نقش‌ها: @Model.Roles.Count</span>
+</div>
+<section class="admin-panel">
+    <h2>ایجاد نقش جدید</h2>
+    <form method="post" asp-page-handler="Create">
+        <div asp-validation-summary="All" class="admin-validation"></div>
+        <div class="admin-form-grid">
+            <div class="admin-field">
+                <label asp-for="Input.Name">نام نقش (انگلیسی)</label>
+                <input class="admin-input" asp-for="Input.Name" autocomplete="off" placeholder="مثلاً ContentManager" />
+                <span asp-validation-for="Input.Name" class="admin-validation"></span>
+            </div>
+            <div class="admin-field">
+                <label asp-for="Input.Description">توضیحات</label>
+                <input class="admin-input" asp-for="Input.Description" placeholder="توضیح کوتاه درباره نقش" />
+                <span asp-validation-for="Input.Description" class="admin-validation"></span>
+            </div>
+        </div>
+        <div class="admin-actions">
+            <button class="admin-button" type="submit">ایجاد نقش</button>
+        </div>
+    </form>
+    <p class="admin-muted">نام نقش باید ۲ تا ۵۰ کاراکتر و شامل حروف، اعداد، خط تیره یا زیرخط باشد.</p>
+</section>
+<section class="admin-panel">
+    <h2>نقش‌های موجود</h2>
+    @foreach (var role in Model.Roles)
+    {
+        <div class="admin-role-card">
+            <div class="admin-user-card__top">
+                <div>
+                    <strong>@role</strong>
+                    @if (new[] { "Customer", "Administrator", "Author", "Editor", "Moderator" }.Contains(role, StringComparer.OrdinalIgnoreCase))
+                    {
+                        <span class="admin-muted"> · نقش پیش‌فرض سیستم</span>
+                    }
+                </div>
+                @if (!new[] { "Customer", "Administrator", "Author", "Editor", "Moderator" }.Contains(role, StringComparer.OrdinalIgnoreCase))
+                {
+                    <form method="post" asp-page-handler="Delete">
+                        <input type="hidden" name="roleName" value="@role" />
+                        <button class="admin-button admin-button--danger" type="submit"
+                                data-confirm="از حذف این نقش مطمئن هستید؟">حذف نقش</button>
+                    </form>
+                }
+            </div>
+        </div>
+    }
+</section>

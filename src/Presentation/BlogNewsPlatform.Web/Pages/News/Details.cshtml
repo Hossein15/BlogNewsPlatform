@@ -2,12 +2,9 @@
 @model BlogNewsPlatform.Web.Pages.News.DetailsModel
 @{
     ViewData["Title"] = Model.Article?.Title;
+    ViewData["MetaDescription"] = Model.Article?.MetaDescription;
 }
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>@(Model.Article?.MetaTitle ?? Model.Article?.Title)</title><meta name="description" content="@Model.Article?.MetaDescription" /></head>
-<body>
-<main>
+<section class="public-card">
     @if (Model.Article is not null)
     {
         <article>
@@ -21,6 +18,4 @@
             <time datetime="@Model.Article.PublishedOnUtc?.ToString("O")">@Model.Article.PublishedOnUtc?.ToString("yyyy/MM/dd HH:mm")</time>
         </article>
     }
-</main>
-</body>
-</html>
+</section>

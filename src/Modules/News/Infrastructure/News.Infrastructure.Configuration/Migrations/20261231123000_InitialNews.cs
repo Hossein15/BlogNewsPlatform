@@ -4,9 +4,7 @@ using News.Infrastructure.Persistence;
 
 namespace News.Infrastructure.Configuration.Migrations;
 
-[DbContext(typeof(NewsDbContext))]
-[Migration("20261231123000_InitialNews")]
-public sealed class InitialNews : Migration
+public sealed partial class InitialNews : Migration
 {
     protected override void Up(MigrationBuilder migrationBuilder)
     {

@@ -4,42 +4,78 @@
 @{
     ViewData["Title"] = "مدیریت اخبار";
 }
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>مدیریت اخبار</title></head>
-<body>
-<main>
-    <h1>مدیریت اخبار</h1>
-    <p><a asp-page="./Create">ایجاد خبر جدید</a></p>
-    @if (TempData["Error"] is string error) { <p role="alert">@error</p> }
-    <table>
-        <thead><tr><th>عنوان</th><th>وضعیت</th><th>تاریخ انتشار</th><th>عملیات</th></tr></thead>
-        <tbody>
-        @foreach (var article in Model.Articles.Items)
-        {
-            <tr>
-                <td><a asp-page="./Edit" asp-route-id="@article.Id">@article.Title</a></td>
-                <td>@article.Status</td>
-                <td>@article.PublishedOnUtc?.ToString("yyyy/MM/dd HH:mm")</td>
-                <td>
-                    @if (article.Status != NewsStatus.Published)
-                    {
-                        <form method="post" asp-page-handler="Publish"><input type="hidden" name="id" value="@article.Id" /><button type="submit">انتشار</button></form>
-                    }
-                    <form method="post" asp-page-handler="Schedule">
-                        <input type="hidden" name="id" value="@article.Id" />
-                        <label>زمان انتشار (UTC)</label>
-                        <input type="datetime-local" name="scheduledForUtc" required />
-                        <button type="submit">زمان‌بندی</button>
-                    </form>
-                    <form method="post" asp-page-handler="Archive"><input type="hidden" name="id" value="@article.Id" /><button type="submit">بایگانی</button></form>
-                    <form method="post" asp-page-handler="Delete"><input type="hidden" name="id" value="@article.Id" /><button type="submit">حذف</button></form>
-                </td>
-            </tr>
-        }
-        </tbody>
-    </table>
-    <p>تعداد کل: @Model.Articles.TotalCount</p>
-</main>
-</body>
-</html>
+<div class="admin-page-heading">
+    <div>
+        <h1>مدیریت اخبار</h1>
+        <p>ایجاد، ویرایش، انتشار و بایگانی محتوای خبری</p>
+    </div>
+    <a class="btn btn-primary" asp-page="./Create"><i class="ti ti-plus me-1"></i> خبر جدید</a>
+</div>
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+<div class="card">
+    <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <h5 class="mb-0">فهرست اخبار</h5>
+        <span class="badge bg-label-primary">تعداد کل: @Model.Articles.TotalCount</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr><th>عنوان خبر</th><th>وضعیت</th><th>تاریخ انتشار</th><th class="text-nowrap">عملیات</th></tr>
+            </thead>
+            <tbody>
+            @if (Model.Articles.Items.Count == 0)
+            {
+                <tr><td colspan="4" class="text-center py-5 text-muted">خبری برای نمایش وجود ندارد.</td></tr>
+            }
+            @foreach (var article in Model.Articles.Items)
+            {
+                <tr>
+                    <td class="fw-semibold">
+                        <a asp-page="./Edit" asp-route-id="@article.Id" class="text-body">@article.Title</a>
+                    </td>
+                    <td>
+                        @if (article.Status == NewsStatus.Published)
+                        {
+                            <span class="badge bg-label-success">منتشرشده</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-label-secondary">@article.Status</span>
+                        }
+                    </td>
+                    <td class="text-nowrap">@(article.PublishedOnUtc?.ToLocalTime().ToString("yyyy/MM/dd HH:mm") ?? "—")</td>
+                    <td>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <a class="btn btn-sm btn-icon btn-text-secondary rounded-pill" asp-page="./Edit" asp-route-id="@article.Id" title="ویرایش"><i class="ti ti-edit"></i></a>
+                            @if (article.Status != NewsStatus.Published)
+                            {
+                                <form method="post" asp-page-handler="Publish" class="d-inline">
+                                    <input type="hidden" name="id" value="@article.Id" />
+                                    <button class="btn btn-sm btn-icon btn-text-success rounded-pill" type="submit" title="انتشار"><i class="ti ti-send"></i></button>
+                                </form>
+                            }
+                            <form method="post" asp-page-handler="Schedule" class="d-inline-flex align-items-center gap-1">
+                                <input type="hidden" name="id" value="@article.Id" />
+                                <input class="form-control form-control-sm" style="width: 175px" type="datetime-local" name="scheduledForUtc" aria-label="زمان‌بندی انتشار به وقت UTC" required />
+                                <button class="btn btn-sm btn-icon btn-text-info rounded-pill" type="submit" title="زمان‌بندی"><i class="ti ti-calendar-time"></i></button>
+                            </form>
+                            <form method="post" asp-page-handler="Archive" class="d-inline">
+                                <input type="hidden" name="id" value="@article.Id" />
+                                <button class="btn btn-sm btn-icon btn-text-warning rounded-pill" type="submit" title="بایگانی"><i class="ti ti-archive"></i></button>
+                            </form>
+                            <form method="post" asp-page-handler="Delete" class="d-inline">
+                                <input type="hidden" name="id" value="@article.Id" />
+                                <button class="btn btn-sm btn-icon btn-text-danger rounded-pill" type="submit" data-confirm="از حذف این خبر مطمئن هستید؟" title="حذف"><i class="ti ti-trash"></i></button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer text-muted small">تعداد کل اخبار: @Model.Articles.TotalCount</div>
+</div>

@@ -14,5 +14,10 @@ public sealed class NewsArticleTagConfiguration : IEntityTypeConfiguration<NewsA
         builder.Property(tag => tag.NewsArticleId).IsRequired();
         builder.HasIndex(tag => new { tag.NewsArticleId, tag.TagId }).IsUnique();
         builder.HasIndex(tag => tag.TagId);
+
+        builder.HasOne<NewsArticle>()
+            .WithMany(article => article.Tags)
+            .HasForeignKey(tag => tag.NewsArticleId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

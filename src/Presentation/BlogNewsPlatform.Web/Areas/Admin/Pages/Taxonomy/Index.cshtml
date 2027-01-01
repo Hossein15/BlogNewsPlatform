@@ -3,33 +3,73 @@
 @{
     ViewData["Title"] = "مدیریت دسته‌بندی و برچسب";
 }
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>مدیریت دسته‌بندی و برچسب</title></head>
-<body>
-<main>
-    <h1>مدیریت دسته‌بندی و برچسب</h1>
-    <section>
-        <h2>افزودن دسته‌بندی</h2>
-        <form method="post" asp-page-handler="CreateCategory">
-            <div asp-validation-summary="ModelOnly"></div>
-            <label asp-for="CategoryInput.Name">نام دسته‌بندی</label><input asp-for="CategoryInput.Name" />
-            <label asp-for="CategoryInput.Slug">Slug</label><input asp-for="CategoryInput.Slug" />
-            <label asp-for="CategoryInput.Description">توضیحات</label><textarea asp-for="CategoryInput.Description"></textarea>
-            <button type="submit">افزودن دسته‌بندی</button>
-        </form>
-        <ul>@foreach (var category in Model.Categories) { <li>@category.Name — @category.Slug</li> }</ul>
-    </section>
-    <section>
-        <h2>افزودن برچسب</h2>
-        <form method="post" asp-page-handler="CreateTag">
-            <div asp-validation-summary="ModelOnly"></div>
-            <label asp-for="TagInput.Name">نام برچسب</label><input asp-for="TagInput.Name" />
-            <label asp-for="TagInput.Slug">Slug</label><input asp-for="TagInput.Slug" />
-            <button type="submit">افزودن برچسب</button>
-        </form>
-        <ul>@foreach (var tag in Model.Tags) { <li>@tag.Name — @tag.Slug</li> }</ul>
-    </section>
-</main>
-</body>
-</html>
+<div class="admin-page-heading">
+    <div><h1>دسته‌بندی‌ها و برچسب‌ها</h1><p>ساختار موضوعی اخبار و برچسب‌های محتوایی را مدیریت کنید.</p></div>
+</div>
+<div class="row g-6">
+    <div class="col-12 col-xl-6">
+        <div class="card h-100">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h5 class="mb-0">دسته‌بندی‌ها</h5>
+                <span class="badge bg-label-primary">@Model.Categories.Count مورد</span>
+            </div>
+            <div class="card-body">
+                <form method="post" asp-page-handler="CreateCategory" class="mb-5">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="mb-4"><label asp-for="CategoryInput.Name" class="form-label">نام دسته‌بندی</label><input asp-for="CategoryInput.Name" class="form-control" /><span asp-validation-for="CategoryInput.Name" class="text-danger small"></span></div>
+                    <div class="mb-4"><label asp-for="CategoryInput.Slug" class="form-label">نشانی (Slug)</label><input asp-for="CategoryInput.Slug" class="form-control" /></div>
+                    <div class="mb-4"><label asp-for="CategoryInput.Description" class="form-label">توضیحات</label><textarea asp-for="CategoryInput.Description" class="form-control" rows="3"></textarea></div>
+                    <button type="submit" class="btn btn-primary"><i class="ti ti-plus me-1"></i> افزودن دسته‌بندی</button>
+                </form>
+                <hr />
+                <h6 class="mb-3">فهرست دسته‌بندی‌ها</h6>
+                @if (Model.Categories.Count == 0)
+                {
+                    <p class="text-muted text-center py-4 mb-0">دسته‌بندی‌ای ثبت نشده است.</p>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                    @foreach (var category in Model.Categories)
+                    {
+                        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 px-0">
+                            <span class="fw-medium">@category.Name</span><code dir="ltr">@category.Slug</code>
+                        </li>
+                    }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-xl-6">
+        <div class="card h-100">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h5 class="mb-0">برچسب‌ها</h5>
+                <span class="badge bg-label-info">@Model.Tags.Count مورد</span>
+            </div>
+            <div class="card-body">
+                <form method="post" asp-page-handler="CreateTag" class="mb-5">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="mb-4"><label asp-for="TagInput.Name" class="form-label">نام برچسب</label><input asp-for="TagInput.Name" class="form-control" /><span asp-validation-for="TagInput.Name" class="text-danger small"></span></div>
+                    <div class="mb-4"><label asp-for="TagInput.Slug" class="form-label">نشانی (Slug)</label><input asp-for="TagInput.Slug" class="form-control" /></div>
+                    <button type="submit" class="btn btn-primary"><i class="ti ti-plus me-1"></i> افزودن برچسب</button>
+                </form>
+                <hr />
+                <h6 class="mb-3">فهرست برچسب‌ها</h6>
+                @if (Model.Tags.Count == 0)
+                {
+                    <p class="text-muted text-center py-4 mb-0">برچسبی ثبت نشده است.</p>
+                }
+                else
+                {
+                    <div class="d-flex flex-wrap gap-2">
+                    @foreach (var tag in Model.Tags)
+                    {
+                        <span class="badge bg-label-secondary">@tag.Name</span>
+                    }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
