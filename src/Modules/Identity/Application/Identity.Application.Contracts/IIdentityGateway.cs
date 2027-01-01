@@ -60,6 +60,16 @@ public interface IIdentityGateway
     Task<IReadOnlyList<string>> GetAvailableRolesAsync(
         CancellationToken cancellationToken = default);
 
+    Task<IdentityGatewayResult<IReadOnlyList<string>>> GetRolePermissionsAsync(
+        string roleName,
+        CancellationToken cancellationToken = default);
+
+    Task<IdentityGatewayResult<bool>> SetRolePermissionAsync(
+        string roleName,
+        string permissionKey,
+        bool isGranted,
+        CancellationToken cancellationToken = default);
+
     Task<IdentityGatewayResult<string>> GeneratePasswordResetTokenAsync(
         string email,
         CancellationToken cancellationToken = default);
