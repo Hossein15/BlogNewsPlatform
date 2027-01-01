@@ -61,7 +61,12 @@
         </li>
         <li class="menu-item@(currentPage.StartsWith("/Roles/") ? " active" : "")">
             <a asp-page="/Roles/Index" asp-area="Admin" class="menu-link">
-                <i class="menu-icon tf-icons ti ti-shield-lock"></i><div>نقش‌ها و دسترسی‌ها</div>
+                <i class="menu-icon tf-icons ti ti-shield-lock"></i><div>نقش‌ها</div>
+            </a>
+        </li>
+        <li class="menu-item@(currentPage.StartsWith("/Permissions/") ? " active" : "")">
+            <a asp-page="/Permissions/Index" asp-area="Admin" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-key"></i><div>دسترسی‌ها</div>
             </a>
         </li>
 
