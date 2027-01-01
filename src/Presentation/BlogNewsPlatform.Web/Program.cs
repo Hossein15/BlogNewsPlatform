@@ -16,12 +16,14 @@ using Notifications.Infrastructure.Configuration;
 using Advertisement.Infrastructure.Configuration;
 using Analytics.Infrastructure.Configuration;
 using Audit.Infrastructure.Configuration;
+using BlogNewsPlatform.Web.Authorization;
+using Microsoft.AspNetCore.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorPages(options =>
 {
-    options.Conventions.AuthorizeAreaFolder("Admin", "/", "AdministratorOnly");
+    options.Conventions.AuthorizeAreaFolder("Admin", "/", "AdminAccess");
 });
 builder.Services.AddFrameworkModule(builder.Configuration);
 
@@ -43,10 +45,21 @@ builder.Services.AddAdvertisementModule(builder.Configuration);
 builder.Services.AddAnalyticsModule(builder.Configuration);
 builder.Services.AddAuditModule(builder.Configuration);
 
+builder.Services.AddSingleton<IAuthorizationHandler, PermissionAuthorizationHandler>();
 builder.Services.AddAuthorization(options =>
 {
+    options.AddPolicy("AdminAccess", policy =>
+        policy.RequireAuthenticatedUser());
+
     options.AddPolicy("AdministratorOnly", policy =>
         policy.RequireAuthenticatedUser().RequireRole("Administrator"));
+
+    foreach (var permission in PermissionCatalog.All)
+    {
+        options.AddPolicy(PermissionPolicy.For(permission), policy =>
+            policy.RequireAuthenticatedUser()
+                .AddRequirements(new PermissionRequirement(permission)));
+    }
 });
 
 var app = builder.Build();
