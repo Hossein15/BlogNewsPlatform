@@ -36,6 +36,10 @@
                         <h5 class="mb-2">@role</h5>
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="text-muted small">@(isSystemRole ? "نقش پیش‌فرض سامانه" : "تعریف‌شده توسط مدیر")</span>
+                            <a asp-page="/Permissions/Index" asp-area="Admin" asp-route-roleName="@role"
+                               class="btn btn-sm btn-icon btn-text-primary" title="مدیریت دسترسی‌های نقش @role">
+                                <i class="ti tabler-key"></i>
+                            </a>
                             @if (!isSystemRole)
                             {
                                 <form method="post" asp-page-handler="Delete" class="d-inline"
